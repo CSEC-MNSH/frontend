@@ -148,6 +148,7 @@ export default function LoginPage() {
   };
 
   return (
+    <>
     <main
       className="
         fixed
@@ -413,5 +414,6 @@ export default function LoginPage() {
         </form>
       </div>
     </main>
+    </>
   );
 }

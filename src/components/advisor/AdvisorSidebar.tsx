@@ -10,6 +10,8 @@ import {
   LogOut,
   X,
 } from "lucide-react";
+import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
+import { clearVoiceNoticeForRole } from "../voice/VoiceNoticeModal";
 
 type AdvisorSidebarProps = {
   mobileMenuOpen: boolean;
@@ -52,8 +54,11 @@ export default function AdvisorSidebar({
 }: AdvisorSidebarProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { cancelRecording } = useVoiceRecorder();
 
   function handleLogout() {
+    cancelRecording();
+    clearVoiceNoticeForRole("advisor");
     localStorage.removeItem("advisor_token");
     localStorage.removeItem("advisor_profile");
     navigate("/", { replace: true });

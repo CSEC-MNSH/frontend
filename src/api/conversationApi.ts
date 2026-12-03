@@ -1,4 +1,5 @@
 import axios from "axios";
+import type { AudioMetadata } from "./voiceAudioApi";
 
 const API_URL = "http://localhost:5000/api/conversations";
 
@@ -6,14 +7,20 @@ export type Sender = "user" | "advisor";
 
 export type AdvisorType = "medical" | "legal" | "psychological" | "general";
 
+export type MessageType = "text" | "audio";
+
 export interface Message {
   message_id: string;
   sender: Sender;
+  type?: MessageType;
   text: string;
+  audio?: AudioMetadata | null;
   timestamp: string;
   edited: boolean;
   deleted: boolean;
   deleted_at?: string | null;
+  deleted_for_user?: boolean;
+  deleted_for_advisor?: boolean;
   seen_at?: string | null;
 
   // ID of the message this message is replying to
@@ -173,9 +180,59 @@ export const editMessage = async (
 export const deleteMessage = async (
   conversationId: string,
   messageId: string,
+  options?: {
+    deleteType?: "me" | "everyone";
+    sender?: Sender;
+    sessionId?: string;
+  },
 ): Promise<Conversation> => {
+  const headers: Record<string, string> = {};
+  if (options?.sessionId) {
+    headers["x-session-id"] = options.sessionId;
+  }
+
   const response = await axios.delete<ConversationResponse>(
     `${API_URL}/${conversationId}/message/${messageId}`,
+    {
+      headers,
+      data: {
+        deleteType: options?.deleteType ?? "everyone",
+        sender: options?.sender,
+        session_id: options?.sessionId,
+      },
+    },
+  );
+
+  return response.data.conversation;
+};
+
+// =========================
+// CLEAR CONVERSATION
+// =========================
+
+export const clearConversationMessages = async (
+  conversationId: string,
+  options?: {
+    deleteType?: "me" | "everyone";
+    sender?: Sender;
+    sessionId?: string;
+  },
+): Promise<Conversation> => {
+  const headers: Record<string, string> = {};
+  if (options?.sessionId) {
+    headers["x-session-id"] = options.sessionId;
+  }
+
+  const response = await axios.delete<ConversationResponse>(
+    `${API_URL}/${conversationId}/messages`,
+    {
+      headers,
+      data: {
+        deleteType: options?.deleteType ?? "everyone",
+        sender: options?.sender,
+        session_id: options?.sessionId,
+      },
+    },
   );
 
   return response.data.conversation;

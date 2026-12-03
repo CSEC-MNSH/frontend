@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./components/LanguageSwitcher";
+import Assistant from "./components/Assistant";
 import { getSafelinkId } from "./services/session";
 import AdvisorLayout from "./components/advisor/AdvisorLayout";
 import {
@@ -13,6 +14,7 @@ import {
 
 
 
+import { VoiceRecorderProvider } from "./context/VoiceRecorderContext";
 import UserLayout from "./components/user/UserLayout";
 import UserProfile from "./pages/UserProfile";
 
@@ -147,8 +149,9 @@ function App() {
 
   return (
     <BrowserRouter>
-      <LanguageSwitcher />
-      <Routes>
+      <VoiceRecorderProvider>
+        <LanguageSwitcher />
+        <Routes>
         {/* =====================================================
             PUBLIC ROUTES
         ====================================================== */}
@@ -320,11 +323,10 @@ function App() {
         ====================================================== */}
 
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+        </Routes>
 
-      {/* Global Assistant
-      <Assistant />
-      */}
+        <Assistant />
+      </VoiceRecorderProvider>
     </BrowserRouter>
   );
 }

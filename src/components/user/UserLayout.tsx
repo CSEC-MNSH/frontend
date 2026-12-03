@@ -6,6 +6,8 @@ import QuickExit from "../QuickExit";
 import { getUserConversations } from "../../api/conversationApi";
 import UserSidebar from "./UserSidebar";
 import { getSafelinkId } from "../../services/session";
+import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
+import { clearVoiceNoticeForRole } from "../voice/VoiceNoticeModal";
 
 function readSessionId(): string | null {
   const savedSession = localStorage.getItem("safelink_session");
@@ -27,6 +29,7 @@ export default function UserLayout() {
   const wasMenuOpen = useRef(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [unreadMessages, setUnreadMessages] = useState(0);
+  const { cancelRecording } = useVoiceRecorder();
   const hasSession = Boolean(getSafelinkId());
 
   useEffect(() => {
@@ -88,9 +91,11 @@ export default function UserLayout() {
   }, [mobileMenuOpen]);
 
   const handleLogout = () => {
+    cancelRecording();
     const sessionId = readSessionId();
     if (sessionId) {
       localStorage.removeItem(`safelink_selected_advisor_${sessionId}`);
+      clearVoiceNoticeForRole("user", sessionId);
     }
     localStorage.removeItem("safelink_session");
     setMobileMenuOpen(false);

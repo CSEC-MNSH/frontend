@@ -17,6 +17,7 @@ import {
   type AdvisorType,
   type Conversation,
 } from "../api/conversationApi";
+import { formatAudioDuration } from "../api/voiceAudioApi";
 
 /*
   SafeLink Dashboard
@@ -506,7 +507,13 @@ export default function UserDashboard() {
                             {unread
                               ? t("dashboard.advisorNewMessage")
                               : lastMessage
-                                ? lastMessage.text
+                                ? lastMessage.type === "audio"
+                                  ? t("voice.lastMessageWithDuration", {
+                                      duration: formatAudioDuration(
+                                        lastMessage.audio?.duration_ms,
+                                      ),
+                                    })
+                                  : lastMessage.text
                                 : t("dashboard.startChatting")}
                           </p>
                         </div>

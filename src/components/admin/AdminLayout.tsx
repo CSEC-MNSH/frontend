@@ -8,7 +8,7 @@ export default function AdminLayout() {
   const { t } = useTranslation();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+//let  brigtness=false
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
