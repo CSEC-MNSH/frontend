@@ -19,7 +19,8 @@
     "select": "Afaan filadhaa",
     "en": "Ingiliffa",
     "am": "Amaaraa",
-    "om": "Afaan Oromoo"
+    "om": "Afaan Oromoo",
+    "ti": "Afaan Tigiree"
   },
   "landing": {
     "home": "Fuula jalqabaa",
@@ -128,7 +129,9 @@
     "closeNavigation": "Navigeeshinii cufi",
     "dashboardNavigation": "Navigeeshinii daashboordii",
     "logoAlt": "Asxaa SafeLink",
-    "openNavigation": "Navigeeshinii bani"
+    "openNavigation": "Navigeeshinii bani",
+    "reportInjustice": "Jal'ina Gabaasi",
+    "justiceAccountability": "Haqaa fi Itti Gaafatamummaa"
   },
   "dashboard": {
     "welcome": "Baga deebitan",
@@ -848,7 +851,9 @@
       "awareness": "Barreeffamoota hubannoo",
       "createAdvisor": "Gorsaa uumi",
       "advisors": "Gorsitoota",
-      "messages": "Ergaawwan"
+      "messages": "Ergaawwan",
+      "civicReports": "Gabaasawwan Siiviikii",
+      "justiceEntries": "Galmeewwan Haqaa"
     },
     "placeholders": {
       "users": "Fuulli fayyadamtootaa dhiyeenyatti ni dhufa",
@@ -1060,5 +1065,159 @@
   "quickExit.weather": "Haala qilleensaa",
   "quickExit.weatherDescription": "Tilmaama fi haala qilleensaa naannoo keessanii isa haaraa ilaalaa.",
   "quickExit.whatsHappening": "Maal ta'aa jira",
-  "quickExit.dailyUpdates": "Odeeffannoo haaraa guyyaa guyyaa"
+  "quickExit.dailyUpdates": "Odeeffannoo haaraa guyyaa guyyaa",
+  "dictation": {
+    "start": "Sagaleedhaan barreessi",
+    "stop": "Sagalee dhaabi",
+    "listening": "Dhaggeeffachaa jira... sirriitti dubbadhaa. Sagaleen hin kuufamu.",
+    "hint": "Barreeffama qofa. Sagaleen hin kuufamu hin ergamus.",
+    "unsupported": "Braawzariin kun afaan filatameef sagaleedhaan barreessuu hin deeggaru. Maaloo harkaan barreessaa."
+  },
+  "member4": {
+    "common": {
+      "backToSafeLink": "Gara SafeLink deebi'i",
+      "refresh": "Haaromsi",
+      "refreshing": "Haaromsaa jira...",
+      "loading": "Fe'amaa jira...",
+      "tryAgain": "Irra deebi'ii yaali",
+      "cancel": "Dhiisi",
+      "confirm": "Mirkaneessi",
+      "allStatuses": "Haala hunda",
+      "allCategories": "Gosa hunda",
+      "demoBadge": "Odeeffannoo yaalii",
+      "verifiedBadge": "Kan mirkanaa'e",
+      "officialSource": "Madda rasmii",
+      "errorFallback": "Hin milkoofne. Maaloo irra deebi'aa yaalaa."
+    },
+    "categories": {
+      "bribery": "Matta'aa",
+      "embezzlement": "Hanna qabeenya uummataa",
+      "abuse_of_power": "Aangoo seeraan ala fayyadamuu",
+      "procurement_fraud": "Gowwoomsaa bittaa",
+      "nepotism": "Loogii fi firooma",
+      "rights_violation": "Sarbama mirga lammummaa",
+      "other": "Kan biraa"
+    },
+    "statuses": {
+      "received": "Fudhatameera",
+      "under_review": "Gamaaggama irra jira",
+      "needs_info": "Odeeffannoo dabalataa barbaachisa",
+      "verified": "Mirkanaa'eera",
+      "closed": "Cufameera"
+    },
+    "justiceCategories": {
+      "procurement": "Bittaa",
+      "public_funds": "Maallaqa uummataa",
+      "administrative": "Bulchiinsaa",
+      "judicial": "Mana murtii"
+    },
+    "report": {
+      "title": "Malaammaltummaa ykn jal'ina gabaasaa",
+      "subtitle": "Waan waajjira ykn tajaajila uummataa keessatti ta'e qoodaa. Gabaasni kun deeggarsa miidhamtootaa irraa adda. Naannoo waliigalaa qofa barreessaa, teessoo sirrii hin galchinaa.",
+      "checkStatusLink": "Haala gabaasaa ilaali",
+      "justiceLink": "Haqaa fi Itti Gaafatamummaa",
+      "categoryLabel": "Rakkoo akkamiitu uumame?",
+      "dateLabel": "Yoom ta'e?",
+      "regionLabel": "Naannoo ykn magaalaa (teessoo sirrii miti)",
+      "regionPlaceholder": "Fakkeenyaaf: Aanaa Giddugaleessaa (Naannoo Yaalii)",
+      "descriptionLabel": "Maaltu ta'e?",
+      "descriptionPlaceholder": "Waan ta'e, waajjira keessatti hirmaate fi odeeffannoo ijoo barreessaa.",
+      "evidenceLabel": "Ragaa dabalataa (JPG, PNG, WebP ykn PDF, hanga 5 MB)",
+      "evidenceChoose": "Faayila filadhaa (dirqama miti)",
+      "anonymousTitle": "ID herrega koo hin galchin",
+      "anonymousHelp": "Yoo filatame ID herrega keessanii gabaasa kana waliin hin kuusnu. Garuu braawzariin keessan gaaffii networkii idilee ni erga.",
+      "submitBtn": "Gabaasa koo ergi",
+      "submittingBtn": "Ergaa jira...",
+      "successTitle": "Gabaasa keessan fudhanneerra",
+      "successBody": "Booda haala isaa ilaaluuf koodii wabii kana olkaa'aa. Yoo bade deebisuu hin dandeenyu.",
+      "trackNow": "Amma haala isaa ilaali",
+      "submitError": "Erguun hin danda'amne. Maaloo odeeffannoo keessan ilaalaatii irra deebi'aa yaalaa."
+    },
+    "status": {
+      "newReportLink": "Gabaasa haaraa ergi",
+      "title": "Haala gabaasa keessanii ilaalaa",
+      "subtitle": "Koodii wabii keessan galchaa. Haala gamaaggamaa fi yaadannoo gamaaggamaa qofa agarsiifna.",
+      "placeholder": "CIV-XXXXXXXXXXXX",
+      "checkBtn": "Haala ilaali",
+      "checkingBtn": "Ilaalaa jira...",
+      "notFound": "Koodii kanaan gabaasni hin argamne. Maaloo qubee fi lakkoofsa mirkaneessaa.",
+      "reviewerNoteLabel": "Yaadannoo gamaaggamaa",
+      "noNoteYet": "Ammaaf yaadannoon gamaaggamaa hin jiru.",
+      "lastUpdated": "Kan haaromfame: {{date}}"
+    },
+    "justice": {
+      "reportLink": "Malaammaltummaa ykn jal'ina gabaasaa",
+      "title": "Haqaa fi Itti Gaafatamummaa",
+      "subtitle": "Murteewwan uummataa mirkanaa'an fi adabbiiwwan madda rasmii waliin.",
+      "searchPlaceholder": "Murteewwan, waajjiraalee ykn adabbiiwwan barbaadi...",
+      "loading": "Murteewwan mirkanaa'an fe'aa jira...",
+      "emptyTitle": "Murteen walsimu hin jiru",
+      "emptyHint": "Barbaacha keessan haqaa ykn Gosa hunda filadhaa.",
+      "resetFilters": "Hunda agarsiisi",
+      "decisionLabel": "Murtee",
+      "sanctionLabel": "Adabbii"
+    },
+    "adminCivic": {
+      "title": "Tarree gamaaggama gabaasa siiviikii",
+      "subtitle": "Gabaasa malaammaltummaa fi jal'inaa deeggarsa miidhamtootaa irraa addatti gamaaggamaa.",
+      "loading": "Gabaasonni fe'amaa jiru...",
+      "emptyTitle": "Gabaasni hin jiru",
+      "emptyHint": "Calaltuu gara Haala hundaatti jijjiiraa.",
+      "selectPrompt": "Odeeffannoo isaa dubbisuuf fi haala isaa haaromsuuf tarree keessaa gabaasa filadhaa.",
+      "regionLabel": "Naannoo",
+      "dateLabel": "Guyyaa gochaa",
+      "submissionLabel": "Gabaasaa",
+      "anonymousValue": "ID herregaa hin kuufamne",
+      "namedValue": "ID herregaa: {{id}}",
+      "descriptionLabel": "Ibsa",
+      "downloadEvidence": "Ragaa buufadhu",
+      "updateHeading": "Haala gamaaggamaa haaromsi",
+      "notePlaceholder": "Fuula haalaatiif yaadannoo gabaabaa fi ifa ta'e barreessaa (dirqama)...",
+      "noteRequired": "Osoo hin olkaa'in maaloo yaadannoo gabaabaa (yoo xiqqaate qubee 3) barreessaa.",
+      "saveBtn": "Haala olkaa'i",
+      "savingBtn": "Olkaa'aa jira...",
+      "confirmCloseTitle": "Gabaasa kana akka cufameetti mallatteessuu?",
+      "confirmCloseBody": "Gabaasa cufuun gamaaggamni xumuramuu agarsiisa. Yoo barbaachise booda deebisanii banuun ni danda'ama.",
+      "confirmCloseBtn": "Eeyyee, cufi"
+    },
+    "adminJustice": {
+      "title": "Bulchiinsa Haqaa fi Itti Gaafatamummaa",
+      "subtitle": "Odeeffannoo itti gaafatamummaa uumaa, mirkaneessaa fi maxxansaa. Kan mirkanaa'anii fi madda rasmii qaban qofti uummataaf mul'atu.",
+      "createHeading": "Galmee wixinee dabali (Odeeffannoo yaalii)",
+      "titlePlaceholder": "Mata duree dhimmaa ykn murtee",
+      "urlPlaceholder": "URL madda rasmii (https://...)",
+      "summaryPlaceholder": "Cuunfaa gabaabaa fi ifa ta'e...",
+      "decisionPlaceholder": "Murtee rasmii",
+      "sanctionPlaceholder": "Adabbii ykn tarkaanfii",
+      "photoLabel": "Suuraa filannoo (JPG, PNG ykn WebP, hanga 2 MB)",
+      "photoChoose": "Suuraa filadhu (dirqama miti)",
+      "photoReplace": "Suuraa jijjiiri",
+      "photoRemove": "Suuraa haqi",
+      "photoAltPlaceholder": "Dubbisaa iskiriiniif suuraa ibsi (alt text)",
+      "photoPermissionLabel": "Suuraa kanaaf hayyama ykn madda rasmii qaba",
+      "photoPermissionError": "Suuraa fe'uun dura maaloo sanduuqa hayyamaa mallatteessaa.",
+      "createBtn": "Wixinee olkaa'i",
+      "creatingBtn": "Olkaa'aa jira...",
+      "loading": "Galmeewwan fe'amaa jiru...",
+      "emptyTitle": "Ammaaf galmeen hin jiru",
+      "emptyHint": "Wixinee keessan jalqabaa dabaluuf unka olii fayyadamaa.",
+      "verifiedBadge": "Kan mirkanaa'e",
+      "unverifiedBadge": "Mirkaneessa barbaada",
+      "publishedBadge": "Uummataaf maxxanfame",
+      "draftBadge": "Wixinee",
+      "verifyBtn": "Mirkanaa'eera jedhi",
+      "publishBtn": "Gara /justice maxxansi",
+      "unpublishBtn": "Uummata irraa haqi",
+      "confirmUnpublishTitle": "Galmee kana uummata irraa haquu?",
+      "confirmUnpublishBody": "Hanga irra deebi'amee maxxanfamutti fuula Haqaa uummataa irraa ni dhokfama.",
+      "confirmUnpublishBtn": "Eeyyee, haqi"
+    },
+    "translate": {
+      "badge": "Maashinaan hiikame",
+      "viewOriginal": "Kan jalqabaa ilaali",
+      "showTranslation": "Hiika agarsiisi",
+      "translating": "Hiikaa jira...",
+      "unavailable": "Hiikni amma hin argamu. Barreeffamni jalqabaa mul'ataa jira."
+    }
+  }
 }

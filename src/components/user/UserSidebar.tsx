@@ -2,9 +2,10 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   BookOpen,
-  Info,
   LayoutDashboard,
   MessageCircle,
+  Scale,
+  ShieldAlert,
   User,
   X,
 } from "lucide-react";
@@ -15,7 +16,8 @@ const navItems = [
   { label: "common.profile", path: "/user/profile", icon: User },
   { label: "common.advisorChat", path: "/user/dashboard/chat", icon: MessageCircle },
   { label: "common.awareness", path: "/awareness", icon: BookOpen },
-  
+  { label: "common.reportInjustice", path: "/report-injustice", icon: ShieldAlert },
+  { label: "common.justiceAccountability", path: "/justice", icon: Scale },
 ];
 
 type UserSidebarProps = {

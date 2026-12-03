@@ -4,6 +4,8 @@ import {
   LogOut,
   MessageSquare,
   Megaphone,
+  Scale,
+  Shield,
   UserRoundPlus,
   UsersRound,
   X,
@@ -41,6 +43,16 @@ const navItems = [
     labelKey: "admin.navigation.messages",
     path: "/admin/messages",
     icon: MessageSquare,
+  },
+  {
+    labelKey: "admin.navigation.civicReports",
+    path: "/admin/civic",
+    icon: Shield,
+  },
+  {
+    labelKey: "admin.navigation.justiceEntries",
+    path: "/admin/justice",
+    icon: Scale,
   },
 ];
 

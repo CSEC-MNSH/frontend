@@ -1,4 +1,4 @@
-export type Language = "am" | "om" | "en";
+export type Language = "am" | "om" | "en" | "ti";
 
 export interface Session {
   safelink_id: string;

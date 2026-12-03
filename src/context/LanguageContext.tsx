@@ -25,7 +25,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const savedSession = localStorage.getItem("safelink_session");
       if (savedSession) {
         const session = JSON.parse(savedSession);
-        if (session?.language === "en" || session?.language === "am" || session?.language === "om") {
+        if (
+          session?.language === "en" ||
+          session?.language === "am" ||
+          session?.language === "om" ||
+          session?.language === "ti"
+        ) {
           return session.language;
         }
       }

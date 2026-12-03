@@ -6,6 +6,7 @@ const choices: { value: Language; label: string }[] = [
   { value: "en", label: "EN" },
   { value: "am", label: "አማ" },
   { value: "om", label: "OM" },
+  { value: "ti", label: "ትግ" },
 ];
 
 export default function LanguageSwitcher() {

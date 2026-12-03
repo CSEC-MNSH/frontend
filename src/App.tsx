@@ -59,6 +59,11 @@ import CreateAdvisor from "./pages/admin/CreateAdvisor";
 import Advisors from "./pages/admin/Advisors";
 import AdminAdvisorChat from "./pages/admin/AdminAdvisorChat";
 import AdminMessages from "./pages/admin/AdminMessages";
+import AdminCivicReports from "./pages/admin/AdminCivicReports";
+import AdminJustice from "./pages/admin/AdminJustice";
+import ReportInjusticePage from "./pages/ReportInjusticePage";
+import ReportInjusticeStatusPage from "./pages/ReportInjusticeStatusPage";
+import JusticePage from "./pages/JusticePage";
 
 // =========================
 // Admin Components
@@ -149,7 +154,7 @@ function App() {
   return (
     <BrowserRouter>
       <LanguageSwitcher />
-      <Assistant />
+    {/*  <Assistant /> */}
       <Routes>
         {/* =====================================================
             PUBLIC ROUTES
@@ -173,6 +178,12 @@ function App() {
         />
 
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/report-injustice" element={<ReportInjusticePage />} />
+        <Route
+          path="/report-injustice/status"
+          element={<ReportInjusticeStatusPage />}
+        />
+        <Route path="/justice" element={<JusticePage />} />
 
         {/* =====================================================
             USER DASHBOARD
@@ -274,6 +285,8 @@ function App() {
 
         <Route path="/admin" element={<AdminProtectedRoute />}>
           <Route element={<AdminLayout />}>
+            <Route path="civic" element={<AdminCivicReports />} />
+            <Route path="justice" element={<AdminJustice />} />
             {/* Admin Dashboard */}
             <Route path="dashboard" element={<AdminDashboard />} />
 
