@@ -14,5 +14,13 @@ export function getSafelinkId(): string {
 }
 
 export function getSavedLanguage(): Language {
-  return readSavedSession()?.language ?? "en";
+  const fromSession = readSavedSession()?.language;
+  if (fromSession === "am" || fromSession === "om" || fromSession === "en") {
+    return fromSession;
+  }
+  const standalone = localStorage.getItem("safelink_language");
+  if (standalone === "am" || standalone === "om" || standalone === "en") {
+    return standalone;
+  }
+  return "en";
 }

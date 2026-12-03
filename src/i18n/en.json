@@ -1112,5 +1112,145 @@
   "quickExit.weather": "Weather",
   "quickExit.weatherDescription": "Check the latest weather forecast and conditions for your area.",
   "quickExit.whatsHappening": "What's happening",
-  "quickExit.dailyUpdates": "Daily updates"
+  "quickExit.dailyUpdates": "Daily updates",
+  "auth": {
+    "register": {
+      "chooseTitle": "Create your SafeLink account",
+      "chooseSubtitle": "Choose the level of privacy that feels safest for you.",
+      "anonymousCardTitle": "Anonymous Account",
+      "anonymousCardDescription": "No name, phone number, email, age, gender, or address is collected. You choose a password and receive a one-time recovery code.",
+      "chooseAnonymous": "Continue anonymously",
+      "confidentialCardTitle": "Confidential Account",
+      "confidentialCardDescription": "Optionally share contact details and safe contact preferences for account recovery. Advisors, administrators, and reviewers never see these details.",
+      "chooseConfidential": "Create confidential account",
+      "alreadyHaveAccount": "Already have a SafeLink account?",
+      "anonymousFormTitle": "Create an anonymous account",
+      "anonymousFormSubtitle": "Nothing personal is required. Choose a strong password you will remember.",
+      "anonymousHonestWarning": "Important: Because we do not store your email or phone, if you lose both your password and your recovery code, your account cannot be recovered.",
+      "creating": "Creating account...",
+      "createAnonymousButton": "Create anonymous account",
+      "confidentialFormTitle": "Create a confidential account",
+      "confidentialFormSubtitle": "All personal fields are optional. Only add what you feel comfortable sharing.",
+      "confidentialPrivacyNote": "Your personal details are kept strictly separate. Advisors, administrators, and reviewers only see your SafeLink ID.",
+      "createConfidentialButton": "Create confidential account"
+    },
+    "fields": {
+      "password": "Password",
+      "passwordPlaceholder": "Enter 8–72 characters",
+      "passwordHint": "Use between 8 and 72 characters.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your password"
+    },
+    "confidential": {
+      "name": "Name",
+      "namePlaceholder": "Optional name or nickname",
+      "age": "Age",
+      "agePlaceholder": "Optional",
+      "gender": "Gender",
+      "genderOptions": {
+        "preferNotToSay": "Prefer not to say",
+        "female": "Female",
+        "male": "Male",
+        "nonBinary": "Non-binary",
+        "other": "Other"
+      },
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+251...",
+      "safeContactTitle": "Safe contact preferences",
+      "preferredMethod": "Preferred contact method",
+      "methods": {
+        "inAppOnly": "In-app only (recommended)",
+        "none": "None",
+        "email": "Email",
+        "phone": "Phone call",
+        "sms": "SMS"
+      },
+      "safeToCall": "Safe to call",
+      "safeToLeaveMessage": "Safe to leave a message",
+      "doNotContact": "Do not contact me"
+    },
+    "recovery": {
+      "oneTimeTitle": "Your one-time recovery code",
+      "oneTimeDescription": "This recovery code is shown only once. Save it somewhere safe in case you forget your password.",
+      "copyCode": "Copy code",
+      "downloadCode": "Download backup",
+      "savedCheckbox": "I have saved my recovery code in a safe place"
+    },
+    "verify": {
+      "title": "Verify recovery contact",
+      "subtitle": "Verify your email or phone now if you want to use it for password recovery later.",
+      "verifiedBadge": "Verified",
+      "sendCode": "Send code",
+      "codePlaceholder": "6-digit code",
+      "verifyButton": "Verify",
+      "codeSent": "Verification code sent.",
+      "sendFailed": "We could not send a verification code right now. Please try again.",
+      "invalidFormat": "Please enter the 6-digit verification code.",
+      "verifiedSuccess": "Contact verified successfully.",
+      "invalidCode": "The verification code is incorrect or has expired."
+    },
+    "login": {
+      "idLabel": "Account ID",
+      "idPlaceholder": "e.g. SF-2026-8K4P92",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot Password?",
+      "loginButton": "Login",
+      "createAccount": "Create Account"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Select your account type to recover access safely.",
+      "tabs": {
+        "anonymous": "Anonymous",
+        "confidential": "Confidential",
+        "professional": "Staff"
+      },
+      "recoveryCodeLabel": "Recovery code",
+      "recoveryCodePlaceholder": "XXXX-XXXX-XXXX-XXXX-XXXX",
+      "recoveryCodeRequired": "Please enter your recovery code.",
+      "invalidRecovery": "The ID or recovery code could not be verified.",
+      "resetButton": "Reset password",
+      "newRecoveryTitle": "Your password has been updated",
+      "newRecoveryDescription": "Your old recovery code is no longer valid. Save this new recovery code before continuing.",
+      "returnToLogin": "Return to Login",
+      "channelLabel": "Recovery contact method",
+      "professionalEmail": "Registered professional email",
+      "contactRequired": "Please enter your verified email or phone.",
+      "genericCodeSent": "If a matching verified contact is on file, a 6-digit code has been sent.",
+      "requestFailed": "We could not process your request right now. Please try again.",
+      "sendCode": "Send verification code",
+      "resetFailed": "We could not update your password. Please request a new code and try again.",
+      "passwordUpdated": "Your password has been updated. You can now log in."
+    },
+    "reviewer": {
+      "heading": "Reviewer Dashboard",
+      "welcome": "Welcome, {{name}}",
+      "roleName": "Reviewer",
+      "comingSoon": "Reviewer workspace tools are coming soon. Your account and session controls are active.",
+      "accountRoleLabel": "Account role",
+      "roles": {
+        "advisor": "Advisor",
+        "reviewer": "Reviewer"
+      },
+      "createdSuccess": "Reviewer account created and credentials sent by email.",
+      "createFailed": "Unable to create reviewer account. Please check the details and try again."
+    },
+    "errors": {
+      "passwordRequired": "Please enter a password.",
+      "passwordLength": "Password must be between 8 and 72 characters.",
+      "passwordsMismatch": "Passwords do not match.",
+      "invalidAge": "Please enter a valid age.",
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidPhone": "Please enter a valid phone number.",
+      "contactConflict": "This email or phone number is already in use.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "network": "Unable to connect right now. Please check your connection and try again.",
+      "checkFields": "Please check your entries and try again.",
+      "invalidCredentials": "ID or password is incorrect.",
+      "changePasswordFailed": "Unable to update your password. Please try again."
+    }
+  }
 }

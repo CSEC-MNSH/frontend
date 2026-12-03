@@ -1112,5 +1112,145 @@
   "quickExit.weather": "Haala qilleensaa",
   "quickExit.weatherDescription": "Tilmaama fi haala qilleensaa naannoo keessanii isa haaraa ilaalaa.",
   "quickExit.whatsHappening": "Maal ta'aa jira",
-  "quickExit.dailyUpdates": "Odeeffannoo haaraa guyyaa guyyaa"
+  "quickExit.dailyUpdates": "Odeeffannoo haaraa guyyaa guyyaa",
+  "auth": {
+    "register": {
+      "chooseTitle": "Herrega SafeLink keessan uumaa",
+      "chooseSubtitle": "Sadarkaa dhuunfummaa isiniif nageenya qabu filadhaa.",
+      "anonymousCardTitle": "Herrega Maqaa-malee",
+      "anonymousCardDescription": "Maqaan, lakkoofsi bilbilaa, imeeyiliin, umriin, saalli ykn teessoon hin funaanamu. Jecha darbii filattu; koodii deebisaa yeroo tokko mul'atu argattu.",
+      "chooseAnonymous": "Maqaa-malee itti fufi",
+      "confidentialCardTitle": "Herrega Iccitii",
+      "confidentialCardDescription": "Deebisa jecha darbiitiif odeeffannoo quunnamtii fi filannoo nageenyaa dabalaa. Gorsitoonni, bulchitoonnii fi gamaaggamtoonni odeeffannoo kana gonkumaa hin argan.",
+      "chooseConfidential": "Herrega iccitii uumi",
+      "alreadyHaveAccount": "Duraan herrega SafeLink qabduu?",
+      "anonymousFormTitle": "Herrega maqaa-malee uumi",
+      "anonymousFormSubtitle": "Odeeffannoon dhuunfaa hin barbaachisu. Jecha darbii cimaa yaadattan filadhaa.",
+      "anonymousHonestWarning": "Hubachiisa barbaachisaa: Imeeyilii ykn bilbila keessan waan hin kuufneef, jecha darbii fi koodii deebisaa lamaanuu yoo dhabdan herregni keessan deebi'uu hin danda'u.",
+      "creating": "Herregni uumamaa jira...",
+      "createAnonymousButton": "Herrega maqaa-malee uumi",
+      "confidentialFormTitle": "Herrega iccitii uumi",
+      "confidentialFormSubtitle": "Odeeffannoon dhuunfaa hundi dirqama miti. Waan qooduu barbaaddan qofa galchaa.",
+      "confidentialPrivacyNote": "Odeeffannoon dhuunfaa keessan addatti eegama. Gorsitoonni, bulchitoonnii fi gamaaggamtoonni lakkoofsa SafeLink keessan qofa argu.",
+      "createConfidentialButton": "Herrega iccitii uumi"
+    },
+    "fields": {
+      "password": "Jecha darbii",
+      "passwordPlaceholder": "Arfiilee 8–72 galchaa",
+      "passwordHint": "Arfiilee 8 hanga 72 fayyadamaa.",
+      "newPassword": "Jecha darbii haaraa",
+      "confirmPassword": "Jecha darbii mirkaneessi",
+      "confirmPasswordPlaceholder": "Jecha darbii keessan irra deebi'aa galchaa"
+    },
+    "confidential": {
+      "name": "Maqaa",
+      "namePlaceholder": "Maqaa ykn maqaa masoo (dirqama miti)",
+      "age": "Umrii",
+      "agePlaceholder": "Dirqama miti",
+      "gender": "Saala",
+      "genderOptions": {
+        "preferNotToSay": "Ibsuu hin barbaadu",
+        "female": "Dubartii",
+        "male": "Dhiira",
+        "nonBinary": "Lamaanuu miti",
+        "other": "Kan biraa"
+      },
+      "email": "Imeeyilii",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Bilbila",
+      "phonePlaceholder": "+251...",
+      "safeContactTitle": "Filannoo quunnamtii nageenyaa",
+      "preferredMethod": "Karaa quunnamtii filatamaa",
+      "methods": {
+        "inAppOnly": "Appii keessatti qofa (gorfama)",
+        "none": "Homaa",
+        "email": "Imeeyilii",
+        "phone": "Bilbila",
+        "sms": "Ergaa gabaabaa (SMS)"
+      },
+      "safeToCall": "Bilbiluun nageenya qaba",
+      "safeToLeaveMessage": "Ergaa dhiisuun nageenya qaba",
+      "doNotContact": "Na hin quunnaminaa"
+    },
+    "recovery": {
+      "oneTimeTitle": "Koodii deebisaa yeroo tokkoo",
+      "oneTimeDescription": "Koodiin deebisaa kun yeroo tokko qofa mul'ata. Jecha darbii yoo dagattan itti fayyadamuuf iddoo nageenya qabutti olkaa'aa.",
+      "copyCode": "Koodii garagalchi",
+      "downloadCode": "Kuusaa buufadhu",
+      "savedCheckbox": "Koodii deebisaa koo iddoo nageenya qabutti olkaa'eera"
+    },
+    "verify": {
+      "title": "Quunnamtii deebisaa mirkaneessi",
+      "subtitle": "Booda deebisa jecha darbiitiif itti fayyadamuuf imeeyilii ykn bilbila keessan amma mirkaneessaa.",
+      "verifiedBadge": "Mirkanaa'eera",
+      "sendCode": "Koodii ergi",
+      "codePlaceholder": "Koodii dijiitii 6",
+      "verifyButton": "Mirkaneessi",
+      "codeSent": "Koodiin mirkaneessaa ergameera.",
+      "sendFailed": "Amma koodii mirkaneessaa erguu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
+      "invalidFormat": "Maaloo koodii mirkaneessaa dijiitii 6 galchaa.",
+      "verifiedSuccess": "Quunnamtiin milkaa'inaan mirkanaa'eera.",
+      "invalidCode": "Koodiin mirkaneessaa dogoggora ykn yeroon isaa darbeera."
+    },
+    "login": {
+      "idLabel": "Lakkoofsa Eenyummaa (ID)",
+      "idPlaceholder": "fkn. SF-2026-8K4P92",
+      "passwordPlaceholder": "Jecha darbii keessan galchaa",
+      "forgotPassword": "Jecha darbii dagattanii?",
+      "loginButton": "Seeni",
+      "createAccount": "Herrega Uumi"
+    },
+    "forgot": {
+      "title": "Jecha darbii haaromsi",
+      "subtitle": "Karaa nageenya qabuun deebisuuf gosa herrega keessanii filadhaa.",
+      "tabs": {
+        "anonymous": "Maqaa-malee",
+        "confidential": "Iccitii",
+        "professional": "Hojjataa"
+      },
+      "recoveryCodeLabel": "Koodii deebisaa",
+      "recoveryCodePlaceholder": "XXXX-XXXX-XXXX-XXXX-XXXX",
+      "recoveryCodeRequired": "Maaloo koodii deebisaa keessan galchaa.",
+      "invalidRecovery": "Lakkoofsi eenyummaa ykn koodiin deebisaa mirkanaa'uu hin dandeenye.",
+      "resetButton": "Jecha darbii jijjiiri",
+      "newRecoveryTitle": "Jechi darbii keessan haaromfameera",
+      "newRecoveryDescription": "Koodiin deebisaa duraanii hin hojjetu. Itti fufuun dura koodii haaraa kana olkaa'aa.",
+      "returnToLogin": "Gara seensaatti deebi'i",
+      "channelLabel": "Karaa quunnamtii deebisaa",
+      "professionalEmail": "Imeeyilii ogummaa galmaa'e",
+      "contactRequired": "Maaloo imeeyilii ykn bilbila mirkanaa'e galchaa.",
+      "genericCodeSent": "Quunnamtiin mirkanaa'e yoo jiraate, koodiin dijiitii 6 ergameera.",
+      "requestFailed": "Gaaffii keessan amma raawwachuu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
+      "sendCode": "Koodii mirkaneessaa ergi",
+      "resetFailed": "Jecha darbii haaromsuu hin dandeenye. Maaloo koodii haaraa gaafadhaa.",
+      "passwordUpdated": "Jechi darbii keessan haaromfameera. Amma seenuu dandeessu."
+    },
+    "reviewer": {
+      "heading": "Daashboordii Gamaaggamaa",
+      "welcome": "Baga nagaan dhuftan, {{name}}",
+      "roleName": "Gamaaggamaa",
+      "comingSoon": "Meeshaaleen gamaaggamaa dhiyootti ni dhufu. Herregnii fi to'annoon seensaa keessan hojii irra jiru.",
+      "accountRoleLabel": "Gahee herregaa",
+      "roles": {
+        "advisor": "Gorsaa",
+        "reviewer": "Gamaaggamaa"
+      },
+      "createdSuccess": "Herregni gamaaggamaa uumamee ragaan seensaa imeeyiliin ergameera.",
+      "createFailed": "Herrega gamaaggamaa uumuun hin danda'amne. Odeeffannoo ilaalaa irra deebi'aa yaalaa."
+    },
+    "errors": {
+      "passwordRequired": "Maaloo jecha darbii galchaa.",
+      "passwordLength": "Jechi darbii arfiilee 8 hanga 72 ta'uu qaba.",
+      "passwordsMismatch": "Jechi darbii wal hin simu.",
+      "invalidAge": "Maaloo umrii sirrii galchaa.",
+      "invalidEmail": "Maaloo imeeyilii sirrii galchaa.",
+      "invalidPhone": "Maaloo lakkoofsa bilbilaa sirrii galchaa.",
+      "contactConflict": "Imeeyiliin ykn lakkoofsi bilbilaa kun duraan itti fayyadamameera.",
+      "rateLimited": "Yaaliin baay'ateera. Maaloo daqiiqaa muraasa eegaa irra deebi'aa yaalaa.",
+      "network": "Amma wal quunnamuun hin danda'amne. Maaloo quunnamtii keessan ilaalaa irra deebi'aa yaalaa.",
+      "checkFields": "Maaloo odeeffannoo galchitan ilaalaa irra deebi'aa yaalaa.",
+      "invalidCredentials": "Lakkoofsi eenyummaa ykn jechi darbii sirrii miti.",
+      "changePasswordFailed": "Jecha darbii haaromsuun hin danda'amne. Maaloo irra deebi'aa yaalaa."
+    }
+  }
 }

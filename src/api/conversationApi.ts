@@ -1,7 +1,20 @@
 import axios from "axios";
 import type { AudioMetadata } from "./voiceAudioApi";
+import { getAuthToken } from "../services/auth";
 
 const API_URL = "http://localhost:5000/api/conversations";
+
+const apiClient = axios.create({
+  withCredentials: true,
+});
+
+apiClient.interceptors.request.use((config) => {
+  const token = getAuthToken();
+  if (token && !config.headers.Authorization) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 export type Sender = "user" | "advisor";
 
@@ -69,7 +82,7 @@ export const requestAdvisor = async (
   session_id: string,
   advisor_type: AdvisorType,
 ): Promise<Conversation> => {
-  const response = await axios.post<RequestConversationResponse>(
+  const response = await apiClient.post<RequestConversationResponse>(
     `${API_URL}/request`,
     {
       session_id,
@@ -88,7 +101,7 @@ export const getUserConversation = async (
   session_id: string,
 ): Promise<Conversation | null> => {
   try {
-    const response = await axios.get<ConversationResponse>(
+    const response = await apiClient.get<ConversationResponse>(
       `${API_URL}/session/${session_id}`,
     );
 
@@ -109,7 +122,7 @@ export const getUserConversation = async (
 export const getUserConversations = async (
   session_id: string,
 ): Promise<Conversation[]> => {
-  const response = await axios.get<ConversationsResponse>(
+  const response = await apiClient.get<ConversationsResponse>(
     `${API_URL}/session/${session_id}/all`,
   );
 
@@ -123,7 +136,7 @@ export const getUserConversations = async (
 export const getConversation = async (
   conversationId: string,
 ): Promise<Conversation> => {
-  const response = await axios.get<ConversationResponse>(
+  const response = await apiClient.get<ConversationResponse>(
     `${API_URL}/${conversationId}`,
   );
 
@@ -141,7 +154,7 @@ export const sendMessage = async (
   urgent = false,
   replyTo?: string | null,
 ): Promise<Conversation> => {
-  const response = await axios.post<ConversationResponse>(
+  const response = await apiClient.post<ConversationResponse>(
     `${API_URL}/${conversationId}/message`,
     {
       sender,
@@ -163,7 +176,7 @@ export const editMessage = async (
   messageId: string,
   text: string,
 ): Promise<Conversation> => {
-  const response = await axios.patch<ConversationResponse>(
+  const response = await apiClient.patch<ConversationResponse>(
     `${API_URL}/${conversationId}/message/${messageId}`,
     {
       text,
@@ -191,7 +204,7 @@ export const deleteMessage = async (
     headers["x-session-id"] = options.sessionId;
   }
 
-  const response = await axios.delete<ConversationResponse>(
+  const response = await apiClient.delete<ConversationResponse>(
     `${API_URL}/${conversationId}/message/${messageId}`,
     {
       headers,
@@ -223,7 +236,7 @@ export const clearConversationMessages = async (
     headers["x-session-id"] = options.sessionId;
   }
 
-  const response = await axios.delete<ConversationResponse>(
+  const response = await apiClient.delete<ConversationResponse>(
     `${API_URL}/${conversationId}/messages`,
     {
       headers,
@@ -246,7 +259,7 @@ export const markConversationSeen = async (
   conversationId: string,
   viewer: "user" | "advisor",
 ): Promise<Conversation> => {
-  const response = await axios.patch<ConversationResponse>(
+  const response = await apiClient.patch<ConversationResponse>(
     `${API_URL}/${conversationId}/seen`,
     {
       viewer,

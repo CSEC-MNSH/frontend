@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getAuthToken } from "../services/auth";
 
 const API_BASE = "http://localhost:5000/api";
 
@@ -26,9 +27,11 @@ export interface VoiceAuthContext {
 
 export function buildVoiceAuthHeaders(auth: VoiceAuthContext): Record<string, string> {
   const headers: Record<string, string> = {};
-  if (auth.token) {
-    headers.Authorization = `Bearer ${auth.token}`;
-  } else if (auth.sessionId) {
+  const token = auth.token || getAuthToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  if (auth.sessionId) {
     headers["x-session-id"] = auth.sessionId;
   }
   return headers;
@@ -82,6 +85,7 @@ export async function uploadVoiceNote(params: {
     formData,
     {
       headers: buildVoiceAuthHeaders(params.auth),
+      withCredentials: true,
       signal: params.signal,
     },
   );
@@ -100,6 +104,7 @@ export async function fetchSignedAudioUrl(params: {
     `${base}/messages/${encodeURIComponent(params.messageId)}/audio`,
     {
       headers: buildVoiceAuthHeaders(params.auth),
+      withCredentials: true,
     },
   );
   return response.data;

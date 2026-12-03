@@ -6,6 +6,7 @@ import QuickExit from "../QuickExit";
 import { getUserConversations } from "../../api/conversationApi";
 import UserSidebar from "./UserSidebar";
 import { getSafelinkId } from "../../services/session";
+import { logoutUnified } from "../../api/authApi";
 import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
 import { clearVoiceNoticeForRole } from "../voice/VoiceNoticeModal";
 
@@ -90,14 +91,13 @@ export default function UserLayout() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [mobileMenuOpen]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     cancelRecording();
     const sessionId = readSessionId();
     if (sessionId) {
-      localStorage.removeItem(`safelink_selected_advisor_${sessionId}`);
       clearVoiceNoticeForRole("user", sessionId);
     }
-    localStorage.removeItem("safelink_session");
+    await logoutUnified();
     setMobileMenuOpen(false);
     navigate("/login", { replace: true });
   };

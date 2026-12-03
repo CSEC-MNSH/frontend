@@ -1,11 +1,30 @@
 import { io } from "socket.io-client";
+import { getAuthToken } from "./auth";
 
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
 
 const socket = io(SOCKET_URL, {
   autoConnect: true,
+  withCredentials: true,
   transports: ["websocket", "polling"],
+  auth: (cb) => {
+    const token = getAuthToken();
+    cb(token ? { token } : {});
+  },
 });
+
+export function disconnectSocket(): void {
+  if (socket.connected || socket.active) {
+    socket.disconnect();
+  }
+}
+
+export function reconnectSocket(): void {
+  if (socket.connected) {
+    socket.disconnect();
+  }
+  socket.connect();
+}
 
 socket.on("connect", () => {
   console.log("[Socket] Connected:", socket.id);

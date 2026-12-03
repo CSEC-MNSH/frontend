@@ -1,11 +1,5 @@
-import { Navigate, Outlet } from "react-router-dom";
+import RoleProtectedRoute from "../auth/RoleProtectedRoute";
 
 export default function AdminProtectedRoute() {
-  const token = localStorage.getItem("adminToken");
-
-  if (!token) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
-  return <Outlet />;
+  return <RoleProtectedRoute allowedRoles={["admin"]} />;
 }

@@ -14,6 +14,10 @@ function getInitialLanguage(): Language {
         return language;
       }
     }
+    const savedLang = localStorage.getItem("safelink_language");
+    if (savedLang === "en" || savedLang === "am" || savedLang === "om") {
+      return savedLang;
+    }
   } catch (error) {
     console.error("Unable to read saved session language:", error);
   }

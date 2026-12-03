@@ -89,9 +89,9 @@ function formatDate(
 }
 
 function getInitials(sessionId: string) {
-  const clean = sessionId.replace(/^SL-/i, "");
+  const clean = sessionId.replace(/^(SF|SAFE|SL)-\d{4}-|^(SF|SAFE|SL)-/i, "");
 
-  return clean.slice(0, 2).toUpperCase() || "SL";
+  return clean.slice(0, 2).toUpperCase() || "SF";
 }
 
 type RecommendationFacility = {

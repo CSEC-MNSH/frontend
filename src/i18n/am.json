@@ -1112,5 +1112,145 @@
   "quickExit.weather": "የአየር ሁኔታ",
   "quickExit.weatherDescription": "ለአካባቢዎ የቅርብ ጊዜ የአየር ትንበያና ሁኔታ ይመልከቱ።",
   "quickExit.whatsHappening": "ምን እየተከናወነ ነው",
-  "quickExit.dailyUpdates": "ዕለታዊ ወቅታዊ መረጃዎች"
+  "quickExit.dailyUpdates": "ዕለታዊ ወቅታዊ መረጃዎች",
+  "auth": {
+    "register": {
+      "chooseTitle": "የSafeLink መለያዎን ይፍጠሩ",
+      "chooseSubtitle": "ለእርስዎ የበለጠ ደህንነት የሚሰማዎትን የግላዊነት ደረጃ ይምረጡ።",
+      "anonymousCardTitle": "ስም-አልባ መለያ",
+      "anonymousCardDescription": "ስም፣ ስልክ ቁጥር፣ ኢሜይል፣ ዕድሜ፣ ፆታ ወይም አድራሻ አይሰበሰብም። የይለፍ ቃል ይመርጣሉ እና አንድ ጊዜ የሚታይ የመልሶ ማግኛ ኮድ ይቀበላሉ።",
+      "chooseAnonymous": "ስም-አልባ ሆነው ይቀጥሉ",
+      "confidentialCardTitle": "ሚስጥራዊ መለያ",
+      "confidentialCardDescription": "ለይለፍ ቃል መልሶ ማግኛ አማራጭ የመገኛ መረጃ እና ደህንነቱ የተጠበቀ የመገኛ ምርጫዎችን ያክሉ። አማካሪዎች፣ አስተዳዳሪዎች እና ገምጋሚዎች ይህን መረጃ አያዩም።",
+      "chooseConfidential": "ሚስጥራዊ መለያ ይፍጠሩ",
+      "alreadyHaveAccount": "አስቀድመው የSafeLink መለያ አለዎት?",
+      "anonymousFormTitle": "ስም-አልባ መለያ ይፍጠሩ",
+      "anonymousFormSubtitle": "ምንም የግል መረጃ አያስፈልግም። የሚያስታውሱትን ጠንካራ የይለፍ ቃል ይምረጡ።",
+      "anonymousHonestWarning": "ጠቃሚ ማሳሰቢያ፡ ኢሜይልዎን ወይም ስልክዎን ስለማናስቀምጥ፣ የይለፍ ቃልዎን እና የመልሶ ማግኛ ኮድዎን ሁለቱንም ካጡ መለያዎን መመለስ አይቻልም።",
+      "creating": "መለያ በመፍጠር ላይ...",
+      "createAnonymousButton": "ስም-አልባ መለያ ፍጠር",
+      "confidentialFormTitle": "ሚስጥራዊ መለያ ይፍጠሩ",
+      "confidentialFormSubtitle": "ሁሉም የግል መረጃዎች አማራጭ ናቸው። ለማጋራት ምቾት የሚሰማዎትን ብቻ ያስገቡ።",
+      "confidentialPrivacyNote": "የግል መረጃዎ በጥብቅ ተለይቶ ይቀመጣል። አማካሪዎች፣ አስተዳዳሪዎች እና ገምጋሚዎች የSafeLink መለያ ቁጥርዎን ብቻ ያያሉ።",
+      "createConfidentialButton": "ሚስጥራዊ መለያ ፍጠር"
+    },
+    "fields": {
+      "password": "የይለፍ ቃል",
+      "passwordPlaceholder": "ከ8 እስከ 72 ቁምፊዎች ያስገቡ",
+      "passwordHint": "ከ8 እስከ 72 ቁምፊዎች ይጠቀሙ።",
+      "newPassword": "አዲስ የይለፍ ቃል",
+      "confirmPassword": "የይለፍ ቃል ያረጋግጡ",
+      "confirmPasswordPlaceholder": "የይለፍ ቃልዎን እንደገና ያስገቡ"
+    },
+    "confidential": {
+      "name": "ስም",
+      "namePlaceholder": "አማራጭ ስም ወይም ቅጽል ስም",
+      "age": "ዕድሜ",
+      "agePlaceholder": "አማራጭ",
+      "gender": "ፆታ",
+      "genderOptions": {
+        "preferNotToSay": "መግለጽ አልፈልግም",
+        "female": "ሴት",
+        "male": "ወንድ",
+        "nonBinary": "ሁለቱም ያልሆነ",
+        "other": "ሌላ"
+      },
+      "email": "ኢሜይል",
+      "emailPlaceholder": "you@example.com",
+      "phone": "ስልክ",
+      "phonePlaceholder": "+251...",
+      "safeContactTitle": "ደህንነቱ የተጠበቀ የመገኛ ምርጫዎች",
+      "preferredMethod": "ተመራጭ የመገኛ ዘዴ",
+      "methods": {
+        "inAppOnly": "በመተግበሪያው ውስጥ ብቻ (የሚመከር)",
+        "none": "ምንም",
+        "email": "ኢሜይል",
+        "phone": "የስልክ ጥሪ",
+        "sms": "ኤስኤምኤስ (SMS)"
+      },
+      "safeToCall": "መደወል ደህንነቱ የተጠበቀ ነው",
+      "safeToLeaveMessage": "መልዕክት መተው ደህንነቱ የተጠበቀ ነው",
+      "doNotContact": "አትገናኙኝ"
+    },
+    "recovery": {
+      "oneTimeTitle": "አንድ ጊዜ የሚታይ የመልሶ ማግኛ ኮድዎ",
+      "oneTimeDescription": "ይህ የመልሶ ማግኛ ኮድ የሚታየው አንድ ጊዜ ብቻ ነው። የይለፍ ቃልዎን ቢረሱ እንዲጠቀሙበት በደህንነቱ የተጠበቀ ቦታ ያስቀምጡት።",
+      "copyCode": "ኮዱን ቅዳ",
+      "downloadCode": "ቅጂ አውርድ",
+      "savedCheckbox": "የመልሶ ማግኛ ኮዴን ደህንነቱ በተጠበቀ ቦታ አስቀምጫለሁ"
+    },
+    "verify": {
+      "title": "የመልሶ ማግኛ መገኛ ያረጋግጡ",
+      "subtitle": "በኋላ ለይለፍ ቃል መልሶ ማግኛ እንዲጠቀሙበት ኢሜይልዎን ወይም ስልክዎን አሁን ያረጋግጡ።",
+      "verifiedBadge": "ተረጋግጧል",
+      "sendCode": "ኮድ ላክ",
+      "codePlaceholder": "ባለ 6-አሃዝ ኮድ",
+      "verifyButton": "አረጋግጥ",
+      "codeSent": "የማረጋገጫ ኮድ ተልኳል።",
+      "sendFailed": "አሁን የማረጋገጫ ኮድ መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "invalidFormat": "እባክዎ ባለ 6-አሃዝ የማረጋገጫ ኮድ ያስገቡ።",
+      "verifiedSuccess": "መገኛዎ በተሳካ ሁኔታ ተረጋግጧል።",
+      "invalidCode": "የማረጋገጫ ኮዱ የተሳሳተ ነው ወይም ጊዜው አልፎበታል።"
+    },
+    "login": {
+      "idLabel": "የመለያ ቁጥር (ID)",
+      "idPlaceholder": "ለምሳሌ SF-2026-8K4P92",
+      "passwordPlaceholder": "የይለፍ ቃልዎን ያስገቡ",
+      "forgotPassword": "የይለፍ ቃል ረሱ?",
+      "loginButton": "ግባ",
+      "createAccount": "መለያ ፍጠር"
+    },
+    "forgot": {
+      "title": "የይለፍ ቃልዎን ዳግም ያስጀምሩ",
+      "subtitle": "መዳረሻዎን በደህንነት ለመመለስ የመለያዎን አይነት ይምረጡ።",
+      "tabs": {
+        "anonymous": "ስም-አልባ",
+        "confidential": "ሚስጥራዊ",
+        "professional": "ሰራተኛ"
+      },
+      "recoveryCodeLabel": "የመልሶ ማግኛ ኮድ",
+      "recoveryCodePlaceholder": "XXXX-XXXX-XXXX-XXXX-XXXX",
+      "recoveryCodeRequired": "እባክዎ የመልሶ ማግኛ ኮድዎን ያስገቡ።",
+      "invalidRecovery": "መለያው ወይም የመልሶ ማግኛ ኮዱ ሊረጋገጥ አልቻለም።",
+      "resetButton": "የይለፍ ቃል ዳግም አስጀምር",
+      "newRecoveryTitle": "የይለፍ ቃልዎ ታድሷል",
+      "newRecoveryDescription": "የቀድሞው የመልሶ ማግኛ ኮድ ከአሁን በኋላ አይሰራም። ከመቀጠልዎ በፊት ይህን አዲስ ኮድ ያስቀምጡ።",
+      "returnToLogin": "ወደ መግቢያ ተመለስ",
+      "channelLabel": "የመልሶ ማግኛ መገኛ ዘዴ",
+      "professionalEmail": "የተመዘገበ የሙያ ኢሜይል",
+      "contactRequired": "እባክዎ የተረጋገጠ ኢሜይልዎን ወይም ስልክዎን ያስገቡ።",
+      "genericCodeSent": "የተረጋገጠ ተዛማጅ መገኛ ካለ፣ ባለ 6-አሃዝ ኮድ ተልኳል።",
+      "requestFailed": "ጥያቄዎን አሁን ማስተናገድ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "sendCode": "የማረጋገጫ ኮድ ላክ",
+      "resetFailed": "የይለፍ ቃልዎን ማደስ አልተቻለም። እባክዎ አዲስ ኮድ ጠይቀው እንደገና ይሞክሩ።",
+      "passwordUpdated": "የይለፍ ቃልዎ ታድሷል። አሁን መግባት ይችላሉ።"
+    },
+    "reviewer": {
+      "heading": "የገምጋሚ ዳሽቦርድ",
+      "welcome": "እንኳን ደህና መጡ፣ {{name}}",
+      "roleName": "ገምጋሚ",
+      "comingSoon": "የገምጋሚ መሣሪያዎች በቅርቡ ይመጣሉ። መለያዎ እና የክፍለ ጊዜ ቁጥጥሮች ንቁ ናቸው።",
+      "accountRoleLabel": "የመለያ ሚና",
+      "roles": {
+        "advisor": "አማካሪ",
+        "reviewer": "ገምጋሚ"
+      },
+      "createdSuccess": "የገምጋሚ መለያ ተፈጥሯል እና የመግቢያ መረጃ በኢሜይል ተልኳል።",
+      "createFailed": "የገምጋሚ መለያ መፍጠር አልተቻለም። እባክዎ መረጃውን አረጋግጠው እንደገና ይሞክሩ።"
+    },
+    "errors": {
+      "passwordRequired": "እባክዎ የይለፍ ቃል ያስገቡ።",
+      "passwordLength": "የይለፍ ቃሉ ከ8 እስከ 72 ቁምፊዎች መሆን አለበት።",
+      "passwordsMismatch": "የይለፍ ቃሎቹ አይመሳሰሉም።",
+      "invalidAge": "እባክዎ ትክክለኛ ዕድሜ ያስገቡ።",
+      "invalidEmail": "እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+      "invalidPhone": "እባክዎ ትክክለኛ ስልክ ቁጥር ያስገቡ።",
+      "contactConflict": "ይህ ኢሜይል ወይም ስልክ ቁጥር አስቀድሞ ጥቅም ላይ ውሏል።",
+      "rateLimited": "በጣም ብዙ ሙከራዎች ተደርገዋል። እባክዎ ጥቂት ደቂቃዎችን ጠብቀው እንደገና ይሞክሩ።",
+      "network": "አሁን መገናኘት አልተቻለም። እባክዎ ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
+      "checkFields": "እባክዎ ያስገቡትን መረጃ አረጋግጠው እንደገና ይሞክሩ።",
+      "invalidCredentials": "መለያ ቁጥር ወይም የይለፍ ቃል የተሳሳተ ነው።",
+      "changePasswordFailed": "የይለፍ ቃልዎን ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    }
+  }
 }
