@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { ShieldAlert, X } from "lucide-react";
 
-export type VoiceNoticeRole = "user" | "advisor" | "admin";
+export type VoiceNoticeRole = "user" | "advisor" | "admin" | "reviewer";
 
 function getNoticeStorageKey(role: VoiceNoticeRole, identity: string): string {
   const safeId = identity.trim() || "default";

@@ -224,6 +224,16 @@ export default function LoginPage() {
               {t("auth.login.createAccount")}
             </button>
           </div>
+
+          <div className="mt-3 border-t border-[#E5ECE2] pt-3 text-center">
+            <button
+              type="button"
+              onClick={() => navigate("/report/urgent")}
+              className="text-xs font-semibold text-red-700 hover:underline"
+            >
+              {t("report.urgent.publicLink")}
+            </button>
+          </div>
         </form>
       </div>
     </main>

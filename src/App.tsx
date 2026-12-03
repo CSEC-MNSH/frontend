@@ -23,6 +23,12 @@ import RoleProtectedRoute from "./components/auth/RoleProtectedRoute";
 
 import UserDashboard from "./pages/UserDashboard";
 import UserAdvisorChat from "./pages/UserAdvisorChat";
+import ReportEntryPage from "./pages/reports/ReportEntryPage";
+import UrgentReportPage from "./pages/reports/UrgentReportPage";
+import ReportScreeningPage from "./pages/reports/ReportScreeningPage";
+import ReportMethodPage from "./pages/reports/ReportMethodPage";
+import MyReportsPage from "./pages/reports/MyReportsPage";
+import ReportDetailPage from "./pages/reports/ReportDetailPage";
 
 import AwarenessPage from "./pages/AwarenessPage";
 import LandingPage from "./pages/LandingPage";
@@ -39,6 +45,7 @@ import ChangeRequiredPasswordPage from "./pages/ChangeRequiredPasswordPage";
 // =========================
 
 import ReviewerDashboard from "./pages/ReviewerDashboard";
+import ReviewerReportDetailPage from "./pages/ReviewerReportDetailPage";
 
 // =========================
 // Advisor Pages
@@ -62,6 +69,8 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminAwareness from "./pages/admin/AdminAwareness";
 import CreateAdvisor from "./pages/admin/CreateAdvisor";
 import Advisors from "./pages/admin/Advisors";
+import CreateReviewer from "./pages/admin/CreateReviewer";
+import Reviewers from "./pages/admin/Reviewers";
 import AdminAdvisorChat from "./pages/admin/AdminAdvisorChat";
 import AdminMessages from "./pages/admin/AdminMessages";
 
@@ -178,6 +187,7 @@ function App() {
 
           <Route path="/login" element={<LoginPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/report/urgent" element={<UrgentReportPage />} />
 
           {/* =====================================================
               USER DASHBOARD
@@ -194,6 +204,21 @@ function App() {
               <Route
                 path="/user/advisor-chat"
                 element={<Navigate to="/user/dashboard/chat" replace />}
+              />
+              <Route path="/user/report" element={<ReportEntryPage />} />
+              <Route
+                path="/user/report/urgent"
+                element={<UrgentReportPage />}
+              />
+              <Route
+                path="/user/report/screen"
+                element={<ReportScreeningPage />}
+              />
+              <Route path="/user/report/new" element={<ReportMethodPage />} />
+              <Route path="/user/reports" element={<MyReportsPage />} />
+              <Route
+                path="/user/reports/:reportId"
+                element={<ReportDetailPage />}
               />
             </Route>
             <Route path="/awareness" element={<AwarenessPage />} />
@@ -264,6 +289,8 @@ function App() {
               />
               <Route path="advisors/create" element={<CreateAdvisor />} />
               <Route path="advisors" element={<Advisors />} />
+              <Route path="reviewers/create" element={<CreateReviewer />} />
+              <Route path="reviewers" element={<Reviewers />} />
               <Route
                 path="advisors/:advisorId/chat"
                 element={<AdminAdvisorChat />}
@@ -280,6 +307,10 @@ function App() {
             <Route
               path="/reviewer/dashboard"
               element={<ReviewerDashboard />}
+            />
+            <Route
+              path="/reviewer/reports/:reportId"
+              element={<ReviewerReportDetailPage />}
             />
             <Route
               path="/reviewer/change-password"

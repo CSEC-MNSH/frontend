@@ -2,9 +2,10 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   BookOpen,
-  Info,
+  FileCheck2,
   LayoutDashboard,
   MessageCircle,
+  ShieldAlert,
   User,
   X,
 } from "lucide-react";
@@ -14,13 +15,15 @@ const navItems = [
   { label: "common.dashboard", path: "/user/dashboard", icon: LayoutDashboard },
   { label: "common.profile", path: "/user/profile", icon: User },
   { label: "common.advisorChat", path: "/user/dashboard/chat", icon: MessageCircle },
+  { label: "report.nav.reportGbv", path: "/user/report", icon: ShieldAlert },
+  { label: "report.myReports.title", path: "/user/reports", icon: FileCheck2 },
   { label: "common.awareness", path: "/awareness", icon: BookOpen },
-  
 ];
 
 type UserSidebarProps = {
   mobileMenuOpen: boolean;
   unreadMessages: number;
+  unreadReportUpdates?: number;
   onClose: () => void;
   onLogout: () => void;
 };
@@ -28,6 +31,7 @@ type UserSidebarProps = {
 export default function UserSidebar({
   mobileMenuOpen,
   unreadMessages,
+  unreadReportUpdates = 0,
   onClose,
   onLogout,
 }: UserSidebarProps) {
@@ -95,6 +99,11 @@ export default function UserSidebar({
             {label === "common.advisorChat" && unreadMessages > 0 && (
               <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#2F8F4E] px-1.5 text-[9px] font-bold text-white">
                 {unreadMessages > 9 ? "9+" : unreadMessages}
+              </span>
+            )}
+            {label === "report.myReports.title" && unreadReportUpdates > 0 && (
+              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#2F8F4E] px-1.5 text-[9px] font-bold text-white">
+                {unreadReportUpdates > 9 ? "9+" : unreadReportUpdates}
               </span>
             )}
           </NavLink>

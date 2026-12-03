@@ -190,6 +190,14 @@ function LandingPage({
 
                 <button
                   type="button"
+                  onClick={() => navigate("/report/urgent")}
+                  className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+                >
+                  {t("report.dashboard.urgentButton")}
+                </button>
+
+                <button
+                  type="button"
                   onClick={handleLogin}
                   className="rounded-full bg-[#2F8F4E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#176B3A]"
                 >
@@ -237,6 +245,14 @@ function LandingPage({
                     <option value="am">{t("language.am")}</option>
                     <option value="om">{t("language.om")}</option>
                   </select>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate("/report/urgent")}
+                    className="mt-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800"
+                  >
+                    {t("report.dashboard.urgentButton")}
+                  </button>
 
                   <button
                     type="button"

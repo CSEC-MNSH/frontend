@@ -11,19 +11,16 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { createReviewerAccount } from "../../api/authApi";
 
 const API_URL = "http://localhost:5000/api";
 
 type AdvisorType = "medical" | "legal" | "psychological" | "general";
 type AdvisorGender = "male" | "female";
-type ProfessionalRole = "advisor" | "reviewer";
 
 export default function CreateAdvisor() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const [accountRole, setAccountRole] = useState<ProfessionalRole>("advisor");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -64,34 +61,6 @@ export default function CreateAdvisor() {
 
     if (!formData.email.trim()) {
       setError(t("admin.createAdvisor.validation.email"));
-      return;
-    }
-
-    if (accountRole === "reviewer") {
-      try {
-        setLoading(true);
-        await createReviewerAccount({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          active: formData.active,
-        });
-        setSuccess(t("auth.reviewer.createdSuccess"));
-        setFormData({
-          name: "",
-          email: "",
-          gender: "",
-          type: "",
-          phone_number: "",
-          location: "",
-          start: "09:00",
-          end: "17:00",
-          active: true,
-        });
-      } catch {
-        setError(t("auth.reviewer.createFailed"));
-      } finally {
-        setLoading(false);
-      }
       return;
     }
 
@@ -267,32 +236,6 @@ export default function CreateAdvisor() {
           onSubmit={handleSubmit}
           className="overflow-hidden rounded-2xl border border-[#D7E5D9] bg-white shadow-[0_8px_30px_rgba(23,59,40,0.06)]"
         >
-          <div className="border-b border-[#D7E5D9] bg-[#FAFBF7] px-5 py-4 sm:px-8">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#5C7764]">
-              {t("auth.reviewer.accountRoleLabel")}
-            </p>
-            <div className="inline-flex rounded-xl border border-[#C9DCCB] bg-white p-1">
-              {(["advisor", "reviewer"] as ProfessionalRole[]).map((roleOption) => (
-                <button
-                  key={roleOption}
-                  type="button"
-                  onClick={() => {
-                    setAccountRole(roleOption);
-                    setError("");
-                    setSuccess("");
-                  }}
-                  className={`rounded-lg px-4 py-1.5 text-xs font-semibold transition ${
-                    accountRole === roleOption
-                      ? "bg-[#2F8F4E] text-white"
-                      : "text-[#5C7764] hover:text-[#173B28]"
-                  }`}
-                >
-                  {t(`auth.reviewer.roles.${roleOption}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Personal information section */}
           <section>
             <div className="border-b border-[#D7E5D9] bg-[#E7F1E3]/60 px-5 py-5 sm:px-8">
@@ -359,8 +302,6 @@ export default function CreateAdvisor() {
               </div>
 
               {/* Gender */}
-              {accountRole === "advisor" && (
-                <>
               <div>
                 <label
                   htmlFor="advisor-gender"
@@ -469,13 +410,10 @@ export default function CreateAdvisor() {
                   />
                 </div>
               </div>
-                </>
-              )}
             </div>
           </section>
 
           {/* Availability section */}
-          {accountRole === "advisor" && (
           <section className="border-t border-[#D7E5D9]">
             <div className="border-b border-[#D7E5D9] bg-[#E7F1E3]/60 px-5 py-5 sm:px-8">
               <div className="flex items-start gap-4">
@@ -600,7 +538,6 @@ export default function CreateAdvisor() {
               </p>
             </div>
           </section>
-          )}
 
           {/* Form footer */}
           <div className="flex flex-col-reverse gap-4 border-t border-[#D7E5D9] bg-[#FAFBF7] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">

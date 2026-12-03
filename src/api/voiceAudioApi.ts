@@ -3,7 +3,11 @@ import { getAuthToken } from "../services/auth";
 
 const API_BASE = "http://localhost:5000/api";
 
-export type VoiceConversationKind = "conversation" | "admin_advisor";
+export type VoiceConversationKind =
+  | "conversation"
+  | "admin_advisor"
+  | "report"
+  | "report_draft";
 
 export interface AudioMetadata {
   duration_ms: number;
@@ -39,9 +43,26 @@ export function buildVoiceAuthHeaders(auth: VoiceAuthContext): Record<string, st
 
 function getEndpointBase(kind: VoiceConversationKind, conversationId: string): string {
   const encodedId = encodeURIComponent(conversationId);
-  return kind === "conversation"
-    ? `${API_BASE}/conversations/${encodedId}`
-    : `${API_BASE}/advisor-admin-conversations/${encodedId}`;
+  if (kind === "conversation") return `${API_BASE}/conversations/${encodedId}`;
+  if (kind === "admin_advisor") {
+    return `${API_BASE}/advisor-admin-conversations/${encodedId}`;
+  }
+  if (kind === "report_draft") return `${API_BASE}/reports/drafts/${encodedId}`;
+  return `${API_BASE}/reports/${encodedId}`;
+}
+
+function getUploadEndpoint(
+  kind: VoiceConversationKind,
+  conversationId: string,
+  sender: "user" | "advisor" | "admin" | "reviewer",
+): string {
+  const encodedId = encodeURIComponent(conversationId);
+  if (kind === "report") {
+    return sender === "reviewer"
+      ? `${API_BASE}/reviewer/reports/${encodedId}/audio`
+      : `${API_BASE}/reports/my/${encodedId}/audio`;
+  }
+  return `${getEndpointBase(kind, conversationId)}/audio`;
 }
 
 export async function uploadVoiceNote(params: {
@@ -50,7 +71,7 @@ export async function uploadVoiceNote(params: {
   blob: Blob;
   mimeType: string;
   durationMs: number;
-  sender: "user" | "advisor" | "admin";
+  sender: "user" | "advisor" | "admin" | "reviewer";
   auth: VoiceAuthContext;
   replyTo?: string | null;
   urgent?: boolean;
@@ -81,7 +102,7 @@ export async function uploadVoiceNote(params: {
   }
 
   const response = await axios.post(
-    `${getEndpointBase(params.kind, params.conversationId)}/audio`,
+    getUploadEndpoint(params.kind, params.conversationId, params.sender),
     formData,
     {
       headers: buildVoiceAuthHeaders(params.auth),
@@ -100,8 +121,12 @@ export async function fetchSignedAudioUrl(params: {
   auth: VoiceAuthContext;
 }): Promise<SignedAudioResponse> {
   const base = getEndpointBase(params.kind, params.conversationId);
+  const path =
+    params.kind === "report_draft"
+      ? `${base}/audio/${encodeURIComponent(params.messageId)}/url`
+      : `${base}/messages/${encodeURIComponent(params.messageId)}/audio`;
   const response = await axios.get<SignedAudioResponse>(
-    `${base}/messages/${encodeURIComponent(params.messageId)}/audio`,
+    path,
     {
       headers: buildVoiceAuthHeaders(params.auth),
       withCredentials: true,

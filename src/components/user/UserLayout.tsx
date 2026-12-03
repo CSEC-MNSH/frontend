@@ -4,6 +4,7 @@ import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Menu } from "lucide-react";
 import QuickExit from "../QuickExit";
 import { getUserConversations } from "../../api/conversationApi";
+import { fetchSurvivorNotifications } from "../../api/reportApi";
 import UserSidebar from "./UserSidebar";
 import { getSafelinkId } from "../../services/session";
 import { logoutUnified } from "../../api/authApi";
@@ -30,6 +31,7 @@ export default function UserLayout() {
   const wasMenuOpen = useRef(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [unreadMessages, setUnreadMessages] = useState(0);
+  const [unreadReportUpdates, setUnreadReportUpdates] = useState(0);
   const { cancelRecording } = useVoiceRecorder();
   const hasSession = Boolean(getSafelinkId());
 
@@ -61,6 +63,11 @@ export default function UserLayout() {
         );
 
         if (!cancelled) setUnreadMessages(unreadCount);
+
+        const notif = await fetchSurvivorNotifications().catch(() => null);
+        if (!cancelled && notif) {
+          setUnreadReportUpdates(notif.unread_count || 0);
+        }
       } catch (error) {
         console.error("Unable to load unread messages:", error);
       }
@@ -109,6 +116,7 @@ export default function UserLayout() {
       <UserSidebar
         mobileMenuOpen={mobileMenuOpen}
         unreadMessages={unreadMessages}
+        unreadReportUpdates={unreadReportUpdates}
         onClose={() => setMobileMenuOpen(false)}
         onLogout={handleLogout}
       />

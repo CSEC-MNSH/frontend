@@ -5,11 +5,13 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   BookOpen,
+  FileCheck2,
   Heart,
   Info,
   Lock,
   MessageCircle,
   Scale,
+  ShieldAlert,
 } from "lucide-react";
 
 import {
@@ -352,6 +354,58 @@ export default function UserDashboard() {
                     </div>
                   </div>
                 </div> */}
+              </div>
+            </section>
+
+            {/* ============================================================= */}
+            {/* GBV REPORTING                                                   */}
+            {/* ============================================================= */}
+
+            <section className="mb-9 rounded-3xl border border-[#DCE8D9] bg-white p-5 shadow-sm sm:p-7">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-2xl">
+                  <div className="flex items-center gap-2 text-[#176B3A]">
+                    <ShieldAlert size={18} aria-hidden="true" />
+                    <span className="text-xs font-bold uppercase tracking-[0.16em]">
+                      {t("report.dashboard.eyebrow")}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 text-[22px] font-bold tracking-tight text-[#173B28]">
+                    {t("report.dashboard.title")}
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-6 text-[#607568]">
+                    {t("report.dashboard.description")}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/user/report/urgent")}
+                    className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+                  >
+                    <ShieldAlert size={16} />
+                    <span>{t("report.dashboard.urgentButton")}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate("/user/report")}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
+                  >
+                    <span>{t("report.dashboard.reportButton")}</span>
+                    <ArrowRight size={16} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate("/user/reports")}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+                  >
+                    <FileCheck2 size={16} className="text-[#2F8F4E]" />
+                    <span>{t("report.myReports.title")}</span>
+                  </button>
+                </div>
               </div>
             </section>
 

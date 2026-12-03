@@ -428,6 +428,10 @@ export async function fetchReviewerDashboard(): Promise<{
 export async function createReviewerAccount(payload: {
   name: string;
   email: string;
+  gender?: "male" | "female";
+  phone_number?: string;
+  location?: string;
+  working_hours?: { start: string; end: string };
   active?: boolean;
 }) {
   try {

@@ -4,6 +4,8 @@ import {
   LogOut,
   MessageSquare,
   Megaphone,
+  ShieldCheck,
+  UserCheck,
   UserRoundPlus,
   UsersRound,
   X,
@@ -38,6 +40,16 @@ const navItems = [
     labelKey: "admin.navigation.advisors",
     path: "/admin/advisors",
     icon: UsersRound,
+  },
+  {
+    labelKey: "admin.navigation.createReviewer",
+    path: "/admin/reviewers/create",
+    icon: UserCheck,
+  },
+  {
+    labelKey: "admin.navigation.reviewers",
+    path: "/admin/reviewers",
+    icon: ShieldCheck,
   },
   {
     labelKey: "admin.navigation.messages",

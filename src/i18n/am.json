@@ -848,13 +848,86 @@
       "awareness": "የግንዛቤ ልጥፎች",
       "createAdvisor": "አማካሪ ፍጠር",
       "advisors": "አማካሪዎች",
-      "messages": "መልዕክቶች"
+      "messages": "መልዕክቶች",
+      "createReviewer": "ገምጋሚ ፍጠር",
+      "reviewers": "ገምጋሚዎች"
     },
     "placeholders": {
       "users": "የተጠቃሚዎች ገጽ በቅርቡ ይመጣል",
       "reports": "የሪፖርቶች ገጽ በቅርቡ ይመጣል",
       "resources": "የመርጃዎች ገጽ በቅርቡ ይመጣል",
       "settings": "የቅንብሮች ገጽ በቅርቡ ይመጣል"
+    },
+    "createReviewer": {
+      "validation": {
+        "name": "የገምጋሚውን ሙሉ ስም ያስገቡ።",
+        "email": "ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+        "gender": "ፆታ ይምረጡ።",
+        "phone": "ትክክለኛ ስልክ ቁጥር ያስገቡ።",
+        "location": "ቦታ ያስገቡ።",
+        "hours": "ትክክለኛ የሥራ ሰዓት ያስገቡ።",
+        "timeOrder": "የመጨረሻ ሰዓቱ ከመጀመሪያው ሰዓት በኋላ መሆን አለበት።"
+      },
+      "success": "የገምጋሚ መለያ በተሳካ ሁኔታ ተፈጥሯል።",
+      "errors": {
+        "create": "የገምጋሚ መለያ መፍጠር አልተቻለም።"
+      },
+      "back": "ወደ ገምጋሚዎች ተመለስ",
+      "eyebrow": "የገምጋሚ አስተዳደር",
+      "title": "የገምጋሚ መለያ ፍጠር",
+      "description": "የSafeLink ሪፖርቶችን የሚገመግም እና መልስ የሚሰጥ የታመነ ገምጋሚ ያክሉ።",
+      "personalInformation": "የግል መረጃ",
+      "personalDescription": "የገምጋሚውን የግል እና የመገናኛ መረጃ ያስገቡ።",
+      "fields": {
+        "fullName": "ሙሉ ስም",
+        "name": "ሙሉ ስም",
+        "email": "የኢሜይል አድራሻ",
+        "gender": "ፆታ",
+        "phone": "ስልክ ቁጥር",
+        "location": "ቦታ",
+        "availableFrom": "የሚገኝበት መጀመሪያ ሰዓት",
+        "availableUntil": "የሚገኝበት መጨረሻ ሰዓት",
+        "accountStatus": "የመለያ ሁኔታ"
+      },
+      "placeholders": {
+        "fullName": "ሙሉ ስም ያስገቡ",
+        "email": "reviewer@example.com",
+        "phone": "ስልክ ቁጥር ያስገቡ",
+        "location": "ቦታ ያስገቡ"
+      },
+      "availability": "የሥራ ሰዓት",
+      "availabilityDescription": "ይህ ገምጋሚ ሪፖርቶችን ለመገምገም የሚገኝበትን ሰዓት ያዘጋጁ።",
+      "activeDescription": "ይህ ገምጋሚ ንቁ ነው እና የተመደቡ ሪፖርቶችን ማየት ይችላል።",
+      "toggleAccountStatus": "የመለያ ሁኔታን ቀይር",
+      "activeStatus": "ንቁ",
+      "inactiveStatus": "ቦዘኔ",
+      "requiredFields": "የሚያስፈልጉ መስኮች",
+      "creating": "ገምጋሚ በመፍጠር ላይ…",
+      "submit": "ገምጋሚ ፍጠር",
+      "footerNote": "የገምጋሚ ዝርዝሮች በኋላ ሊዘምኑ ይችላሉ።"
+    },
+    "reviewers": {
+      "title": "ገምጋሚዎች",
+      "description": "የSafeLink ሪፖርት ገምጋሚ መለያዎችን ይመልከቱ፣ ያንቁ፣ ያርሙ ወይም ያስወግዱ።",
+      "directory": "የገምጋሚዎች ዝርዝር",
+      "reviewerCount": "{{count}} ገምጋሚ(ዎች)",
+      "loading": "ገምጋሚዎችን በመጫን ላይ…",
+      "emptyTitle": "እስካሁን ገምጋሚዎች የሉም",
+      "emptyDescription": "የገቡ ሪፖርቶችን መገምገም ለመጀመር የመጀመሪያውን የገምጋሚ መለያ ይፍጠሩ።",
+      "profile": "የገምጋሚ መገለጫ",
+      "details": "የገምጋሚ ዝርዝሮች",
+      "editTitle": "ገምጋሚን አርም",
+      "deleteConfirmTitle": "የገምጋሚ መለያ ይሰረዝ?",
+      "deleteConfirmBody": "{{name}}ን መሰረዝ እንደሚፈልጉ እርግጠኛ ነዎት? ከአሁን በኋላ መግባት አይችሉም።",
+      "fields": {
+        "reviewerId": "የገምጋሚ መለያ"
+      },
+      "errors": {
+        "load": "ገምጋሚዎችን መጫን አልተቻለም።",
+        "updateStatus": "የገምጋሚውን ሁኔታ ማዘመን አልተቻለም።",
+        "update": "የገምጋሚውን ዝርዝር ማዘመን አልተቻለም።",
+        "delete": "የገምጋሚውን መለያ መሰረዝ አልተቻለም።"
+      }
     }
   },
   "advisorWorkspace": {
@@ -1251,6 +1324,287 @@
       "checkFields": "እባክዎ ያስገቡትን መረጃ አረጋግጠው እንደገና ይሞክሩ።",
       "invalidCredentials": "መለያ ቁጥር ወይም የይለፍ ቃል የተሳሳተ ነው።",
       "changePasswordFailed": "የይለፍ ቃልዎን ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    }
+  },
+  "report": {
+    "emergencyDisclaimer": "SafeLink የአስቸኳይ ጊዜ አገልግሎት አይደለም። እዚህ የሚላክ ሪፖርት በቀጥታ ወደ ፖሊስ አይደርስም ወይም የአስቸኳይ ጊዜ ምላሽ ዋስትና አይሰጥም። በአፋጣኝ አደጋ ውስጥ ከሆኑ ደህንነቱ በተጠበቀ ሁኔታ የአካባቢውን የአስቸኳይ ጊዜ አገልግሎቶች ያግኙ።",
+    "nav": {
+      "reportGbv": "ጥቃት ሪፖርት ያድርጉ"
+    },
+    "dashboard": {
+      "eyebrow": "ሚስጥራዊ ሪፖርት",
+      "title": "በፆታ ላይ የተመሠረተ ጥቃትን ሪፖርት ያድርጉ",
+      "description": "ያጋጠመዎትን በራስዎ ፍጥነት በግል ቅጽ፣ በውይይት ወይም በደብዳቤ ያካፍሉ። በአፋጣኝ አደጋ ውስጥ ከሆኑ የአስቸኳይ እርዳታን ወዲያውኑ ይጠቀሙ።",
+      "urgentButton": "አስቸኳይ እርዳታ",
+      "reportButton": "ጥቃት ሪፖርት ያድርጉ"
+    },
+    "entry": {
+      "eyebrow": "ደህንነቱ የተጠበቀ ሪፖርት",
+      "title": "እንዴት መቀጠል ይፈልጋሉ?",
+      "subtitle": "የማጣሪያ ጥያቄዎችን ሳይመልሱ አስቸኳይ እርዳታ ከፈለጉ አስቸኳይ ሪፖርትን ይምረጡ፤ ወይም በራስዎ ፍጥነት ለመጀመር መደበኛ ሪፖርትን ይምረጡ።",
+      "urgentBadge": "አፋጣኝ ድጋፍ",
+      "urgentTitle": "አስቸኳይ ሪፖርት",
+      "urgentDescription": "አፋጣኝ አደጋ ላለባቸው ወይም አስቸኳይ እርዳታ ለሚፈልጉ ሁኔታዎች። የማጣሪያ መጠይቅ ሳያስፈልግ የአስቸኳይ ጊዜ ስልኮችን ወዲያውኑ ያግኙ እና አጭር ሪፖርት ይላኩ።",
+      "urgentAction": "አስቸኳይ እርዳታ እና ሪፖርት ክፈት",
+      "normalBadge": "መደበኛ ሂደት",
+      "normalTitle": "መደበኛ ሪፖርት",
+      "normalDescription": "ሁኔታውን ለመረዳት በሚያግዙ አጭር የማጣሪያ ጥያቄዎች ይጀምራል፤ ከዚያ በቅጽ፣ በቀጥታ ውይይት ወይም በጽሑፍ ደብዳቤ መቀጠል ይችላሉ።",
+      "normalAction": "መደበኛ ሪፖርት ጀምር",
+      "myReportsTitle": "ቀደም ሲል ሪፖርት አስገብተዋል?",
+      "myReportsDescription": "የሪፖርትዎን ሁኔታ ይከታተሉ፣ ከገምጋሚው የተላኩ መልሶችን ያንብቡ ወይም ተጨማሪ መረጃ በግል ያክሉ።"
+    },
+    "urgent": {
+      "badge": "አስቸኳይ ድጋፍ",
+      "title": "አስቸኳይ እርዳታ እና የአደጋ ጊዜ ድጋፍ",
+      "safetyMessage": "ደህንነትዎ ቅድሚያ ይሰጠዋል። ምንም መጠይቅ ሳይመልሱ ከታች ያሉትን የአስቸኳይ ጊዜ ድጋፍ ቁጥሮች ወዲያውኑ ማየት ይችላሉ።",
+      "contactsTitle": "የአስቸኳይ ጊዜ እና የድጋፍ ቁጥሮች",
+      "contactsSubtitle": "መደወል ደህንነቱ የተጠበቀ ከሆነ ከታች ያሉትን የተረጋገጡ የአስቸኳይ ጊዜ አገልግሎቶች ወይም የእርዳታ መስመሮች ያግኙ።",
+      "formTitle": "አስቸኳይ ሪፖርት ይላኩ",
+      "formSubtitle": "አሁን ደህንነቱ የተጠበቀ የሚመስልዎትን ብቻ ያካፍሉ። ይህ አስቸኳይ ሪፖርት በSafeLink መለያዎ ወደ ገምጋሚዎች ወረፋ አናት ይገባል።",
+      "messageLabel": "እንዴት ልንረዳዎ እንችላለን ወይም ምን ተፈጠረ?",
+      "messagePlaceholder": "ስለ አስቸኳይ ሁኔታዎ አጭር መልእክት ይጻፉ...",
+      "locationLabel": "ቦታ (አማራጭ)",
+      "locationPlaceholder": "ከተማ፣ አካባቢ ወይም ምልክት (አማራጭ)",
+      "safeContactLabel": "ደህንነቱ የተጠበቀ የመገናኛ መንገድ (አማራጭ)",
+      "safeContactPlaceholder": "ለምሳሌ፡ በመተግበሪያው ውስጥ ብቻ፣ ወይም ደህንነቱ የተጠበቀ ሰዓት",
+      "submitButton": "አስቸኳይ ሪፖርት ላክ",
+      "submitting": "አስቸኳይ ሪፖርት በመላክ ላይ...",
+      "validationMessage": "እባክዎ ገምጋሚው አስቸኳይ ፍላጎትዎን እንዲረዳ አጭር መልእክት ይጻፉ።",
+      "authRequiredTitle": "በSafeLink ውስጥ አስቸኳይ ሪፖርት መላክ ይፈልጋሉ?",
+      "authRequiredDescription": "ከላይ ያሉት የአስቸኳይ ጊዜ ቁጥሮች ሳይገቡ ሁልጊዜ ክፍት ናቸው። የግል አስቸኳይ ሪፖርት ለመላክ እና ከገምጋሚ መልስ ለመቀበል ይግቡ ወይም ስም-አልባ መለያ ይፍጠሩ።",
+      "createAnonymous": "ስም-አልባ መለያ ፍጠር",
+      "loginExisting": "በSafeLink መለያ ግባ",
+      "publicLink": "አስቸኳይ እርዳታ ወይም የአደጋ ጊዜ ቁጥሮች ይፈልጋሉ?"
+    },
+    "screening": {
+      "eyebrow": "ደረጃ 1 ከ 2 · የመጀመሪያ ማጣሪያ",
+      "title": "መጀመሪያ ጥቂት ረጋ ያሉ ጥያቄዎች",
+      "subtitle": "እነዚህ ጥያቄዎች ሁኔታዎ SafeLink ከሚቀበላቸው በፆታ ላይ የተመሠረቱ ጥቃቶች (GBV) ምድቦች ውስጥ የሚገባ መሆኑን ለመገምገም ብቻ ይረዳሉ። ተሞክሮዎን አይፈርዱም ወይም እውነተኝነትን አያረጋግጡም።",
+      "q1": "በእርስዎ ወይም በሚመለከተው ሰው ላይ ምን ተፈጠረ?",
+      "q1Options": {
+        "physical": "አካላዊ ጥቃት ወይም ዛቻ",
+        "sexual": "ፆታዊ ትንኮሳ ወይም ፆታዊ ጥቃት",
+        "emotional": "ስሜታዊ ወይም ሥነ-ልቦናዊ በደል",
+        "economic": "ኢኮኖሚያዊ በደል ወይም የአንድን ሰው ሀብት መቆጣጠር",
+        "discrimination": "በፆታ ላይ የተመሠረተ መድልዎ ወይም ማስፈራራት",
+        "other": "ሌላ ነገር"
+      },
+      "q2": "ድርጊቱ ያልተፈለገ፣ ጎጂ፣ አስፈራሪ ወይም ተቆጣጣሪ ነበር?",
+      "q3": "ሁኔታው ኃይልን፣ ዛቻን፣ ማስፈራራትን፣ ፆታዊ ጥፋትን ወይም የሥልጣን መባለግን ያካተተ ነበር?",
+      "q4": "ድርጊቱ ከፆታ፣ ከፆታዊ መድልዎ ወይም ከእኩል ያልሆነ ኃይል ጋር የተያያዘ ነበር?",
+      "q5": "ድርጊቱ የአንድን ሰው ደህንነት፣ ክብር፣ ነፃነት ወይም ደህና መሆን ነክቷል?",
+      "q6": "የተፈጠረውን በአጭሩ ይግለጹ (አማራጭ)።",
+      "q6Placeholder": "ምቾት ከተሰማዎት በራስዎ ቃላት አጭር ማስታወሻ ማካፈል ይችላሉ...",
+      "yes": "አዎ",
+      "no": "አይ",
+      "notSure": "እርግጠኛ አይደለሁም",
+      "validationMissing": "እባክዎ ከጥያቄ 1 እስከ 5 ላሉት መልስ ይምረጡ።",
+      "evaluating": "በመገምገም ላይ...",
+      "submitButton": "ቀጥል",
+      "needUrgentInstead": "ያለ ጥያቄ አስቸኳይ እርዳታ ይፈልጋሉ? አስቸኳይ እርዳታን ይክፈቱ",
+      "potentialTitle": "ሪፖርት ለማስገባት መቀጠል ይችላሉ",
+      "potentialBody": "ባካፈሉት መረጃ መሠረት ሁኔታው SafeLink ሪፖርቶችን ከሚቀበልባቸው ምድቦች ውስጥ የሚገባ ይመስላል። አሁን ሪፖርትዎን እንዴት ማካፈል እንደሚፈልጉ መምረጥ ይችላሉ።",
+      "unclearTitle": "አንድ የሰው ገምጋሚ ሪፖርትዎን በጥንቃቄ ማየት ይችላል",
+      "unclearBody": "ሁኔታዎ SafeLink ሊደግፈው የሚችል ሊሆን ይችላል፤ አንዳንድ ዝርዝሮች ግልጽ ስላልሆኑ ሪፖርትዎ ለጥንቃቄ የሰው ግምገማ ምልክት ይደረግበታል። አሁንም ቀጥለው ሪፖርትዎን ማስገባት ይችላሉ።",
+      "outOfScopeTitle": "ይህ ከSafeLink የGBV ሪፖርት ክፍል ውጭ ሊሆን ይችላል",
+      "outOfScopeBody": "በመልሶችዎ መሠረት ይህ ሁኔታ እዚህ ካሉት በፆታ ላይ የተመሠረቱ ጥቃት ሪፖርት ምድቦች ውስጥ የሚገባ አይመስልም። ምንም ስህተት አላደረጉም—መልሶችዎን መለወጥ፣ በውይይት ከአማካሪ ጋር መነጋገር ወይም አስቸኳይ እርዳታን መክፈት ይችላሉ።",
+      "gentleDisclaimer": "ማስታወሻ፡ እነዚህ ጥያቄዎች ሪፖርትዎን በአግባቡ ለመምራት ብቻ ያገለግላሉ። እውነተኝነትዎን አይፈርዱም ወይም ምን እንደተፈጠረ አያረጋግጡም።",
+      "editAnswers": "ተመልሰው መልሶችን ያርሙ",
+      "talkToAdvisor": "በውይይት ከአማካሪ ጋር ይነጋገሩ",
+      "goToUrgent": "አስቸኳይ እርዳታ ክፈት",
+      "continueToReport": "የሪፖርት መንገድ ይምረጡ"
+    },
+    "methods": {
+      "eyebrow": "ደረጃ 2 ከ 2 · ሪፖርትዎን ያካፍሉ",
+      "title": "እንዴት ሪፖርት ማድረግ እንደሚፈልጉ ይምረጡ",
+      "subtitle": "ለእርስዎ የበለጠ ምቹ የሆነውን አማራጭ ይምረጡ። በይፋ ከመላኩ በፊት ሁሉንም ነገር ይገመግማሉ።",
+      "humanReviewFlagNotice": "ገምጋሚው ሁኔታዎን በቅርበት እንዲመለከተው ሪፖርትዎ ለሰው ግምገማ ምልክት ይደረግበታል።",
+      "screeningRequiredTitle": "እባክዎ መጀመሪያ አጭር የማጣሪያ ጥያቄዎችን ይሙሉ",
+      "screeningRequiredBody": "መደበኛ ሪፖርት ከመጀመርዎ በፊት እባክዎ የማጣሪያ ጥያቄዎቹን ይሙሉ—ወይም በአፋጣኝ አደጋ ውስጥ ከሆኑ ወደ አስቸኳይ እርዳታ ይሂዱ።",
+      "startScreening": "የማጣሪያ ጥያቄዎችን ጀምር",
+      "roleLabel": "ከክስተቱ ጋር ያለዎት ግንኙነት",
+      "tabs": {
+        "form": "የተዋቀረ የሪፖርት ቅጽ",
+        "formDesc": "ስለተፈጠረው ነገር መመሪያ ያላቸውን መስኮች ይሙሉ እና አማራጭ ማስረጃ ያያይዙ።",
+        "chat": "ቀጥታ የውይይት ሪፖርት",
+        "chatDesc": "ከማስገባትዎ በፊት በውይይት መልእክቶች ወይም በድምጽ ማስታወሻ በግል ያዘጋጁ።",
+        "letter": "የጽሑፍ ደብዳቤ",
+        "letterDesc": "በራስዎ ቃላት በነጻነት ይጻፉ (አማራጭ ርዕስ እና ማስረጃ ጋር)።"
+      }
+    },
+    "roles": {
+      "survivor": "ተጎጂ (በእኔ ላይ ደርሷል)",
+      "witness": "ምስክር (አይቻለሁ ወይም አውቃለሁ)",
+      "onBehalf": "በሌላ ሰው ስም",
+      "other": "ሌላ",
+      "otherPlaceholder": "እባክዎ ግንኙነትዎን ይግለጹ..."
+    },
+    "form": {
+      "whatHappened": "ምን ተፈጠረ?",
+      "whatHappenedPlaceholder": "ደህንነቱ የተጠበቀ በሚመስልዎት መጠን የተፈጠረውን ይግለጹ...",
+      "where": "የት ተፈጠረ? (አማራጭ)",
+      "wherePlaceholder": "ቦታ፣ ሰፈር፣ የሥራ ቦታ ወይም አካባቢ",
+      "when": "መቼ ተፈጠረ? (አማራጭ)",
+      "whenPlaceholder": "ቀን ወይም ጊዜ",
+      "whenPrecision": "የቀን ትክክለኛነት",
+      "exact": "ትክክለኛ ቀን",
+      "approximate": "ግምታዊ",
+      "whoInvolved": "ማን ተሳትፏል? (አማራጭ)",
+      "whoInvolvedPlaceholder": "ሚና፣ ግንኙነት ወይም መግለጫ (አማራጭ)",
+      "additionalDetails": "ተጨማሪ ዝርዝሮች (አማራጭ)",
+      "additionalPlaceholder": "ገምጋሚው እንዲያውቀው የሚፈልጉት ሌላ ማንኛውም ነገር..."
+    },
+    "evidence": {
+      "title": "አማራጭ የማስረጃ አባሪዎች",
+      "optionalHint": "ማስረጃ ሁልጊዜ አማራጭ ነው። የሚደገፉ፡ ምስሎች፣ ድምጽ፣ ቪዲዮ፣ PDF እና ሰነዶች (እያንዳንዳቸው ከፍተኛ 10 MB)።",
+      "exifNotice": "የግላዊነት ጥበቃ፡ የምስል ሜታዳታ (የGPS ቦታን ጨምሮ EXIF) ከመቀመጡ በፊት በሰርቨሩ ላይ በራስ-ሰር ይጸዳል።",
+      "addFiles": "ፋይሎችን አያይዝ",
+      "addFile": "ፋይል አያይዝ",
+      "uploading": "በመስቀል ላይ...",
+      "noneAttached": "ምንም ማስረጃ አልተያያዘም።",
+      "metadataRemoved": "ሜታዳታ ተጸድቷል",
+      "open": "በደህንነት ክፈት",
+      "remove": "አስወግድ"
+    },
+    "drafts": {
+      "deleteDraft": "ረቂቅን ሰርዝ",
+      "saving": "ረቂቅ በግል በመቀመጥ ላይ...",
+      "privateAutosave": "በግል እንደ ረቂቅ ተቀምጧል። እስኪያረጋግጡ ድረስ ገምጋሚዎች አያዩትም።"
+    },
+    "chatDraft": {
+      "title": "ሪፖርትን በውይይት ያዘጋጁ",
+      "privateNotice": "እዚህ ያሉ መልእክቶችዎ እና የድምጽ ማስታወሻዎችዎ እስኪገመግሙ እና ማስገባትዎን እስኪያረጋግጡ ድረስ ሙሉ በሙሉ በግል ይቆያሉ።",
+      "empty": "ሪፖርትዎን ማዘጋጀት ለመጀመር መልእክት ይጻፉ ወይም የድምጽ ማስታወሻ ይቅረጹ።",
+      "inputPlaceholder": "የሪፖርትዎን ክፍል ይጻፉ..."
+    },
+    "letter": {
+      "heading": "የጽሑፍ ደብዳቤ ሪፖርት",
+      "titleLabel": "ርዕስ (አማራጭ)",
+      "titlePlaceholder": "ለደብዳቤዎ አማራጭ ርዕስ",
+      "bodyLabel": "ደብዳቤዎ",
+      "bodyPlaceholder": "በራስዎ ቃላት በነጻነት ይጻፉ..."
+    },
+    "review": {
+      "reviewButton": "ገምግም እና አስገባ",
+      "title": "ከማስገባትዎ በፊት ሪፖርትዎን ይገምግሙ",
+      "subtitle": "እባክዎ ከታች ያሉትን ዝርዝሮች ያረጋግጡ። ሪፖርትዎ ወደ ገምጋሚ የሚላከው ማስገባትዎን ሲያረጋግጡ ብቻ ነው።",
+      "chatMessagesCount": "{{count}} የውይይት መልእክት(ቶች) / የድምጽ ማስታወሻ(ዎች) ተካተዋል",
+      "backToEdit": "ለማረም ተመለስ",
+      "confirmSubmit": "አረጋግጥ እና ሪፖርት ላክ",
+      "submitting": "ሪፖርት በመላክ ላይ..."
+    },
+    "confirmation": {
+      "title": "ሪፖርትዎ ገብቷል",
+      "subtitle": "ሪፖርትዎ በSafeLink መለያዎ ስር በደህንነት ተቀምጧል። በMy Reports ውስጥ ዝመናዎችን ለመከታተል የማጣቀሻ ቁጥርዎን ያስቀምጡ።",
+      "urgentTitle": "አስቸኳይ ሪፖርትዎ ገብቷል",
+      "urgentSubtitle": "አስቸኳይ ሪፖርትዎ በገምጋሚዎች ወረፋ አናት ላይ ተቀምጧል። ዝመናዎችን እና መልሶችን በMy Reports ውስጥ ማየት ይችላሉ።",
+      "referenceNumber": "የሪፖርት ማጣቀሻ ቁጥር",
+      "copyRef": "ቁጥሩን ቅዳ",
+      "viewReport": "ይህን ሪፖርት ክፈት"
+    },
+    "myReports": {
+      "eyebrow": "የግል የሪፖርት ታሪክ",
+      "title": "የእኔ ሪፖርቶች",
+      "subtitle": "የሪፖርቶችዎን ሁኔታ ይከታተሉ፣ ከተመደበው ገምጋሚ የተላኩ መልሶችን ያንብቡ እና በግል ይመልሱ።",
+      "newReport": "አዲስ ሪፖርት",
+      "submittedOn": "የገባበት ቀን {{date}}",
+      "emptyTitle": "እስካሁን ምንም ሪፖርት አላስገቡም",
+      "emptyDescription": "ሪፖርት ለማስገባት ከወሰኑ ከማጣቀሻ ቁጥሩ እና ከግል ዝመናዎች ጋር እዚህ ይታያል።"
+    },
+    "detail": {
+      "submittedInfo": "የገባው ሪፖርት ዝርዝር",
+      "statusHistory": "የሁኔታ ታሪክ",
+      "conversationTitle": "የገምጋሚ መልሶች እና ውይይት",
+      "conversationSubtitle": "እዚህ ያሉ መልእክቶች በእርስዎ እና በተመደበው ገምጋሚ መካከል በግል ናቸው።",
+      "referredTo": "የተላለፈበት አገልግሎት"
+    },
+    "chat": {
+      "emptyThread": "እስካሁን ምንም መልእክት የለም። ከገምጋሚዎ የሚመጡ ዝመናዎች ወይም ጥያቄዎች እዚህ ይታያሉ።",
+      "reviewerLabel": "ገምጋሚ",
+      "reporterLabel": "ሪፖርተር",
+      "reply": "መልስ",
+      "replyingTo": "መልስ ለ",
+      "inputPlaceholder": "መልእክት ይጻፉ...",
+      "send": "ላክ",
+      "closedNotice": "ይህ ሪፖርት ተዘግቷል እና አዳዲስ መልእክቶችን አይቀበልም።"
+    },
+    "messageKinds": {
+      "message": "መልእክት",
+      "clarificationRequest": "የማብራሪያ ጥያቄ",
+      "guidance": "መመሪያ",
+      "nextAction": "ቀጣይ እርምጃ"
+    },
+    "status": {
+      "submitted": "ገብቷል",
+      "received": "ደርሷል",
+      "underReview": "በግምገማ ላይ",
+      "infoRequested": "ተጨማሪ መረጃ ተጠይቋል",
+      "referred": "ተላልፏል",
+      "closed": "ተዘግቷል"
+    },
+    "badges": {
+      "urgent": "አስቸኳይ",
+      "needsHumanReview": "የሰው ግምገማ ያስፈልገዋል"
+    },
+    "notifications": {
+      "genericAccountUpdate": "በSafeLink መለያዎ ውስጥ አዲስ መረጃ አለ።",
+      "markRead": "እንደተነበበ ምልክት አድርግ",
+      "newUpdate": "ዝመና"
+    },
+    "reviewer": {
+      "refresh": "አድስ",
+      "groups": {
+        "new": "አዲስ ሪፖርቶች",
+        "underReview": "በግምገማ ላይ",
+        "waiting": "መልስ በመጠባበቅ ላይ",
+        "completed": "የተጠናቀቁ ሪፖርቶች"
+      },
+      "incomingQueueTitle": "ገና ያልተወሰዱ አዲስ ሪፖርቶች",
+      "incomingQueueNotice": "ሪፖርቱን እስኪወስዱ ድረስ የማጣቀሻ ቁጥር፣ አስቸኳይነት፣ ቀን፣ ሚና እና የግምገማ ምልክት ብቻ ይታያሉ።",
+      "noUnclaimed": "በአሁኑ ጊዜ ያልተወሰዱ ሪፖርቶች የሉም።",
+      "claimedNewTitle": "የወሰዷቸው አዲስ ሪፖርቶች",
+      "emptyGroup": "በዚህ ምድብ ውስጥ ሪፖርቶች የሉም።",
+      "roleLabel": "የሪፖርተሩ ሚና",
+      "claimButton": "ሪፖርቱን ውሰድ",
+      "alreadyClaimed": "ሌላ ገምጋሚ ይህን ሪፖርት አስቀድሞ ወስዶታል።",
+      "safeId": "ስም-አልባ SafeLink መለያ",
+      "screeningSummaryTitle": "የማጣሪያ አውድ",
+      "screeningNeutralNote": "ማጣሪያው ሁኔታው ከGBV ምድቦች ጋር እንዴት እንደሚገናኝ ብቻ ያሳያል፤ እውነተኝነትን አይፈርድም።",
+      "screeningPotential": "ከGBV ምድቦች ውስጥ የሚገባ ይመስላል።",
+      "screeningUnclear": "ግልጽ ያልሆነ — ለሰው ግምገማ ምልክት ተደርጎበታል።",
+      "chatTitle": "ከሪፖርተሩ ጋር የግል ውይይት",
+      "updateStatusTitle": "ሁኔታ አዘምን",
+      "referralServicePlaceholder": "የተላለፈበት አገልግሎት ወይም ድርጅት ስም",
+      "referralNotesPlaceholder": "ለሪፖርተሩ የማስተላለፊያ ማስታወሻ (አማራጭ)",
+      "statusNotePlaceholder": "ለሪፖርተሩ የሚታይ አማራጭ ማስታወሻ...",
+      "saveStatus": "የሁኔታ ዝመና አስቀምጥ",
+      "internalActionsTitle": "የተወሰዱ እርምጃዎች (የውስጥ ብቻ)",
+      "internalActionsNotice": "የውስጥ የገምጋሚ ማስታወሻዎች ለሪፖርተሩ በፍጹም አይታዩም።",
+      "internalActionPlaceholder": "የውስጥ እርምጃ ወይም የግምገማ ማስታወሻ ይመዝግቡ...",
+      "recordActionButton": "እርምጃ መዝግብ",
+      "auditTitle": "የሪፖርት ኦዲት መዝገብ"
+    },
+    "validation": {
+      "specifyRole": "እባክዎ ከክስተቱ ጋር ያለዎትን ግንኙነት ይግለጹ።",
+      "whatHappened": "እባክዎ ከመገምገምዎ በፊት የተፈጠረውን ይግለጹ።",
+      "chatEmpty": "እባክዎ ከመገምገምዎ በፊት ቢያንስ አንድ መልእክት ወይም የድምጽ ማስታወሻ ያክሉ።",
+      "letterEmpty": "እባክዎ ከመገምገምዎ በፊት ደብዳቤዎን ይጻፉ።"
+    },
+    "errors": {
+      "submitFailed": "ሪፖርትዎን አሁን መላክ አልቻልንም። እባክዎ እንደገና ይሞክሩ።",
+      "screeningFailed": "የማጣሪያ መልሶችዎን አሁን ማስኬድ አልቻልንም። እባክዎ እንደገና ይሞክሩ።",
+      "draftSaveFailed": "ረቂቅዎን አሁን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "draftDeleteFailed": "ረቂቁን መሰረዝ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "evidenceUploadFailed": "ፋይሉን መስቀል አልተቻለም። እባክዎ የፋይል አይነት እና መጠን (ከፍተኛ 10 MB) ያረጋግጡ።",
+      "evidenceRemoveFailed": "አባሪውን ማስወገድ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "openEvidenceFailed": "ይህን አባሪ አሁን መክፈት አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "loadReportsFailed": "ሪፖርቶችዎን አሁን መጫን አልቻልንም። እባክዎ እንደገና ይሞክሩ።",
+      "loadDetailFailed": "ይህን ሪፖርት አሁን መጫን አልቻልንም። እባክዎ እንደገና ይሞክሩ።",
+      "sendMessageFailed": "መልእክትዎን መላክ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "loadReviewerQueueFailed": "የገምጋሚውን ወረፋ መጫን አልተቻለም። እባክዎ ያድሱ።",
+      "claimFailed": "ይህን ሪፖርት መውሰድ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "statusUpdateFailed": "የሪፖርቱን ሁኔታ ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "recordActionFailed": "የእርምጃ ማስታወሻውን መመዝገብ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
     }
   }
 }
