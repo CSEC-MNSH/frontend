@@ -42,6 +42,12 @@ interface DashboardStatistics {
     withoutRecommendations: number;
     totalMessages: number;
   };
+  rag?: {
+    totalDocuments: number;
+    retrievableDocuments: number;
+    failedDocuments: number;
+    totalChunks: number;
+  };
 }
 
 interface AdvisorTypeDistribution {
@@ -377,6 +383,7 @@ export default function AdminDashboard() {
     if (language === "en") return t("admin.languages.english");
     if (language === "am") return t("admin.languages.amharic");
     if (language === "om") return t("admin.languages.afaanOromo");
+    if (language === "ti") return t("admin.languages.tigrigna");
     return language;
   };
 
@@ -667,6 +674,14 @@ export default function AdminDashboard() {
               value={statistics.sessions.withPassword}
               description={t("admin.dashboard.unprotectedSessions", { count: formatNumber(statistics.sessions.withoutPassword) })}
             />
+            {statistics.rag && (
+              <InsightRow
+                icon={<Sparkles className="h-5 w-5" aria-hidden="true" />}
+                title={t("admin.rag.stats.retrievable")}
+                value={statistics.rag.retrievableDocuments}
+                description={`${formatNumber(statistics.rag.totalChunks)} ${t("admin.rag.stats.chunks")} · ${formatNumber(statistics.rag.failedDocuments)} ${t("admin.rag.stats.failed")}`}
+              />
+            )}
           </div>
         </section>
 

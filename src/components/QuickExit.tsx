@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useVoiceRecorder } from "../context/VoiceRecorderContext";
 
 interface QuickExitProps {
   onExit?: () => void;
@@ -10,7 +11,13 @@ export function executeQuickExit(): void {
 
 export default function QuickExit({ onExit }: QuickExitProps = {}) {
   const { t } = useTranslation();
+  const { cancelRecording } = useVoiceRecorder();
+
   const handleQuickExit = () => {
+    // Stop active recording, release microphone tracks, discard chunks, and upload nothing
+    // BEFORE running any Quick Exit redirect.
+    cancelRecording();
+
     if (onExit) {
       onExit();
       return;

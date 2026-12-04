@@ -126,7 +126,15 @@ function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
               <CalendarDays size={13} />
               {new Date(
                 selectedPost.created_at,
-              ).toLocaleDateString(language === "am" ? "am-ET" : language === "om" ? "om-ET" : "en")}
+              ).toLocaleDateString(
+                language === "am"
+                  ? "am-ET"
+                  : language === "om"
+                    ? "om-ET"
+                    : language === "ti"
+                      ? "ti-ET"
+                      : "en",
+              )}
             </span>
           </div>
 
@@ -283,6 +291,18 @@ function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
                 }`}
               >
                 {t("language.om")}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setLanguage("ti")}
+                className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                  language === "ti"
+                    ? "bg-[#2F8F4E] text-white shadow-md"
+                    : "border border-[#2F8F4E]/40 bg-white text-[#2F8F4E] hover:-translate-y-0.5 hover:border-[#2F8F4E] hover:bg-[#FAFBF7]"
+                }`}
+              >
+                {t("language.ti")}
               </button>
             </div>
           </div>

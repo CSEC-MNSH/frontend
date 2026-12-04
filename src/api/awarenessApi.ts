@@ -2,7 +2,7 @@ import axios from "axios";
 
 const API_URL = "https://backend-tncs.onrender.com";
 
-export type Language = "en" | "am" | "om";
+export type Language = "en" | "am" | "om" | "ti";
 
 export interface AwarenessPost {
   _id: string;

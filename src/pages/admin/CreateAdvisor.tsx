@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 
 const API_URL = "https://backend-tncs.onrender.com/api";
 
-type AdvisorType = "medical" | "legal" | "psychological" | "general";
+type AdvisorType = "medical" | "legal" | "psychological";
 type AdvisorGender = "male" | "female";
 
 export default function CreateAdvisor() {
@@ -349,7 +349,6 @@ export default function CreateAdvisor() {
                   <option value="psychological">
                     {t("admin.createAdvisor.options.psychological")}
                   </option>
-                  <option value="general">{t("admin.createAdvisor.options.general")}</option>
                 </select>
               </div>
 

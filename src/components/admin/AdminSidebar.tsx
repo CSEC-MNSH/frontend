@@ -6,12 +6,16 @@ import {
   Megaphone,
   Scale,
   Shield,
+  ShieldCheck,
+  UserCheck,
   UserRoundPlus,
   UsersRound,
   X,
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { logoutUnified } from "../../api/authApi";
+import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
 
 type AdminSidebarProps = {
   mobileMenuOpen: boolean;
@@ -40,6 +44,16 @@ const navItems = [
     icon: UsersRound,
   },
   {
+    labelKey: "admin.navigation.createReviewer",
+    path: "/admin/reviewers/create",
+    icon: UserCheck,
+  },
+  {
+    labelKey: "admin.navigation.reviewers",
+    path: "/admin/reviewers",
+    icon: ShieldCheck,
+  },
+  {
     labelKey: "admin.navigation.messages",
     path: "/admin/messages",
     icon: MessageSquare,
@@ -62,26 +76,13 @@ export default function AdminSidebar({
 }: AdminSidebarProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { cancelRecording } = useVoiceRecorder();
 
   const handleLogout = async () => {
-    const token = localStorage.getItem("adminToken");
-
-    try {
-      if (token) {
-        await fetch("https://backend-tncs.onrender.com/api/admin/logout", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-      }
-    } catch (error) {
-      console.error("Logout error:", error);
-    } finally {
-      localStorage.removeItem("adminToken");
-      localStorage.removeItem("adminId");
-      navigate("/", { replace: true });
-    }
+    cancelRecording();
+    await logoutUnified();
+    onClose();
+    navigate("/login", { replace: true });
   };
 
   return (
