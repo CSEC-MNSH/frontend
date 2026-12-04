@@ -73,6 +73,11 @@ import CreateReviewer from "./pages/admin/CreateReviewer";
 import Reviewers from "./pages/admin/Reviewers";
 import AdminAdvisorChat from "./pages/admin/AdminAdvisorChat";
 import AdminMessages from "./pages/admin/AdminMessages";
+import AdminCivicReports from "./pages/admin/AdminCivicReports";
+import AdminJustice from "./pages/admin/AdminJustice";
+import ReportInjusticePage from "./pages/ReportInjusticePage";
+import ReportInjusticeStatusPage from "./pages/ReportInjusticeStatusPage";
+import JusticePage from "./pages/JusticePage";
 
 // =========================
 // Admin Components
@@ -161,6 +166,85 @@ function App() {
 
   return (
     <BrowserRouter>
+      <LanguageSwitcher />
+    {/*  <Assistant /> */}
+      <Routes>
+        {/* =====================================================
+            PUBLIC ROUTES
+        ====================================================== */}
+
+        <Route
+          path="/"
+          element={<LandingRoute hasSavedSession={hasSavedSession} />}
+        />
+
+        <Route
+          path="/create"
+          element={
+            <CreateSessionRoute onSessionCreated={handleSessionCreated} />
+          }
+        />
+
+        <Route
+          path="/session-created"
+          element={<SessionCreatedRoute safelinkId={safelinkId} />}
+        />
+
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/report-injustice" element={<ReportInjusticePage />} />
+        <Route
+          path="/report-injustice/status"
+          element={<ReportInjusticeStatusPage />}
+        />
+        <Route path="/justice" element={<JusticePage />} />
+
+        {/* =====================================================
+            USER DASHBOARD
+        ====================================================== */}
+
+        <Route element={<UserLayout />}>
+          <Route path="/user/dashboard" element={<UserDashboard />} />
+          <Route path="/user/profile" element={<UserProfile />} />
+          <Route path="/user/dashboard/chat" element={<UserAdvisorChat />} />
+          <Route
+            path="/user/advisor-chat"
+            element={<Navigate to="/user/dashboard/chat" replace />}
+          />
+          <Route path="/awareness" element={<AwarenessPage />} />
+          
+        </Route>
+
+        
+
+  
+
+        {/* =====================================================
+            ADVISOR ROUTES
+        ====================================================== */}
+
+        {/* Advisor login */}
+        <Route path="/advisor/login" element={<AdvisorLoginPage />} />
+
+        {/* Advisor dashboard */}
+        {/* <Route path="/advisor/dashboard" element={<AdvisorDashboardPage />} /> */}
+
+        {/* Advisor profile */}
+        {/* <Route path="/advisor/profile" element={<AdvisorProfilePage />} /> */}
+
+        {/* Advisor change password */}
+        {/* <Route
+          path="/advisor/change-password"
+          element={<AdvisorProfilePage />}
+        /> */}
+
+        {/* Forgot password */}
+        {/* <Route path="/advisor/forgot-password" element={<ForgotPassword />} /> */}
+
+        {/* OTP verification */}
+        <Route path="/advisor/verify-otp" element={<VerifyOtp />} />
+
+        {/* Reset password */}
+        {/* <Route path="/advisor/reset-password" element={<ResetPassword />} /> */}
       <VoiceRecorderProvider>
         <LanguageSwitcher />
         <Routes>
@@ -184,6 +268,41 @@ function App() {
             path="/session-created"
             element={<SessionCreatedRoute accountInfo={createdAccount} />}
           />
+          <Route path="awareness" element={<AwarenessPage />} />
+          
+        </Route>
+
+        {/* {/* =====================================================
+            ADMIN LOGIN
+        ====================================================== */}
+
+       
+
+        {/* =====================================================
+            PROTECTED ADMIN ROUTES
+        ====================================================== */}
+
+        <Route path="/admin" element={<AdminProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            <Route path="civic" element={<AdminCivicReports />} />
+            <Route path="justice" element={<AdminJustice />} />
+            {/* Admin Dashboard */}
+            <Route path="dashboard" element={<AdminDashboard />} />
+
+            {/* Awareness */}
+            <Route path="awareness" element={<AdminAwareness />} />
+
+            {/* Users */}
+            <Route path="users" element={<div>{t("admin.placeholders.users")}</div>} />
+
+            {/* Reports */}
+            <Route path="reports" element={<div>{t("admin.placeholders.reports")}</div>} />
+
+            {/* Resources */}
+            <Route path="resources" element={<div>{t("admin.placeholders.resources")}</div>} />
+
+            {/* Settings */}
+            <Route path="settings" element={<div>{t("admin.placeholders.settings")}</div>} />
 
           <Route path="/login" element={<LoginPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />

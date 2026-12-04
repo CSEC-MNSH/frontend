@@ -130,6 +130,8 @@
     "dashboardNavigation": "የዳሽቦርድ ዳሰሳ",
     "logoAlt": "የSafeLink አርማ",
     "openNavigation": "ዳሰሳን ክፈት",
+    "reportInjustice": "ኢፍትሐዊነትን ሪፖርት አድርግ",
+    "justiceAccountability": "ፍትሕ እና ተጠያቂነት"
     "aiSupport": "የAI ድጋፍ"
   },
   "dashboard": {
@@ -852,6 +854,8 @@
       "createAdvisor": "አማካሪ ፍጠር",
       "advisors": "አማካሪዎች",
       "messages": "መልዕክቶች",
+      "civicReports": "የሲቪክ ሪፖርቶች",
+      "justiceEntries": "የፍትሕ መዝገቦች"
       "createReviewer": "ገምጋሚ ፍጠር",
       "reviewers": "ገምጋሚዎች",
       "ragDocuments": "የRAG እውቀት መሠረት"
@@ -1261,6 +1265,161 @@
   "quickExit.weatherDescription": "ለአካባቢዎ የቅርብ ጊዜ የአየር ትንበያና ሁኔታ ይመልከቱ።",
   "quickExit.whatsHappening": "ምን እየተከናወነ ነው",
   "quickExit.dailyUpdates": "ዕለታዊ ወቅታዊ መረጃዎች",
+  "dictation": {
+    "start": "በድምጽ ይጻፉ",
+    "stop": "የድምጽ ጽሑፍ አቁም",
+    "listening": "በማዳመጥ ላይ... በግልጽ ይናገሩ። ድምጽ አይቀመጥም።",
+    "hint": "ጽሑፍ ብቻ። ምንም ድምጽ አይቀመጥም ወይም አይላክም።",
+    "unsupported": "በዚህ አሳሽ ውስጥ ለተመረጠው ቋንቋ የድምጽ ጽሑፍ አይገኝም። እባክዎ ይጻፉ።"
+  },
+  "member4": {
+    "common": {
+      "backToSafeLink": "ወደ SafeLink ተመለስ",
+      "refresh": "አድስ",
+      "refreshing": "በማደስ ላይ...",
+      "loading": "በመጫን ላይ...",
+      "tryAgain": "እንደገና ሞክር",
+      "cancel": "ተው",
+      "confirm": "አረጋግጥ",
+      "allStatuses": "ሁሉም ሁኔታዎች",
+      "allCategories": "ሁሉም ምድቦች",
+      "demoBadge": "የሙከራ መረጃ",
+      "verifiedBadge": "የተረጋገጠ",
+      "officialSource": "ይፋዊ ምንጭ",
+      "errorFallback": "አልተሳካም። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "categories": {
+      "bribery": "ጉቦ",
+      "embezzlement": "የሕዝብ ገንዘብ ምዝበራ",
+      "abuse_of_power": "የሥልጣን አላግባብ መጠቀም",
+      "procurement_fraud": "የግዥ ማጭበርበር",
+      "nepotism": "ዘመድ አዝማድነት",
+      "rights_violation": "የዜጎች መብት ጥሰት",
+      "other": "ሌላ"
+    },
+    "statuses": {
+      "received": "ደርሷል",
+      "under_review": "በግምገማ ላይ",
+      "needs_info": "ተጨማሪ መረጃ ያስፈልጋል",
+      "verified": "ተረጋግጧል",
+      "closed": "ተዘግቷል"
+    },
+    "justiceCategories": {
+      "procurement": "ግዥ",
+      "public_funds": "የሕዝብ ገንዘብ",
+      "administrative": "አስተዳደራዊ",
+      "judicial": "ፍርድ ቤት"
+    },
+    "report": {
+      "title": "ሙስና ወይም ኢፍትሐዊነትን ሪፖርት ያድርጉ",
+      "subtitle": "በሕዝብ ቢሮ ወይም አገልግሎት የደረሰውን ያጋሩ። ይህ ቅጽ ከተጎጂዎች ድጋፍ የተለየ ነው። ትክክለኛ የቤት አድራሻ ሳይሆን አጠቃላይ ክልል ብቻ ያስገቡ።",
+      "checkStatusLink": "የሪፖርት ሁኔታን ያረጋግጡ",
+      "justiceLink": "ፍትሕ እና ተጠያቂነት",
+      "categoryLabel": "ምን ዓይነት ችግር ተከሰተ?",
+      "dateLabel": "መቼ ተከሰተ?",
+      "regionLabel": "ክልል ወይም ከተማ (ትክክለኛ አድራሻ አይደለም)",
+      "regionPlaceholder": "ምሳሌ፦ ማዕከላዊ ወረዳ (የሙከራ ክልል)",
+      "descriptionLabel": "ምን ተከሰተ?",
+      "descriptionPlaceholder": "የተከሰተውን፣ የተሳተፈውን ቢሮ እና ዋና ዝርዝሮችን ይግለጹ።",
+      "evidenceLabel": "አማራጭ ማስረጃ (JPG, PNG, WebP ወይም PDF፣ እስከ 5 MB)",
+      "evidenceChoose": "ፋይል ይምረጡ (አማራጭ)",
+      "anonymousTitle": "የመለያ ቁጥሬን አታካትት",
+      "anonymousHelp": "ሲመረጥ የመለያ ቁጥርዎን ከዚህ ሪፖርት ጋር አናስቀምጥም። ሆኖም አሳሽዎ መደበኛ የአውታረ መረብ ጥያቄዎችን ይልካል።",
+      "submitBtn": "ሪፖርቴን ላክ",
+      "submittingBtn": "በመላክ ላይ...",
+      "successTitle": "ሪፖርትዎ ደርሶናል",
+      "successBody": "በኋላ ሁኔታውን ለማየት ይህን የማጣቀሻ ኮድ ያስቀምጡ። ከጠፋ መመለስ አንችልም።",
+      "trackNow": "አሁን ሁኔታውን ይመልከቱ",
+      "submitError": "መላክ አልተቻለም። እባክዎ ዝርዝሮችዎን አረጋግጠው እንደገና ይሞክሩ።"
+    },
+    "status": {
+      "newReportLink": "አዲስ ሪፖርት ላክ",
+      "title": "የሪፖርትዎን ሁኔታ ያረጋግጡ",
+      "subtitle": "የማጣቀሻ ኮድዎን ያስገቡ። የግምገማውን ሁኔታ እና የገምጋሚውን ማስታወሻ ብቻ እናሳያለን።",
+      "placeholder": "CIV-XXXXXXXXXXXX",
+      "checkBtn": "ሁኔታን አረጋግጥ",
+      "checkingBtn": "በመፈተሽ ላይ...",
+      "notFound": "በዚህ ኮድ ሪፖርት አልተገኘም። እባክዎ ፊደላቱን እና ቁጥሮቹን ያረጋግጡ።",
+      "reviewerNoteLabel": "የገምጋሚ ማስታወሻ",
+      "noNoteYet": "ገና የገምጋሚ ማስታወሻ የለም።",
+      "lastUpdated": "መጨረሻ የታደሰው፦ {{date}}"
+    },
+    "justice": {
+      "reportLink": "ሙስና ወይም ኢፍትሐዊነትን ሪፖርት ያድርጉ",
+      "title": "ፍትሕ እና ተጠያቂነት",
+      "subtitle": "ከይፋዊ ምንጮች ጋር የተረጋገጡ የሕዝብ ውሳኔዎች እና እርምጃዎች።",
+      "searchPlaceholder": "ውሳኔዎችን፣ ቢሮዎችን ወይም እርምጃዎችን ይፈልጉ...",
+      "loading": "የተረጋገጡ ውሳኔዎችን በመጫን ላይ...",
+      "emptyTitle": "የሚዛመድ ውሳኔ የለም",
+      "emptyHint": "ፍለጋዎን ያጽዱ ወይም ሁሉንም ምድቦች ይምረጡ።",
+      "resetFilters": "ሁሉንም አሳይ",
+      "decisionLabel": "ውሳኔ",
+      "sanctionLabel": "እርምጃ / ቅጣት"
+    },
+    "adminCivic": {
+      "title": "የሲቪክ ሪፖርቶች ግምገማ",
+      "subtitle": "የሙስና እና የኢፍትሐዊነት ሪፖርቶችን ከተጎጂዎች ድጋፍ ተለይቶ ይገምግሙ።",
+      "loading": "ሪፖርቶች በመጫን ላይ...",
+      "emptyTitle": "ምንም ሪፖርት የለም",
+      "emptyHint": "ማጣሪያውን ወደ ሁሉም ሁኔታዎች ይቀይሩ።",
+      "selectPrompt": "ዝርዝሮቹን ለማየት እና ሁኔታውን ለማዘመን ከዝርዝሩ ውስጥ ሪፖርት ይምረጡ።",
+      "regionLabel": "ክልል",
+      "dateLabel": "የተከሰተበት ቀን",
+      "submissionLabel": "ሪፖርት አቅራቢ",
+      "anonymousValue": "የመለያ ቁጥር አልተቀመጠም",
+      "namedValue": "መለያ ቁጥር፦ {{id}}",
+      "descriptionLabel": "ዝርዝር",
+      "downloadEvidence": "ማስረጃ አውርድ",
+      "updateHeading": "የግምገማ ሁኔታን አዘምን",
+      "notePlaceholder": "ለሁኔታ ገጹ አጭርና ግልጽ ማስታወሻ ይጻፉ (ያስፈልጋል)...",
+      "noteRequired": "ከማስቀመጥዎ በፊት እባክዎ አጭር ማስታወሻ (ቢያንስ 3 ፊደላት) ይጻፉ።",
+      "saveBtn": "ሁኔታን አስቀምጥ",
+      "savingBtn": "በማስቀመጥ ላይ...",
+      "confirmCloseTitle": "ይህን ሪፖርት እንደተዘጋ ምልክት ያድርጉ?",
+      "confirmCloseBody": "ሪፖርቱን መዝጋት ግምገማው መጠናቀቁን ያሳያል። ካስፈለገ በኋላ እንደገና መክፈት ይችላሉ።",
+      "confirmCloseBtn": "አዎ፣ ዝጋ"
+    },
+    "adminJustice": {
+      "title": "የፍትሕ እና ተጠያቂነት አስተዳደር",
+      "subtitle": "የተጠያቂነት መረጃዎችን ይፍጠሩ፣ ያረጋግጡ እና ያትሙ። የተረጋገጡ እና ይፋዊ ምንጭ ያላቸው ብቻ ለሕዝብ ይታያሉ።",
+      "createHeading": "ረቂቅ መረጃ ያክሉ (የሙከራ መረጃ)",
+      "titlePlaceholder": "የጉዳይ ወይም የውሳኔ ርዕስ",
+      "urlPlaceholder": "ይፋዊ ምንጭ URL (https://...)",
+      "summaryPlaceholder": "የጉዳዩ አጭርና ግልጽ ማጠቃለያ...",
+      "decisionPlaceholder": "ይፋዊ ውሳኔ",
+      "sanctionPlaceholder": "ቅጣት ወይም እርምጃ",
+      "photoLabel": "አማራጭ ፎቶ (JPG, PNG ወይም WebP፣ እስከ 2 MB)",
+      "photoChoose": "ፎቶ ይምረጡ (አማራጭ)",
+      "photoReplace": "ፎቶ ቀይር",
+      "photoRemove": "ፎቶ አስወግድ",
+      "photoAltPlaceholder": "ለስክሪን አንባቢ ፎቶውን ይግለጹ (alt text)",
+      "photoPermissionLabel": "ለዚህ ፎቶ ፈቃድ ወይም ይፋዊ ምንጭ አለኝ",
+      "photoPermissionError": "ፎቶ ከመጫንዎ በፊት እባክዎ የፈቃድ ሳጥኑን ምልክት ያድርጉ።",
+      "createBtn": "ረቂቅ አስቀምጥ",
+      "creatingBtn": "በማስቀመጥ ላይ...",
+      "loading": "መረጃዎች በመጫን ላይ...",
+      "emptyTitle": "እስካሁን ምንም መረጃ የለም",
+      "emptyHint": "የመጀመሪያውን ረቂቅ ለመጨመር ከላይ ያለውን ቅጽ ይጠቀሙ።",
+      "verifiedBadge": "የተረጋገጠ",
+      "unverifiedBadge": "ማረጋገጫ ያስፈልጋል",
+      "publishedBadge": "ለሕዝብ የታተመ",
+      "draftBadge": "ረቂቅ",
+      "verifyBtn": "ተረጋግጧል በል",
+      "publishBtn": "ወደ /justice አትም",
+      "unpublishBtn": "ከሕዝብ አውርድ",
+      "confirmUnpublishTitle": "ይህን መረጃ ከሕዝብ ያውርዱ?",
+      "confirmUnpublishBody": "እንደገና እስኪታተም ድረስ ከሕዝብ የፍትሕ ገጽ ይደበቃል።",
+      "confirmUnpublishBtn": "አዎ፣ አውርድ"
+    },
+    "translate": {
+      "badge": "በማሽን የተተረጎመ",
+      "viewOriginal": "ዋናውን ይመልከቱ",
+      "showTranslation": "ትርጉሙን አሳይ",
+      "translating": "በመተርጎም ላይ...",
+      "unavailable": "ትርጉም አሁን አይገኝም። ዋናው ጽሑፍ እየታየ ነው።"
+    }
+  }
+}
   "auth": {
     "register": {
       "chooseTitle": "የSafeLink መለያዎን ይፍጠሩ",

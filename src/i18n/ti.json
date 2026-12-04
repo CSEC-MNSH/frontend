@@ -1,4 +1,176 @@
 {
+  "language": {
+    "select": "ቋንቋ ምረጽ",
+    "en": "English",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo",
+    "ti": "ትግርኛ"
+  },
+  "dictation": {
+    "start": "ብድምጺ ጽሓፍ",
+    "stop": "ድምጺ ደው ኣብል",
+    "listening": "ይሰምዕ ኣሎ... ብንጹር ተዛረብ። ድምጺ ኣይቅመጥን እዩ።",
+    "hint": "ጽሑፍ ጥራይ። ዝኾነ ድምጺ ኣይቅመጥን ወይ ኣይስደድን።",
+    "unsupported": "ኣብዚ መርበብ ንዝተመርጸ ቋንቋ ብድምጺ ምጽሓፍ ኣይከኣልን። በጃኻ ብኢድካ ጽሓፍ።"
+  },
+  "member4": {
+    "common": {
+      "backToSafeLink": "ናብ SafeLink ተመለስ",
+      "refresh": "ኣሐድስ",
+      "refreshing": "የሐድስ ኣሎ...",
+      "loading": "ይጽዕን ኣሎ...",
+      "tryAgain": "ደጊምካ ፈትን",
+      "cancel": "ሰርዝ",
+      "confirm": "ኣረጋግጽ",
+      "allStatuses": "ኩሎም ኩነታት",
+      "allCategories": "ኩሎም ምድባት",
+      "demoBadge": "ናይ ፈተነ ሓበሬታ",
+      "verifiedBadge": "ዝተረጋገጸ",
+      "officialSource": "ወግዓዊ ምንጪ",
+      "errorFallback": "ኣይተሳኸዐን። በጃኻ ደጊምካ ፈትን።"
+    },
+    "categories": {
+      "bribery": "ጉቦ",
+      "embezzlement": "ምዝመዛ ገንዘብ ህዝቢ",
+      "abuse_of_power": "ስልጣን ብዘይኣግባብ ምጥቃም",
+      "procurement_fraud": "ምትላል ዕድጊ",
+      "nepotism": "ኣድልዎን ዘመድ-ኣዝማድነትን",
+      "rights_violation": "ምጥሓስ መሰል ዜጋታት",
+      "other": "ካልእ"
+    },
+    "statuses": {
+      "received": "በጺሑ ኣሎ",
+      "under_review": "ኣብ ግምገማ ኣሎ",
+      "needs_info": "ተወሳኺ ሓበሬታ የድሊ",
+      "verified": "ተረጋጊጹ",
+      "closed": "ተዓጽዩ"
+    },
+    "justiceCategories": {
+      "procurement": "ዕድጊ",
+      "public_funds": "ገንዘብ ህዝቢ",
+      "administrative": "ምምሕዳራዊ",
+      "judicial": "ቤት ፍርዲ"
+    },
+    "report": {
+      "title": "ብልሽውና ወይ ዘይፍትሓውነት ጸብጽብ",
+      "subtitle": "ኣብ ቤት ጽሕፈት ወይ ኣገልግሎት ህዝቢ ዝተፈጸመ ኣካፍል። እዚ ቅጥዒ ካብ ደገፍ ተጎዳእቲ ዝተፈልየ እዩ። ልክዕ ኣድራሻ ዘይኮነ ሓፈሻዊ ከባቢ ጥራይ ጽሓፍ።",
+      "checkStatusLink": "ኩነታት ጸብጻብ ርአ",
+      "justiceLink": "ፍትሕን ተሓታትነትን",
+      "categoryLabel": "እንታይ ዓይነት ጸገም ተፈጢሩ?",
+      "dateLabel": "መዓስ ተፈጺሙ?",
+      "regionLabel": "ከባቢ ወይ ከተማ (ልክዕ ኣድራሻ ኣይኮነን)",
+      "regionPlaceholder": "ንኣብነት፡ ማእከላይ ወረዳ (ናይ ፈተነ ከባቢ)",
+      "descriptionLabel": "እንታይ ተፈጺሙ?",
+      "descriptionPlaceholder": "ዝተፈጸመ ነገር፡ ዝተሳተፈ ቤት ጽሕፈትን ቀንዲ ዝርዝራትን ግለጽ።",
+      "evidenceLabel": "ኣማራጺ መረዳእታ (JPG, PNG, WebP ወይ PDF፣ ክሳብ 5 MB)",
+      "evidenceChoose": "ፋይል ምረጽ (ኣማራጺ)",
+      "anonymousTitle": "መለለዪ ሕሳበይ ኣይተእቱ",
+      "anonymousHelp": "እዚ እንተተመሪጹ መለለዪ ሕሳብካ ምስዚ ጸብጻብ ኣይነቐምጦን። ግን መርበብካ ልሙድ ናይ መርበብ ሕቶታት ይልእኽ እዩ።",
+      "submitBtn": "ጸብጻበይ ስደድ",
+      "submittingBtn": "ይስደድ ኣሎ...",
+      "successTitle": "ጸብጻብካ በጺሑና ኣሎ",
+      "successBody": "ድሓር ኩነታቱ ንምርኣይ ነዚ መወከሲ ኮድ ዓቅቦ። እንተጠፊኡ ክንመልሶ ኣይንኽእልን።",
+      "trackNow": "ሕጂ ኩነታቱ ርአ",
+      "submitError": "ምስዳድ ኣይተኻእለን። በጃኻ ዝርዝራትካ ኣረጋጊጽካ ደጊምካ ፈትን።"
+    },
+    "status": {
+      "newReportLink": "ሓድሽ ጸብጻብ ስደድ",
+      "title": "ኩነታት ጸብጻብካ ርአ",
+      "subtitle": "መወከሲ ኮድካ ኣእቱ። ኩነታት ግምገማን መዘኻኸሪ ገምጋምን ጥራይ ኢና ነርኢ።",
+      "placeholder": "CIV-XXXXXXXXXXXX",
+      "checkBtn": "ኩነታት ርአ",
+      "checkingBtn": "ይፍትሽ ኣሎ...",
+      "notFound": "በዚ ኮድ ጸብጻብ ኣይተረኽበን። በጃኻ ፊደላትን ቁጽርታትን ኣረጋግጽ።",
+      "reviewerNoteLabel": "መዘኻኸሪ ገምጋሚ",
+      "noNoteYet": "ክሳብ ሕጂ መዘኻኸሪ ገምጋሚ የለን።",
+      "lastUpdated": "መወዳእታ ዝተሓደሰ፡ {{date}}"
+    },
+    "justice": {
+      "reportLink": "ብልሽውና ወይ ዘይፍትሓውነት ጸብጽብ",
+      "title": "ፍትሕን ተሓታትነትን",
+      "subtitle": "ምስ ወግዓዊ ምንጭታት ዝተረጋገጹ ውሳነታት ህዝብን ስጉምትታትን።",
+      "searchPlaceholder": "ውሳነታት፡ ኣብያተ ጽሕፈት ወይ ስጉምትታት ድለ...",
+      "loading": "ዝተረጋገጹ ውሳነታት ይጽዕን ኣሎ...",
+      "emptyTitle": "ዝሰማማዕ ውሳነ የለን",
+      "emptyHint": "ድሌትካ ኣጽሪ ወይ ኩሎም ምድባት ምረጽ።",
+      "resetFilters": "ኩሎም ኣርኢ",
+      "decisionLabel": "ውሳነ",
+      "sanctionLabel": "ስጉምቲ / መቕጻዕቲ"
+    },
+    "adminCivic": {
+      "title": "መስርዕ ግምገማ ሲቪካዊ ጸብጻባት",
+      "subtitle": "ጸብጻባት ብልሽውናን ዘይፍትሓውነትን ካብ ደገፍ ተጎዳእቲ ተፈልዮም ይግምገሙ።",
+      "loading": "ጸብጻባት ይጽዕን ኣሎ...",
+      "emptyTitle": "ዝኾነ ጸብጻብ የለን",
+      "emptyHint": "መጻረዪ ናብ ኩሎም ኩነታት ቀይር።",
+      "selectPrompt": "ዝርዝራቱ ንምንባብን ኩነታቱ ንምሕዳስን ካብ ዝርዝር ጸብጻብ ምረጽ።",
+      "regionLabel": "ከባቢ",
+      "dateLabel": "ዕለት ፍጻመ",
+      "submissionLabel": "ጸብጻቢ",
+      "anonymousValue": "መለለዪ ሕሳብ ኣይተቐመጠን",
+      "namedValue": "መለለዪ ሕሳብ፡ {{id}}",
+      "descriptionLabel": "መግለጺ",
+      "downloadEvidence": "መረዳእታ ኣውርድ",
+      "updateHeading": "ኩነታት ግምገማ ኣሐድስ",
+      "notePlaceholder": "ንገጽ ኩነታት ሓጺርን ንጹርን መዘኻኸሪ ጽሓፍ (የድሊ)...",
+      "noteRequired": "ቅድሚ ምዕቃብካ በጃኻ ሓጺር መዘኻኸሪ (ብውሕዱ 3 ፊደላት) ጽሓፍ።",
+      "saveBtn": "ኩነታት ዓቅብ",
+      "savingBtn": "ይዕቅብ ኣሎ...",
+      "confirmCloseTitle": "እዚ ጸብጻብ ከም ዝተዓጽወ ምልክት ይገበር?",
+      "confirmCloseBody": "ምዕጻው ግምገማ ከም ዝተወድአ የርኢ። እንተድኣ ኣድልዩ ድሓር እንደገና ክትከፍቶ ትኽእል ኢኻ።",
+      "confirmCloseBtn": "እወ፡ ዕጸዎ"
+    },
+    "adminJustice": {
+      "title": "ምምሕዳር ፍትሕን ተሓታትነትን",
+      "subtitle": "ሓበሬታታት ተሓታትነት ፍጠር፡ ኣረጋግጽን ኣሕትምን። ዝተረጋገጹን ወግዓዊ ምንጪ ዘለዎምን ጥራይ ንህዝቢ ይረኣዩ።",
+      "createHeading": "ረቂቕ መዝገብ ወስኽ (ናይ ፈተነ ሓበሬታ)",
+      "titlePlaceholder": "ኣርእስቲ ጉዳይ ወይ ውሳነ",
+      "urlPlaceholder": "ወግዓዊ ምንጪ URL (https://...)",
+      "summaryPlaceholder": "ሓጺርን ንጹርን ጽማቕ...",
+      "decisionPlaceholder": "ወግዓዊ ውሳነ",
+      "sanctionPlaceholder": "መቕጻዕቲ ወይ ስጉምቲ",
+      "photoLabel": "ኣማራጺ ስእሊ (JPG, PNG ወይ WebP፣ ክሳብ 2 MB)",
+      "photoChoose": "ስእሊ ምረጽ (ኣማራጺ)",
+      "photoReplace": "ስእሊ ቀይር",
+      "photoRemove": "ስእሊ ኣልግስ",
+      "photoAltPlaceholder": "ንኣንባቢ ስክሪን ነቲ ስእሊ ግለጾ (alt text)",
+      "photoPermissionLabel": "ነዚ ስእሊ ፍቓድ ወይ ወግዓዊ ምንጪ ኣለኒ",
+      "photoPermissionError": "ቅድሚ ስእሊ ምጽዓንካ በጃኻ ሳጹን ፍቓድ ምልክት ግበር።",
+      "createBtn": "ረቂቕ ዓቅብ",
+      "creatingBtn": "ይዕቅብ ኣሎ...",
+      "loading": "መዝገባት ይጽዕን ኣሎ...",
+      "emptyTitle": "ክሳብ ሕጂ መዝገብ የለን",
+      "emptyHint": "ናይ መጀመርታ ረቂቕ ንምውሳኽ ኣብ ላዕሊ ዘሎ ቅጥዒ ተጠቐም።",
+      "verifiedBadge": "ዝተረጋገጸ",
+      "unverifiedBadge": "ምርግጋጽ የድሊ",
+      "publishedBadge": "ንህዝቢ ዝተሓተመ",
+      "draftBadge": "ረቂቕ",
+      "verifyBtn": "ተረጋጊጹ በል",
+      "publishBtn": "ናብ /justice ኣሕትም",
+      "unpublishBtn": "ካብ ህዝቢ ኣውርድ",
+      "confirmUnpublishTitle": "እዚ መዝገብ ካብ ህዝቢ ይውረድ?",
+      "confirmUnpublishBody": "ክሳብ እንደገና ዝሕተም ካብ ህዝባዊ ገጽ ፍትሒ ክሕባእ እዩ።",
+      "confirmUnpublishBtn": "እወ፡ ኣውርድ"
+    },
+    "translate": {
+      "badge": "ብማሽን ዝተተርጎመ",
+      "viewOriginal": "ዋናኡ ርአ",
+      "showTranslation": "ትርጉም ኣርኢ",
+      "translating": "ይትርጉም ኣሎ...",
+      "unavailable": "ትርጉም ሕጂ ኣይርከብን። ዋና ጽሑፍ ይረአ ኣሎ።"
+    }
+  },
+  "common": {
+    "reportInjustice": "ዘይፍትሓውነት ጸብጽብ",
+    "justiceAccountability": "ፍትሕን ተሓታትነትን"
+  },
+  "admin": {
+    "navigation": {
+      "civicReports": "ሲቪካዊ ጸብጻባት",
+      "justiceEntries": "መዝገባት ፍትሒ"
+    }
+  }
+}
   "privateSafeSupportive": "ግላዊ • ውሑስ • ደጋፊ",
   "youreNotAlone": "ብሕትኹም ኣይኮንኩምን። SafeLink ኣብዚ ኣሎ።",
   "landingDescription": "እትደልዩዎ ደገፍን ኣገልግሎትን ብግላዊ መንገዲ ንምርካብ።",

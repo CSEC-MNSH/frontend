@@ -53,6 +53,7 @@
     "en": "English",
     "am": "Amharic",
     "om": "Afaan Oromo",
+    "ti": "Tigrinya"
     "ti": "Tigrigna"
   },
   "landing": {
@@ -163,6 +164,8 @@
     "dashboardNavigation": "Dashboard navigation",
     "logoAlt": "SafeLink logo",
     "openNavigation": "Open navigation",
+    "reportInjustice": "Report Injustice",
+    "justiceAccountability": "Justice & Accountability"
     "aiSupport": "AI Support"
   },
   "dashboard": {
@@ -852,6 +855,8 @@
       "createAdvisor": "Create advisor",
       "advisors": "Advisors",
       "messages": "Messages",
+      "civicReports": "Civic Reports",
+      "justiceEntries": "Justice Entries"
       "createReviewer": "Create reviewer",
       "reviewers": "Reviewers",
       "ragDocuments": "RAG Knowledge Base"
@@ -1261,6 +1266,161 @@
   "quickExit.weatherDescription": "Check the latest weather forecast and conditions for your area.",
   "quickExit.whatsHappening": "What's happening",
   "quickExit.dailyUpdates": "Daily updates",
+  "dictation": {
+    "start": "Voice type",
+    "stop": "Stop voice typing",
+    "listening": "Listening... speak clearly. Nothing is recorded as audio.",
+    "hint": "Text only. No audio is saved or uploaded.",
+    "unsupported": "Voice typing is not available in this browser for the selected language. Please type your text."
+  },
+  "member4": {
+    "common": {
+      "backToSafeLink": "Back to SafeLink",
+      "refresh": "Refresh",
+      "refreshing": "Refreshing...",
+      "loading": "Loading...",
+      "tryAgain": "Try again",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "allStatuses": "All statuses",
+      "allCategories": "All categories",
+      "demoBadge": "Demo data",
+      "verifiedBadge": "Verified",
+      "officialSource": "Official source",
+      "errorFallback": "That didn't go through. Please try again."
+    },
+    "categories": {
+      "bribery": "Bribery",
+      "embezzlement": "Embezzlement",
+      "abuse_of_power": "Abuse of power",
+      "procurement_fraud": "Procurement fraud",
+      "nepotism": "Nepotism or favoritism",
+      "rights_violation": "Civic rights violation",
+      "other": "Other"
+    },
+    "statuses": {
+      "received": "Received",
+      "under_review": "Under review",
+      "needs_info": "Needs more info",
+      "verified": "Verified",
+      "closed": "Closed"
+    },
+    "justiceCategories": {
+      "procurement": "Procurement",
+      "public_funds": "Public funds",
+      "administrative": "Administrative",
+      "judicial": "Judicial"
+    },
+    "report": {
+      "title": "Report corruption or injustice",
+      "subtitle": "Share what happened at a public office or service. This form is separate from survivor support. Share only a general region, not your exact street address.",
+      "checkStatusLink": "Check report status",
+      "justiceLink": "Justice & Accountability",
+      "categoryLabel": "What kind of issue happened?",
+      "dateLabel": "When did it happen?",
+      "regionLabel": "Region or city (no exact address)",
+      "regionPlaceholder": "e.g., Central District (Demo Region)",
+      "descriptionLabel": "What happened?",
+      "descriptionPlaceholder": "Describe what happened, which office was involved, and any key details.",
+      "evidenceLabel": "Optional evidence (JPG, PNG, WebP, or PDF, up to 5 MB)",
+      "evidenceChoose": "Choose a file (optional)",
+      "anonymousTitle": "Leave out my account ID",
+      "anonymousHelp": "When checked, we do not store your account ID with this report. Note that your browser and network still send standard connection requests.",
+      "submitBtn": "Send my report",
+      "submittingBtn": "Sending...",
+      "successTitle": "We received your report",
+      "successBody": "Save this reference code to check updates later. We cannot recover it if lost.",
+      "trackNow": "Check status now",
+      "submitError": "That didn't go through. Please check your details and try again."
+    },
+    "status": {
+      "newReportLink": "Send a new report",
+      "title": "Check your report status",
+      "subtitle": "Enter your reference code. We show only the review status and any reviewer note.",
+      "placeholder": "CIV-XXXXXXXXXXXX",
+      "checkBtn": "Check status",
+      "checkingBtn": "Checking...",
+      "notFound": "We could not find a report with that code. Please check the letters and numbers.",
+      "reviewerNoteLabel": "Reviewer note",
+      "noNoteYet": "No reviewer note yet.",
+      "lastUpdated": "Last updated: {{date}}"
+    },
+    "justice": {
+      "reportLink": "Report corruption or injustice",
+      "title": "Justice & Accountability",
+      "subtitle": "Verified public decisions and sanctions with links to official sources.",
+      "searchPlaceholder": "Search decisions, offices, or sanctions...",
+      "loading": "Loading verified decisions...",
+      "emptyTitle": "No matching decisions yet",
+      "emptyHint": "Try clearing your search or choosing All categories.",
+      "resetFilters": "Show all entries",
+      "decisionLabel": "Decision",
+      "sanctionLabel": "Sanction"
+    },
+    "adminCivic": {
+      "title": "Civic report review queue",
+      "subtitle": "Review corruption and injustice reports separately from survivor support cases.",
+      "loading": "Loading civic reports...",
+      "emptyTitle": "No reports in this view",
+      "emptyHint": "Try switching the status filter to All statuses.",
+      "selectPrompt": "Pick a report from the list to read its details and update its status.",
+      "regionLabel": "Region",
+      "dateLabel": "Incident date",
+      "submissionLabel": "Reporter",
+      "anonymousValue": "No account ID stored",
+      "namedValue": "Account ID: {{id}}",
+      "descriptionLabel": "Description",
+      "downloadEvidence": "Download evidence",
+      "updateHeading": "Update review status",
+      "notePlaceholder": "Write a short, clear note for the status page (required)...",
+      "noteRequired": "Please write a short note (at least 3 characters) before saving.",
+      "saveBtn": "Save status",
+      "savingBtn": "Saving...",
+      "confirmCloseTitle": "Mark this report as closed?",
+      "confirmCloseBody": "Closing a report tells the person checking status that review is finished. You can still reopen it later if needed.",
+      "confirmCloseBtn": "Yes, mark as closed"
+    },
+    "adminJustice": {
+      "title": "Justice & Accountability management",
+      "subtitle": "Create, verify, and publish accountability entries. Only verified entries with an official source can go public.",
+      "createHeading": "Add a draft entry (Demo data)",
+      "titlePlaceholder": "Case or decision title",
+      "urlPlaceholder": "Official source URL (https://...)",
+      "summaryPlaceholder": "Short plain summary of the case...",
+      "decisionPlaceholder": "Official decision",
+      "sanctionPlaceholder": "Sanction or penalty",
+      "photoLabel": "Optional photo (JPG, PNG, or WebP, max 2 MB)",
+      "photoChoose": "Choose a photo (optional)",
+      "photoReplace": "Replace photo",
+      "photoRemove": "Remove photo",
+      "photoAltPlaceholder": "Describe the photo for screen readers (alt text)",
+      "photoPermissionLabel": "I have permission or an official source for this photo",
+      "photoPermissionError": "Please tick the permission box before uploading a photo.",
+      "createBtn": "Save draft entry",
+      "creatingBtn": "Saving...",
+      "loading": "Loading justice entries...",
+      "emptyTitle": "No justice entries yet",
+      "emptyHint": "Use the form above to add your first draft entry.",
+      "verifiedBadge": "Verified",
+      "unverifiedBadge": "Needs verification",
+      "publishedBadge": "Public",
+      "draftBadge": "Draft",
+      "verifyBtn": "Mark verified",
+      "publishBtn": "Publish to /justice",
+      "unpublishBtn": "Unpublish",
+      "confirmUnpublishTitle": "Unpublish this entry?",
+      "confirmUnpublishBody": "This will hide the entry from the public Justice & Accountability page until published again.",
+      "confirmUnpublishBtn": "Yes, unpublish"
+    },
+    "translate": {
+      "badge": "Machine-translated",
+      "viewOriginal": "View original",
+      "showTranslation": "Show translation",
+      "translating": "Translating...",
+      "unavailable": "Translation unavailable right now. Showing original text."
+    }
+  }
+}
   "auth": {
     "register": {
       "chooseTitle": "Create your SafeLink account",

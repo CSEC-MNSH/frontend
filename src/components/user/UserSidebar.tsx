@@ -2,6 +2,9 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   BookOpen,
+  LayoutDashboard,
+  MessageCircle,
+  Scale,
   Bot,
   FileCheck2,
   LayoutDashboard,
@@ -20,6 +23,8 @@ const navItems = [
   { label: "report.nav.reportGbv", path: "/user/report", icon: ShieldAlert },
   { label: "report.myReports.title", path: "/user/reports", icon: FileCheck2 },
   { label: "common.awareness", path: "/awareness", icon: BookOpen },
+  { label: "common.reportInjustice", path: "/report-injustice", icon: ShieldAlert },
+  { label: "common.justiceAccountability", path: "/justice", icon: Scale },
 ];
 
 type UserSidebarProps = {
