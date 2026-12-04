@@ -4,7 +4,7 @@ import { ArrowLeft, MessageCircle, Send, User } from "lucide-react";
 import axios from "axios";
 import socket, { connectSocket } from "../../services/socket";
 
-type AdvisorType = "general" | "legal" | "medical" | "psychological";
+type AdvisorType = "legal" | "medical" | "psychological";
 
 interface Message {
   message_id: string;

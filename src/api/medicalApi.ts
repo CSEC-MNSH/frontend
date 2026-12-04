@@ -15,6 +15,9 @@ const userHeaders = async (): Promise<Record<string, string>> => ({
   "Content-Type": "application/json",
   "X-CSRF-Token": await getSessionCsrfToken(),
 });
+import type { AudioMetadata } from "./voiceAudioApi";
+
+const API_URL = "http://localhost:5000/api";
 
 export type AdvisorType =
   | "medical"
@@ -25,11 +28,14 @@ export type AdvisorType =
 export interface Message {
   message_id: string;
   sender: "user" | "advisor";
+  type?: "text" | "audio";
   text: string;
+  audio?: AudioMetadata | null;
   timestamp: string;
   edited?: boolean;
   deleted?: boolean;
   deleted_at?: string;
+  deleted_for_advisor?: boolean;
   seen_at?: string | null;
 }
 
@@ -241,7 +247,11 @@ export async function editMessage(
 export async function deleteMessage(
   conversationId: string,
   messageId: string
+  messageId: string,
+  sender: "user" | "advisor",
+  deleteType: "me" | "everyone" = "everyone",
 ): Promise<Conversation> {
+  const token = localStorage.getItem("advisor_token");
   const response = await fetch(
     `${API_URL}/conversations/${conversationId}/message/${messageId}`,
     {
@@ -249,7 +259,42 @@ export async function deleteMessage(
       headers: {
         ...getAdvisorHeaders(),
         "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
+      body: JSON.stringify({
+        sender,
+        deleteType,
+      }),
+    }
+  );
+
+  const data =
+    await handleResponse<ConversationResponse>(
+      response
+    );
+
+  return data.conversation;
+}
+
+export async function clearConversationMessages(
+  conversationId: string,
+  messageIds: string[]
+  deleteType: "me" | "everyone" = "everyone",
+): Promise<Conversation> {
+  const token = localStorage.getItem("advisor_token");
+  const response = await fetch(
+    `${API_URL}/conversations/${conversationId}/messages`,
+    {
+      method: "DELETE",
+      headers: {
+        ...getAdvisorHeaders(),
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        sender: "advisor",
+        deleteType,
+      }),
     }
   );
 
@@ -263,19 +308,40 @@ export async function deleteMessage(
 
 export async function deleteSelectedMessages(
   conversationId: string,
-  messageIds: string[]
+  messageIds: string[],
+  sender: "user" | "advisor"
 ): Promise<Conversation> {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  const body: { message_ids: string[]; session_id?: string } = {
+    message_ids: messageIds,
+  };
+
+  if (sender === "advisor") {
+    const token = localStorage.getItem("advisor_token");
+    if (token) headers.Authorization = `Bearer ${token}`;
+  } else {
+    try {
+      const savedSession = localStorage.getItem("safelink_session");
+      const sessionId = savedSession
+        ? JSON.parse(savedSession)?.safelink_id
+        : "";
+      if (typeof sessionId === "string" && sessionId) {
+        headers["x-session-id"] = sessionId;
+        body.session_id = sessionId;
+      }
+    } catch (error) {
+      console.error("Unable to read saved session for message deletion:", error);
+    }
+  }
+
   const response = await fetch(
     `${API_URL}/conversations/${conversationId}/messages/bulk`,
     {
       method: "DELETE",
-      headers: {
-        ...getAdvisorHeaders(),
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        message_ids: messageIds,
-      }),
+      headers,
+      body: JSON.stringify(body),
     }
   );
 
@@ -330,11 +396,15 @@ export async function getPendingConversations(): Promise<
 export async function deleteConversationForAdvisor(
   conversationId: string
 ): Promise<Conversation> {
+  const token = localStorage.getItem("advisor_token");
   const response = await fetch(
     `${API_URL}/conversations/${conversationId}/advisor`,
     {
       method: "DELETE",
       headers: getAdvisorHeaders(),
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
     }
   );
 

@@ -8,13 +8,30 @@ import {
   MoreVertical,
   Search,
   Send,
+  Trash2,
   X,
   Copy,
 } from "lucide-react";
 
+import socket from "../services/socket";
+import {
+  formatAudioDuration,
+  uploadVoiceNote,
+} from "../api/voiceAudioApi";
+import {
+  VoiceMicButton,
+  VoiceNoticeModal,
+  VoicePreviewBar,
+  VoiceRecorderActiveBar,
+  VoiceStatusBanner,
+  useVoiceComposer,
+} from "../components/voice/VoiceComposerControls";
+import VoiceNotePlayer from "../components/voice/VoiceNotePlayer";
+
 import {
   Conversation,
   Message,
+  clearConversationMessages,
   deleteMessage,
   deleteSelectedMessages,
   editMessage,
@@ -72,9 +89,9 @@ function formatDate(
 }
 
 function getInitials(sessionId: string) {
-  const clean = sessionId.replace(/^SL-/i, "");
+  const clean = sessionId.replace(/^(SF|SAFE|SL)-\d{4}-|^(SF|SAFE|SL)-/i, "");
 
-  return clean.slice(0, 2).toUpperCase() || "SL";
+  return clean.slice(0, 2).toUpperCase() || "SF";
 }
 
 type RecommendationFacility = {
@@ -138,6 +155,20 @@ export default function AdvisorPage() {
 
   const [openMessageMenu, setOpenMessageMenu] = useState<string | null>(null);
 
+  const [deleteMessageTarget, setDeleteMessageTarget] =
+    useState<Message | null>(null);
+  const [clearModalOpen, setClearModalOpen] = useState(false);
+
+  const advisorToken = localStorage.getItem("advisor_token") || "";
+  const advisorId = (() => {
+    try {
+      const raw = localStorage.getItem("advisor_profile");
+      return raw ? JSON.parse(raw)?.advisor_id || "" : "";
+    } catch {
+      return "";
+    }
+  })();
+
   /* ================================================================ */
   /* Reply state                                                       */
   /* ================================================================ */
@@ -176,6 +207,44 @@ export default function AdvisorPage() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const voice = useVoiceComposer({
+    ownerKey: selectedConversation?.conversation_id || "advisor-no-convo",
+    role: "advisor",
+    noticeIdentity: advisorToken || advisorId || "advisor",
+    onFocusTextComposer: () => {
+      requestAnimationFrame(() => inputRef.current?.focus());
+    },
+    onUpload: async ({ blob, mimeType, durationMs, signal }) => {
+      if (!selectedConversation) {
+        throw new Error("No conversation selected");
+      }
+
+      const data = await uploadVoiceNote({
+        kind: "conversation",
+        conversationId: selectedConversation.conversation_id,
+        blob,
+        mimeType,
+        durationMs,
+        sender: "advisor",
+        auth: { token: advisorToken },
+        signal,
+      });
+
+      if (data?.conversation) {
+        setSelectedConversation(data.conversation);
+        setConversations((current) =>
+          current.map((c) =>
+            c.conversation_id === data.conversation.conversation_id
+              ? data.conversation
+              : c,
+          ),
+        );
+      }
+      setReplyingTo(null);
+      await loadConversations();
+    },
+  });
 
   /* ================================================================ */
   /* Load facilities                                                   */
@@ -284,6 +353,122 @@ export default function AdvisorPage() {
 
     return () => clearInterval(interval);
   }, [selectedConversation?.conversation_id]);
+
+  /* ================================================================ */
+  /* Live Socket.IO updates                                            */
+  /* ================================================================ */
+
+  useEffect(() => {
+    const joinRooms = () => {
+      if (advisorId) {
+        socket.emit("join_advisor", advisorId);
+      }
+      if (selectedConversation?.conversation_id) {
+        socket.emit("join_conversation", selectedConversation.conversation_id);
+      }
+    };
+
+    if (socket.connected) {
+      joinRooms();
+    } else {
+      socket.connect();
+    }
+
+    const handleNewMessage = (payload: {
+      conversation_id?: string;
+      message?: Message;
+    }) => {
+      if (!payload?.conversation_id || !payload?.message) return;
+
+      const appendIfNew = (convo: Conversation): Conversation => {
+        if (
+          convo.messages.some(
+            (m) => m.message_id === payload.message!.message_id,
+          )
+        ) {
+          return convo;
+        }
+        return {
+          ...convo,
+          messages: [...convo.messages, payload.message!],
+        };
+      };
+
+      setConversations((current) =>
+        current.map((c) =>
+          c.conversation_id === payload.conversation_id ? appendIfNew(c) : c,
+        ),
+      );
+      setSelectedConversation((current) =>
+        current && current.conversation_id === payload.conversation_id
+          ? appendIfNew(current)
+          : current,
+      );
+    };
+
+    const handleDeletedForEveryone = (payload: {
+      conversation_id?: string;
+      message_id?: string;
+    }) => {
+      if (!payload?.conversation_id || !payload?.message_id) return;
+
+      const markDeleted = (convo: Conversation): Conversation => ({
+        ...convo,
+        messages: convo.messages.map((m) =>
+          m.message_id === payload.message_id
+            ? { ...m, deleted: true, audio: undefined }
+            : m,
+        ),
+      });
+
+      setConversations((current) =>
+        current.map((c) =>
+          c.conversation_id === payload.conversation_id ? markDeleted(c) : c,
+        ),
+      );
+      setSelectedConversation((current) =>
+        current && current.conversation_id === payload.conversation_id
+          ? markDeleted(current)
+          : current,
+      );
+    };
+
+    const handleCleared = (payload: { conversation_id?: string }) => {
+      if (!payload?.conversation_id) return;
+
+      const clearMsgs = (convo: Conversation): Conversation => ({
+        ...convo,
+        messages: convo.messages.map((m) => ({
+          ...m,
+          deleted: true,
+          audio: undefined,
+        })),
+      });
+
+      setConversations((current) =>
+        current.map((c) =>
+          c.conversation_id === payload.conversation_id ? clearMsgs(c) : c,
+        ),
+      );
+      setSelectedConversation((current) =>
+        current && current.conversation_id === payload.conversation_id
+          ? clearMsgs(current)
+          : current,
+      );
+    };
+
+    socket.on("connect", joinRooms);
+    socket.on("new_message", handleNewMessage);
+    socket.on("message_deleted_for_everyone", handleDeletedForEveryone);
+    socket.on("conversation_cleared", handleCleared);
+
+    return () => {
+      socket.off("connect", joinRooms);
+      socket.off("new_message", handleNewMessage);
+      socket.off("message_deleted_for_everyone", handleDeletedForEveryone);
+      socket.off("conversation_cleared", handleCleared);
+    };
+  }, [advisorId, selectedConversation?.conversation_id]);
 
   /* ================================================================ */
   /* Scroll to bottom                                                  */
@@ -400,7 +585,12 @@ export default function AdvisorPage() {
       let messageToSend = message.trim();
 
       if (replyingTo) {
-        const quotedText = replyingTo.text.trim();
+        const quotedText =
+          replyingTo.type === "audio"
+            ? t("voice.lastMessageWithDuration", {
+                duration: formatAudioDuration(replyingTo.audio?.duration_ms),
+              })
+            : replyingTo.text.trim();
 
         messageToSend = t("advisorWorkspace.replyToQuotedMessage", {
           message: quotedText,
@@ -513,7 +703,11 @@ export default function AdvisorPage() {
   /* ================================================================ */
 
   const startEditing = (currentMessage: Message) => {
-    if (currentMessage.sender !== "advisor" || currentMessage.deleted) {
+    if (
+      currentMessage.sender !== "advisor" ||
+      currentMessage.deleted ||
+      currentMessage.type === "audio"
+    ) {
       return;
     }
 
@@ -568,19 +762,10 @@ export default function AdvisorPage() {
   /* Delete message                                                    */
   /* ================================================================ */
 
-  const deleteOneMessage = async (currentMessage: Message) => {
-    if (
-      !selectedConversation ||
-      currentMessage.sender !== "advisor" ||
-      currentMessage.deleted ||
-      loading
-    ) {
+  const confirmDeleteMessage = async (deleteType: "me" | "everyone") => {
+    if (!selectedConversation || !deleteMessageTarget || loading) {
       return;
     }
-
-    const confirmed = window.confirm(t("advisorWorkspace.deleteMessageConfirm"));
-
-    if (!confirmed) return;
 
     try {
       setLoading(true);
@@ -588,14 +773,38 @@ export default function AdvisorPage() {
       const updated = await deleteMessage(
         selectedConversation.conversation_id,
         currentMessage.message_id,
+        deleteMessageTarget.message_id,
+        "advisor",
+        deleteType,
       );
 
       setSelectedConversation(updated);
-
+      setDeleteMessageTarget(null);
       setOpenMessageMenu(null);
+      await loadConversations();
     } catch (error) {
       console.error("Failed to delete message:", error);
 
+      alert(t("advisorWorkspace.deleteMessageFailed"));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const confirmClearChat = async (deleteType: "me" | "everyone") => {
+    if (!selectedConversation || loading) return;
+
+    try {
+      setLoading(true);
+      const updated = await clearConversationMessages(
+        selectedConversation.conversation_id,
+        deleteType,
+      );
+      setSelectedConversation(updated);
+      setClearModalOpen(false);
+      await loadConversations();
+    } catch (error) {
+      console.error("Failed to clear chat:", error);
       alert(t("advisorWorkspace.deleteMessageFailed"));
     } finally {
       setLoading(false);
@@ -720,7 +929,13 @@ export default function AdvisorPage() {
 
             contact: customFacility.contact.trim(),
 
-            support_types: ["general"],
+            support_types: [
+              selectedConversation.advisor_type === "legal" ||
+              selectedConversation.advisor_type === "psychological" ||
+              selectedConversation.advisor_type === "medical"
+                ? selectedConversation.advisor_type
+                : "medical",
+            ],
 
             description:
               customFacility.notes.trim() ||
@@ -751,19 +966,29 @@ export default function AdvisorPage() {
   /* ================================================================ */
 
   const latestMessage = (conversation: Conversation) => {
-    if (conversation.messages.length === 0) {
+    const visible = conversation.messages.filter(
+      (msg) => !msg.deleted_for_advisor,
+    );
+    if (visible.length === 0) {
       return t("advisorWorkspace.noMessagesYet");
     }
 
-    const last = conversation.messages[conversation.messages.length - 1];
+    const last = visible[visible.length - 1];
 
     if (last.deleted) {
       return t("advisorWorkspace.messageDeleted");
     }
 
+    const preview =
+      last.type === "audio"
+        ? t("voice.lastMessageWithDuration", {
+            duration: formatAudioDuration(last.audio?.duration_ms),
+          })
+        : last.text;
+
     return last.sender === "advisor"
-      ? t("advisorWorkspace.youMessage", { message: last.text })
-      : last.text;
+      ? t("advisorWorkspace.youMessage", { message: preview })
+      : preview;
   };
 
   const latestMessageTime = (conversation: Conversation) => {
@@ -1196,6 +1421,17 @@ export default function AdvisorPage() {
                           {t("advisorWorkspace.recommendFacility")}
                         </button>
 
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowHeaderMenu(false);
+                            setClearModalOpen(true);
+                          }}
+                          className="w-full px-4 py-3 text-left text-sm text-red-600 transition hover:bg-red-50"
+                        >
+                          {t("voice.clearChat")}
+                        </button>
+
                         <div className="border-t border-[#DCE8DD]" />
 
                         <button
@@ -1252,9 +1488,12 @@ export default function AdvisorPage() {
                       </div>
                     )}
 
-                    {selectedConversation.messages.map(
+                    {selectedConversation.messages
+                      .filter((currentMessage) => !currentMessage.deleted_for_advisor)
+                      .map(
                       (currentMessage, index, all) => {
                         const isAdvisor = currentMessage.sender === "advisor";
+                        const isAudio = currentMessage.type === "audio";
 
                         const isSelectedForDelete = selectedMessageIds.includes(
                           currentMessage.message_id,
@@ -1332,9 +1571,20 @@ export default function AdvisorPage() {
                                       </p>
                                     ) : (
                                       <>
-                                        <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">
-                                          {currentMessage.text}
-                                        </p>
+                                        {isAudio ? (
+                                          <VoiceNotePlayer
+                                            conversationKind="conversation"
+                                            conversationId={selectedConversation.conversation_id}
+                                            messageId={currentMessage.message_id}
+                                            durationMs={currentMessage.audio?.duration_ms}
+                                            auth={{ token: advisorToken }}
+                                            tone="light"
+                                          />
+                                        ) : (
+                                          <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">
+                                            {currentMessage.text}
+                                          </p>
+                                        )}
 
                                         <div className="mt-1 flex items-center justify-end gap-1.5">
                                           <span className="whitespace-nowrap text-[11px] leading-none text-[#6B7D70]">
@@ -1396,9 +1646,9 @@ export default function AdvisorPage() {
                                           </button>
                                         )}
 
-                                        {/* Copy */}
+                                        {/* Copy (text messages only) */}
 
-                                        {!currentMessage.deleted && (
+                                        {!currentMessage.deleted && !isAudio && (
                                           <button
                                             type="button"
                                             onClick={() =>
@@ -1412,10 +1662,11 @@ export default function AdvisorPage() {
                                           </button>
                                         )}
 
-                                        {/* Edit */}
+                                        {/* Edit (text messages only) */}
 
                                         {isAdvisor &&
-                                          !currentMessage.deleted && (
+                                          !currentMessage.deleted &&
+                                          !isAudio && (
                                             <button
                                               type="button"
                                               onClick={() =>
@@ -1431,20 +1682,20 @@ export default function AdvisorPage() {
 
                                         {/* Delete */}
 
-                                        {isAdvisor &&
-                                          !currentMessage.deleted && (
-                                            <button
-                                              type="button"
-                                              onClick={() =>
-                                                deleteOneMessage(currentMessage)
-                                              }
-                                              className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
-                                            >
-                                              <span>🗑️</span>
+                                        {!currentMessage.deleted && (
+                                          <button
+                                            type="button"
+                                            onClick={() => {
+                                              setOpenMessageMenu(null);
+                                              setDeleteMessageTarget(currentMessage);
+                                            }}
+                                            className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
+                                          >
+                                            <Trash2 size={15} />
 
-                                              <span>{t("advisorWorkspace.delete")}</span>
-                                            </button>
-                                          )}
+                                            <span>{t("advisorWorkspace.delete")}</span>
+                                          </button>
+                                        )}
                                       </div>
                                     </>
                                   )}
@@ -1532,7 +1783,13 @@ export default function AdvisorPage() {
                     </div>
 
                     <p className="mt-0.5 truncate text-sm text-[#6B7D70]">
-                      {replyingTo.text}
+                      {replyingTo.type === "audio"
+                        ? t("voice.lastMessageWithDuration", {
+                            duration: formatAudioDuration(
+                              replyingTo.audio?.duration_ms,
+                            ),
+                          })
+                        : replyingTo.text}
                     </p>
                   </div>
 
@@ -1581,70 +1838,106 @@ export default function AdvisorPage() {
               ======================================================= */}
 
               <footer className="shrink-0 border-t border-[#DCE8DD] bg-white px-4 py-4 sm:px-6">
-                <div className="mx-auto flex max-w-4xl items-end gap-3">
-                  <textarea
-                    ref={inputRef}
-                    value={editingMessageId ? editingText : message}
-                    onChange={(event) =>
-                      editingMessageId
-                        ? setEditingText(event.target.value)
-                        : setMessage(event.target.value)
-                    }
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" && !event.shiftKey) {
-                        event.preventDefault();
-
-                        if (editingMessageId) {
-                          saveEditedMessage();
-                        } else {
-                          handleSendMessage();
-                        }
-                      }
-                    }}
-                    rows={1}
-                    placeholder={
-                      editingMessageId
-                        ? t("advisorWorkspace.editMessagePlaceholder")
-                        : replyingTo
-                          ? t("advisorWorkspace.writeReply")
-                          : t("advisorWorkspace.messageSession", {
-                              session: sessionDisplay,
-                            })
-                    }
-                    className="max-h-32 min-h-[48px] flex-1 resize-none rounded-3xl border border-[#DCE8DD] bg-[#FAFBF7] px-5 py-3 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E]"
+                <div className="mx-auto max-w-4xl">
+                  <VoiceStatusBanner
+                    errorKey={voice.errorKey}
+                    limitReached={voice.isOwner && voice.limitReached}
+                    onDismissError={voice.clearError}
                   />
 
-                  <button
-                    type="button"
-                    onClick={
-                      editingMessageId ? saveEditedMessage : handleSendMessage
-                    }
-                    disabled={
-                      loading ||
-                      !(editingMessageId ? editingText.trim() : message.trim())
-                    }
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-40"
-                    aria-label={
-                      editingMessageId
-                        ? t("advisorWorkspace.saveEdit")
-                        : t("advisorWorkspace.sendMessage")
-                    }
-                  >
-                    {editingMessageId ? (
-                      <Check size={19} />
-                    ) : (
-                      <Send size={19} className="-ml-0.5" />
-                    )}
-                  </button>
-                </div>
+                  {voice.activeStatus === "recording" ? (
+                    <VoiceRecorderActiveBar
+                      elapsedMs={voice.elapsedMs}
+                      onStop={voice.stopRecording}
+                      onCancel={voice.cancelRecording}
+                    />
+                  ) : voice.activeStatus === "preview" ||
+                    voice.activeStatus === "uploading" ? (
+                    <VoicePreviewBar
+                      previewUrl={voice.previewUrl}
+                      durationMs={voice.recordedDurationMs}
+                      uploading={voice.activeStatus === "uploading"}
+                      uploadFailed={voice.errorKey === "voice.errors.uploadFailed"}
+                      onSend={() => void voice.handleSend()}
+                      onDiscard={voice.discardRecording}
+                    />
+                  ) : (
+                    <div className="flex items-end gap-3">
+                      <textarea
+                        ref={inputRef}
+                        value={editingMessageId ? editingText : message}
+                        onChange={(event) =>
+                          editingMessageId
+                            ? setEditingText(event.target.value)
+                            : setMessage(event.target.value)
+                        }
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" && !event.shiftKey) {
+                            event.preventDefault();
 
-                <p className="mx-auto mt-2 max-w-4xl text-[11px] text-[#6B7D70]">
-                  {t("advisorWorkspace.keyboardHint", {
-                    action: editingMessageId
-                      ? t("advisorWorkspace.save")
-                      : t("advisorWorkspace.send"),
-                  })}
-                </p>
+                            if (editingMessageId) {
+                              saveEditedMessage();
+                            } else {
+                              handleSendMessage();
+                            }
+                          }
+                        }}
+                        rows={1}
+                        placeholder={
+                          editingMessageId
+                            ? t("advisorWorkspace.editMessagePlaceholder")
+                            : replyingTo
+                              ? t("advisorWorkspace.writeReply")
+                              : t("advisorWorkspace.messageSession", {
+                                  session: sessionDisplay,
+                                })
+                        }
+                        className="max-h-32 min-h-[48px] flex-1 resize-none rounded-3xl border border-[#DCE8DD] bg-[#FAFBF7] px-5 py-3 text-sm text-[#173B28] outline-none placeholder:text-[#8A968D] focus:border-[#2F8F4E]"
+                      />
+
+                      {!editingMessageId && (
+                        <VoiceMicButton
+                          isSupported={voice.isSupported}
+                          permissionDenied={voice.permissionDenied}
+                          disabled={loading}
+                          onClick={() => void voice.handleMicClick()}
+                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DCE8DD] bg-[#FAFBF7] text-[#176B3A] transition hover:bg-[#E7F1E3] disabled:cursor-not-allowed disabled:opacity-40"
+                        />
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={
+                          editingMessageId ? saveEditedMessage : handleSendMessage
+                        }
+                        disabled={
+                          loading ||
+                          !(editingMessageId ? editingText.trim() : message.trim())
+                        }
+                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#2F8F4E] text-white transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-40"
+                        aria-label={
+                          editingMessageId
+                            ? t("advisorWorkspace.saveEdit")
+                            : t("advisorWorkspace.sendMessage")
+                        }
+                      >
+                        {editingMessageId ? (
+                          <Check size={19} />
+                        ) : (
+                          <Send size={19} className="-ml-0.5" />
+                        )}
+                      </button>
+                    </div>
+                  )}
+
+                  <p className="mt-2 text-[11px] text-[#6B7D70]">
+                    {t("advisorWorkspace.keyboardHint", {
+                      action: editingMessageId
+                        ? t("advisorWorkspace.save")
+                        : t("advisorWorkspace.send"),
+                    })}
+                  </p>
+                </div>
               </footer>
             </>
           )}
@@ -1819,6 +2112,144 @@ export default function AdvisorPage() {
                     </button>
                   </div>
                 )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        <VoiceNoticeModal
+          open={voice.noticeOpen}
+          onContinue={() => void voice.handleNoticeContinue()}
+          onUseText={voice.handleNoticeUseText}
+        />
+
+        {deleteMessageTarget && (
+          <div
+            className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+            onClick={() => !loading && setDeleteMessageTarget(null)}
+          >
+            <div
+              onClick={(event) => event.stopPropagation()}
+              className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+            >
+              <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
+                <h3 className="text-base font-semibold text-[#173B28]">
+                  {t("advisorWorkspace.deleteMessageConfirm")}
+                </h3>
+              </div>
+
+              <div className="space-y-1 p-3">
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void confirmDeleteMessage("me")}
+                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[#F3F7F1] disabled:opacity-50"
+                >
+                  <Trash2 size={17} className="shrink-0 text-[#6B7D70]" />
+                  <div>
+                    <p className="text-sm font-medium text-[#173B28]">
+                      {t("voice.deleteForMe")}
+                    </p>
+                    <p className="text-xs text-[#6B7D70]">
+                      {t("voice.deleteForMeHint")}
+                    </p>
+                  </div>
+                </button>
+
+                {deleteMessageTarget.sender === "advisor" && (
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={() => void confirmDeleteMessage("everyone")}
+                    className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50 disabled:opacity-50"
+                  >
+                    <Trash2 size={17} className="shrink-0 text-red-500" />
+                    <div>
+                      <p className="text-sm font-medium text-red-600">
+                        {t("voice.deleteForEveryone")}
+                      </p>
+                      <p className="text-xs text-[#6B7D70]">
+                        {t("voice.deleteForEveryoneHint")}
+                      </p>
+                    </div>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex justify-end border-t border-[#DCE8DD] p-3">
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => setDeleteMessageTarget(null)}
+                  className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                >
+                  {t("advisorWorkspace.cancel")}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {clearModalOpen && (
+          <div
+            className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+            onClick={() => !loading && setClearModalOpen(false)}
+          >
+            <div
+              onClick={(event) => event.stopPropagation()}
+              className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+            >
+              <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
+                <h3 className="text-base font-semibold text-[#173B28]">
+                  {t("voice.clearChatTitle")}
+                </h3>
+              </div>
+
+              <div className="space-y-1 p-3">
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void confirmClearChat("me")}
+                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[#F3F7F1] disabled:opacity-50"
+                >
+                  <Trash2 size={17} className="shrink-0 text-[#6B7D70]" />
+                  <div>
+                    <p className="text-sm font-medium text-[#173B28]">
+                      {t("voice.clearForMe")}
+                    </p>
+                    <p className="text-xs text-[#6B7D70]">
+                      {t("voice.clearForMeHint")}
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void confirmClearChat("everyone")}
+                  className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-red-50 disabled:opacity-50"
+                >
+                  <Trash2 size={17} className="shrink-0 text-red-500" />
+                  <div>
+                    <p className="text-sm font-medium text-red-600">
+                      {t("voice.clearForEveryone")}
+                    </p>
+                    <p className="text-xs text-[#6B7D70]">
+                      {t("voice.clearForEveryoneHint")}
+                    </p>
+                  </div>
+                </button>
+              </div>
+
+              <div className="flex justify-end border-t border-[#DCE8DD] p-3">
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => setClearModalOpen(false)}
+                  className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+                >
+                  {t("advisorWorkspace.cancel")}
+                </button>
               </div>
             </div>
           </div>

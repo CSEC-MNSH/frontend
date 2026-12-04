@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { getMyConversations } from "../api/advisorPortalApi";
+import { formatAudioDuration } from "../api/voiceAudioApi";
 import type { Conversation } from "../types/advisor";
 
 type MessageSender = "user" | "admin";
@@ -329,7 +330,11 @@ function RecentMessageSection({
                   {t("advisorPortal.dashboard.session", { session: conversation.session_id.slice(0, 8) })}
                 </span>
                 <span className="mt-1 block break-words text-sm leading-5 text-[#607568]">
-                  {message.text || t("advisorPortal.dashboard.messageNoText")}
+                  {message.type === "audio"
+                    ? t("voice.lastMessageWithDuration", {
+                        duration: formatAudioDuration(message.audio?.duration_ms),
+                      })
+                    : message.text || t("advisorPortal.dashboard.messageNoText")}
                 </span>
               </span>
 

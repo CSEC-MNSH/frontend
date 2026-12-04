@@ -1,5 +1,6 @@
 import { io } from "socket.io-client";
 import { SOCKET_BASE_URL } from "../api/apiConfig";
+import { getAuthToken } from "./auth";
 
 const getSocketAuth = () => {
   const path = window.location.pathname;
@@ -30,6 +31,28 @@ export const connectSocket = () => {
   if (socket.connected) socket.disconnect();
   socket.connect();
 };
+const socket = io(SOCKET_URL, {
+  autoConnect: true,
+  withCredentials: true,
+  transports: ["websocket", "polling"],
+  auth: (cb) => {
+    const token = getAuthToken();
+    cb(token ? { token } : {});
+  },
+});
+
+export function disconnectSocket(): void {
+  if (socket.connected || socket.active) {
+    socket.disconnect();
+  }
+}
+
+export function reconnectSocket(): void {
+  if (socket.connected) {
+    socket.disconnect();
+  }
+  socket.connect();
+}
 
 socket.on("connect", () => {
   console.log("[Socket] Connected:", socket.id);

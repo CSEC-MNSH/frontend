@@ -5,11 +5,14 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   BookOpen,
+  Bot,
+  FileCheck2,
   Heart,
   Info,
   Lock,
   MessageCircle,
   Scale,
+  ShieldAlert,
 } from "lucide-react";
 
 import {
@@ -17,6 +20,7 @@ import {
   type AdvisorType,
   type Conversation,
 } from "../api/conversationApi";
+import { formatAudioDuration } from "../api/voiceAudioApi";
 
 /*
   SafeLink Dashboard
@@ -50,12 +54,6 @@ const advisorTypes: {
     type: "psychological",
     title: "dashboard.emotional",
     description: "dashboard.emotionalDescription",
-    icon: MessageCircle,
-  },
-  {
-    type: "general",
-    title: "dashboard.general",
-    description: "dashboard.generalDescription",
     icon: MessageCircle,
   },
 ];
@@ -127,7 +125,8 @@ export default function UserDashboard() {
   /* OPEN CHAT                                                                 */
   /* ======================================================================== */
 
-  const openChat = (advisorType: AdvisorType = "general") => {
+  const openChat = (advisorType: AdvisorType = "medical") => {
+    localStorage.setItem("safelink_selected_advisor", advisorType);
     if (sessionId) {
       localStorage.setItem(
         `safelink_selected_advisor_${sessionId}`,
@@ -136,6 +135,10 @@ export default function UserDashboard() {
     }
 
     navigate("/user/dashboard/chat");
+  };
+
+  const openRagSupport = () => {
+    navigate("/user/support");
   };
 
   /* ======================================================================== */
@@ -323,10 +326,11 @@ export default function UserDashboard() {
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <button
                       type="button"
-                      onClick={() => openChat("general")}
+                      onClick={openRagSupport}
                       className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#176B3A] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2F8F4E] hover:shadow-md"
                     >
-                      <span>{t("dashboard.startConversation")}</span>
+                      <Bot size={17} />
+                      <span>{t("rag.title")}</span>
                       <ArrowRight
                         size={17}
                         className="transition-transform duration-200 group-hover:translate-x-1"
@@ -355,6 +359,58 @@ export default function UserDashboard() {
             </section>
 
             {/* ============================================================= */}
+            {/* GBV REPORTING                                                   */}
+            {/* ============================================================= */}
+
+            <section className="mb-9 rounded-3xl border border-[#DCE8D9] bg-white p-5 shadow-sm sm:p-7">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-2xl">
+                  <div className="flex items-center gap-2 text-[#176B3A]">
+                    <ShieldAlert size={18} aria-hidden="true" />
+                    <span className="text-xs font-bold uppercase tracking-[0.16em]">
+                      {t("report.dashboard.eyebrow")}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 text-[22px] font-bold tracking-tight text-[#173B28]">
+                    {t("report.dashboard.title")}
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-6 text-[#607568]">
+                    {t("report.dashboard.description")}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => navigate("/user/report/urgent")}
+                    className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+                  >
+                    <ShieldAlert size={16} />
+                    <span>{t("report.dashboard.urgentButton")}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate("/user/report")}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#176B3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2F8F4E]"
+                  >
+                    <span>{t("report.dashboard.reportButton")}</span>
+                    <ArrowRight size={16} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate("/user/reports")}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8D9] bg-[#FAFBF7] px-4 py-3 text-sm font-semibold text-[#173B28] transition hover:bg-[#E7F1E3]"
+                  >
+                    <FileCheck2 size={16} className="text-[#2F8F4E]" />
+                    <span>{t("report.myReports.title")}</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* ============================================================= */}
             {/* SUPPORT OPTIONS                                                 */}
             {/* ============================================================= */}
 
@@ -371,6 +427,32 @@ export default function UserDashboard() {
               </div>
 
               <div className="overflow-hidden rounded-2xl border border-[#DCE8D9] bg-white">
+                <button
+                  type="button"
+                  onClick={openRagSupport}
+                  className="group flex w-full items-center gap-4 border-b border-[#E4ECE2] bg-[#FAFBF7] px-5 py-4 text-left transition hover:bg-[#E7F1E3]/60"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#176B3A] text-white transition group-hover:bg-[#2F8F4E]">
+                    <Bot size={20} strokeWidth={1.8} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold text-[#173B28]">
+                        {t("rag.title")}
+                      </h3>
+                      <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-bold text-[#176B3A]">
+                        AI
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-[#7B8F82]">
+                      {t("rag.subtitle")}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    size={17}
+                    className="shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-1"
+                  />
+                </button>
                 {advisorTypes.map((advisor, index) => {
                   const conversation = getConversationForAdvisor(advisor.type);
                   const unread = hasUnreadAdvisorMessage(conversation);
@@ -506,7 +588,13 @@ export default function UserDashboard() {
                             {unread
                               ? t("dashboard.advisorNewMessage")
                               : lastMessage
-                                ? lastMessage.text
+                                ? lastMessage.type === "audio"
+                                  ? t("voice.lastMessageWithDuration", {
+                                      duration: formatAudioDuration(
+                                        lastMessage.audio?.duration_ms,
+                                      ),
+                                    })
+                                  : lastMessage.text
                                 : t("dashboard.startChatting")}
                           </p>
                         </div>

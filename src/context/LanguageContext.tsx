@@ -25,9 +25,23 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       const savedSession = localStorage.getItem("safelink_session");
       if (savedSession) {
         const session = JSON.parse(savedSession);
-        if (session?.language === "en" || session?.language === "am" || session?.language === "om") {
+        if (
+          session?.language === "en" ||
+          session?.language === "am" ||
+          session?.language === "om" ||
+          session?.language === "ti"
+        ) {
           return session.language;
         }
+      }
+      const savedLang = localStorage.getItem("safelink_language");
+      if (
+        savedLang === "en" ||
+        savedLang === "am" ||
+        savedLang === "om" ||
+        savedLang === "ti"
+      ) {
+        return savedLang;
       }
     } catch (error) {
       console.error("Unable to read saved session language:", error);
@@ -39,6 +53,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLanguageState(newLanguage);
 
     try {
+      localStorage.setItem("safelink_language", newLanguage);
       const savedSession = localStorage.getItem("safelink_session");
       if (savedSession) {
         const session = JSON.parse(savedSession);
@@ -48,11 +63,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
             JSON.stringify({ ...session, language: newLanguage }),
           );
         }
-      } else {
-        localStorage.setItem(
-          "safelink_session",
-          JSON.stringify({ language: newLanguage }),
-        );
       }
     } catch (error) {
       console.error("Unable to update saved session language:", error);

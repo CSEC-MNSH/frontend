@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { API_ROOT } from "../../api/apiConfig";
 
-type Language = "en" | "am" | "om";
+type Language = "en" | "am" | "om" | "ti";
 
 interface AwarenessPost {
   _id: string;
@@ -265,6 +265,10 @@ export default function AdminAwareness() {
       return t("admin.languages.afaanOromo");
     }
 
+    if (postLanguage === "ti") {
+      return t("admin.languages.tigrigna");
+    }
+
     return t("admin.languages.english");
   };
 
@@ -374,6 +378,7 @@ export default function AdminAwareness() {
                 <option value="en">{t("admin.languages.english")}</option>
                 <option value="am">{t("admin.languages.amharic")}</option>
                 <option value="om">{t("admin.languages.afaanOromo")}</option>
+                <option value="ti">{t("admin.languages.tigrigna")}</option>
               </select>
             </div>
 

@@ -5,6 +5,10 @@ import {
   LogOut,
   MessageSquare,
   Megaphone,
+  Scale,
+  Shield,
+  ShieldCheck,
+  UserCheck,
   UserRoundPlus,
   UsersRound,
   X,
@@ -12,6 +16,8 @@ import {
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { API_ROOT } from "../../api/apiConfig";
+import { logoutUnified } from "../../api/authApi";
+import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
 
 type AdminSidebarProps = {
   mobileMenuOpen: boolean;
@@ -45,9 +51,29 @@ const navItems = [
     icon: UsersRound,
   },
   {
+    labelKey: "admin.navigation.createReviewer",
+    path: "/admin/reviewers/create",
+    icon: UserCheck,
+  },
+  {
+    labelKey: "admin.navigation.reviewers",
+    path: "/admin/reviewers",
+    icon: ShieldCheck,
+  },
+  {
     labelKey: "admin.navigation.messages",
     path: "/admin/messages",
     icon: MessageSquare,
+  },
+  {
+    labelKey: "admin.navigation.civicReports",
+    path: "/admin/civic",
+    icon: Shield,
+  },
+  {
+    labelKey: "admin.navigation.justiceEntries",
+    path: "/admin/justice",
+    icon: Scale,
   },
 ];
 
@@ -57,6 +83,7 @@ export default function AdminSidebar({
 }: AdminSidebarProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { cancelRecording } = useVoiceRecorder();
 
   const handleLogout = async () => {
     const token = localStorage.getItem("adminToken");
@@ -77,6 +104,10 @@ export default function AdminSidebar({
       localStorage.removeItem("adminId");
       navigate("/", { replace: true });
     }
+    cancelRecording();
+    await logoutUnified();
+    onClose();
+    navigate("/login", { replace: true });
   };
 
   return (

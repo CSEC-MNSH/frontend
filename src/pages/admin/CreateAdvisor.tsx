@@ -15,7 +15,7 @@ import { API_ROOT } from "../../api/apiConfig";
 
 const API_URL = API_ROOT;
 
-type AdvisorType = "medical" | "legal" | "psychological" | "general";
+type AdvisorType = "medical" | "legal" | "psychological";
 type AdvisorGender = "male" | "female";
 
 export default function CreateAdvisor() {
@@ -350,7 +350,6 @@ export default function CreateAdvisor() {
                   <option value="psychological">
                     {t("admin.createAdvisor.options.psychological")}
                   </option>
-                  <option value="general">{t("admin.createAdvisor.options.general")}</option>
                 </select>
               </div>
 
