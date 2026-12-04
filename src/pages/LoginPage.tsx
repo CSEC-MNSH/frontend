@@ -121,7 +121,6 @@ export default function LoginPage() {
               <option value="en">{t("language.en")}</option>
               <option value="am">{t("language.am")}</option>
               <option value="om">{t("language.om")}</option>
-              <option value="ti">{t("language.ti")}</option>
             </select>
           </div>
 

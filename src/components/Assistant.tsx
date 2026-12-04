@@ -6,16 +6,13 @@ import { requestAdvisor } from "../api/conversationApi";
 import { useLanguage, type Language } from "../context/LanguageContext";
 import { getSafelinkId, getSavedLanguage } from "../services/session";
 
-const languageToKey: Partial<Record<Language, string | undefined>> = {
+const languageToKey = {
   en: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_EN,
   am: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_AM,
   om: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_OM,
-  ti: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_DEFAULT,
-};
+} satisfies Record<Language, string | undefined>;
 
 const initialLanguage = getSavedLanguage();
-const voxideInitialLanguage =
-  initialLanguage === "ti" ? "en" : initialLanguage;
 const publicKey =
   languageToKey[initialLanguage] ||
   import.meta.env.VITE_VOXIDE_PUBLIC_KEY_DEFAULT;
@@ -26,7 +23,7 @@ if (!publicKey) {
 
 const ai = new VoxideClient({
   publicKey: publicKey ?? "",
-  language: voxideInitialLanguage,
+  language: initialLanguage,
   ui: { hotkeyActivate: "alt+k" },
 });
 
@@ -48,9 +45,8 @@ const routes = [
   { path: "/session-created", description: "Continue after creating a session" },
   { path: "/login", description: "Sign in to an existing SafeLink session" },
   { path: "/user/dashboard", description: "User support dashboard" },
-  { path: "/user/support", description: "AI Support & Advisor Recommendation (RAG)" },
   { path: "/user/profile", description: "User profile" },
-  { path: "/user/dashboard/chat", description: "Chat with a human support advisor" },
+  { path: "/user/dashboard/chat", description: "Chat with a support advisor" },
   { path: "/report/urgent", description: "Urgent help and emergency contacts" },
   { path: "/user/report", description: "Report gender-based violence" },
   { path: "/user/reports", description: "View my submitted reports" },
@@ -85,12 +81,12 @@ ai
   .register({
     requestAdvisorSupport: {
       description:
-        "Connect the user with a SafeLink human medical, legal, or psychological support advisor. Ask for confirmation before submitting the request.",
+        "Connect the user with a SafeLink medical, legal, psychological, or general support advisor. Ask for confirmation before submitting the request.",
       params: {
         advisorType: {
           type: "string",
           required: true,
-          enum: ["medical", "legal", "psychological"],
+          enum: ["medical", "legal", "psychological", "general"],
         },
       },
       dangerous: true,
@@ -106,12 +102,10 @@ ai
         if (
           advisorType !== "medical" &&
           advisorType !== "legal" &&
-          advisorType !== "psychological"
+          advisorType !== "psychological" &&
+          advisorType !== "general"
         ) {
-          return {
-            status: "error",
-            message: "Choose medical, legal, or psychological advisor.",
-          };
+          return { status: "error", message: "Choose a valid advisor type." };
         }
 
         const conversation = await requestAdvisor(
@@ -169,12 +163,12 @@ ai
     },
     setUiLanguage: {
       description:
-        "Change SafeLink's interface language to English, Amharic, Afaan Oromo, or Tigrigna.",
+        "Change SafeLink's interface and assistant language to English, Amharic, or Afaan Oromo.",
       params: {
         language: {
           type: "string",
           required: true,
-          enum: ["en", "am", "om", "ti"],
+          enum: ["en", "am", "om"],
         },
       },
       handler: async (args) => {
@@ -182,10 +176,9 @@ ai
         if (
           language !== "en" &&
           language !== "am" &&
-          language !== "om" &&
-          language !== "ti"
+          language !== "om"
         ) {
-          return { status: "error", message: "Choose en, am, om, or ti." };
+          return { status: "error", message: "Choose en, am, or om." };
         }
 
         if (!updateUiLanguage) {
@@ -209,7 +202,7 @@ export default function Assistant() {
 
   useEffect(() => {
     ai.setActiveRoute(location.pathname);
-    ai.setLanguage(language === "ti" ? "en" : language);
+    ai.setLanguage(language);
   }, [language, location.pathname]);
 
   return <VoxideWidget client={ai} />;

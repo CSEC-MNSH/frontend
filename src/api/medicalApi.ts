@@ -1,20 +1,12 @@
 import type { AudioMetadata } from "./voiceAudioApi";
-import { getAuthToken } from "../services/auth";
 
 const API_URL = "http://localhost:5000/api";
-
-function getAuthHeaders(extra?: Record<string, string>): Record<string, string> {
-  const token = getAuthToken();
-  return {
-    ...(extra || {}),
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
-}
 
 export type AdvisorType =
   | "medical"
   | "legal"
-  | "psychological";
+  | "psychological"
+  | "general";
 
 export interface Message {
   message_id: string;
@@ -79,10 +71,9 @@ export async function requestMedicalSupport(
     `${API_URL}/conversations/request/medical`,
     {
       method: "POST",
-      credentials: "include",
-      headers: getAuthHeaders({
+      headers: {
         "Content-Type": "application/json",
-      }),
+      },
       body: JSON.stringify({
         session_id: sessionId,
       }),
@@ -109,10 +100,9 @@ export async function requestAdvisorSupport(
     `${API_URL}/conversations/request`,
     {
       method: "POST",
-      credentials: "include",
-      headers: getAuthHeaders({
+      headers: {
         "Content-Type": "application/json",
-      }),
+      },
       body: JSON.stringify({
         session_id: sessionId,
         advisor_type: advisorType,
@@ -132,11 +122,7 @@ export async function getConversation(
   conversationId: string
 ): Promise<Conversation> {
   const response = await fetch(
-    `${API_URL}/conversations/${conversationId}`,
-    {
-      credentials: "include",
-      headers: getAuthHeaders(),
-    }
+    `${API_URL}/conversations/${conversationId}`
   );
 
   const data =
@@ -153,11 +139,7 @@ export async function getConversationBySession(
   const response = await fetch(
     `${API_URL}/conversations/session/${encodeURIComponent(
       sessionId
-    )}`,
-    {
-      credentials: "include",
-      headers: getAuthHeaders(),
-    }
+    )}`
   );
 
   const data =
@@ -177,10 +159,9 @@ export async function sendUserMessage(
     `${API_URL}/conversations/${conversationId}/message`,
     {
       method: "POST",
-      credentials: "include",
-      headers: getAuthHeaders({
+      headers: {
         "Content-Type": "application/json",
-      }),
+      },
       body: JSON.stringify({
         sender: "user",
         text,
@@ -205,10 +186,9 @@ export async function sendAdvisorMessage(
     `${API_URL}/conversations/${conversationId}/message`,
     {
       method: "POST",
-      credentials: "include",
-      headers: getAuthHeaders({
+      headers: {
         "Content-Type": "application/json",
-      }),
+      },
       body: JSON.stringify({
         sender: "advisor",
         text,
@@ -234,10 +214,9 @@ export async function editMessage(
     `${API_URL}/conversations/${conversationId}/message/${messageId}`,
     {
       method: "PATCH",
-      credentials: "include",
-      headers: getAuthHeaders({
+      headers: {
         "Content-Type": "application/json",
-      }),
+      },
       body: JSON.stringify({
         text,
         sender,

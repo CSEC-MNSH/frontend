@@ -2,7 +2,7 @@ import axios from "axios";
 import type { AudioMetadata } from "./voiceAudioApi";
 import { getAuthToken } from "../services/auth";
 
-const API_URL = "http://localhost:5000/api/conversations";
+const API_URL = "https://backend-tncs.onrender.com/api/conversations";
 
 const apiClient = axios.create({
   withCredentials: true,

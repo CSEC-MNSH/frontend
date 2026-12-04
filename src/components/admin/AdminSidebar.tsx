@@ -1,5 +1,4 @@
 import {
-  BookOpenCheck,
   ChevronRight,
   LayoutDashboard,
   LogOut,
@@ -26,11 +25,6 @@ const navItems = [
     labelKey: "admin.navigation.dashboard",
     path: "/admin/dashboard",
     icon: LayoutDashboard,
-  },
-  {
-    labelKey: "admin.navigation.ragDocuments",
-    path: "/admin/rag-documents",
-    icon: BookOpenCheck,
   },
   {
     labelKey: "admin.navigation.awareness",
