@@ -3,10 +3,13 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { changeAdvisorPassword } from "../../services/advisorApi";
+import { logoutUnified } from "../../api/authApi";
+import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
 
 export default function ChangePassword() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { cancelRecording } = useVoiceRecorder();
 
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -14,7 +17,8 @@ export default function ChangePassword() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const token = localStorage.getItem("advisorToken");
+  const token =
+    localStorage.getItem("advisor_token") || localStorage.getItem("advisorToken");
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -87,11 +91,11 @@ export default function ChangePassword() {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("advisorToken");
-    localStorage.removeItem("advisor");
+  const handleLogout = async () => {
+    cancelRecording();
+    await logoutUnified();
 
-    navigate("/advisor/login", {
+    navigate("/login", {
       replace: true,
     });
   };

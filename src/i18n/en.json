@@ -52,7 +52,8 @@
     "select": "Choose language",
     "en": "English",
     "am": "Amharic",
-    "om": "Afaan Oromo"
+    "om": "Afaan Oromo",
+    "ti": "Tigrigna"
   },
   "landing": {
     "home": "Home",
@@ -161,7 +162,8 @@
     "closeNavigation": "Close navigation",
     "dashboardNavigation": "Dashboard navigation",
     "logoAlt": "SafeLink logo",
-    "openNavigation": "Open navigation"
+    "openNavigation": "Open navigation",
+    "aiSupport": "AI Support"
   },
   "dashboard": {
     "welcome": "Welcome back",
@@ -626,7 +628,8 @@
     "languages": {
       "afaanOromo": "Afaan Oromo",
       "english": "English",
-      "amharic": "Amharic"
+      "amharic": "Amharic",
+      "tigrigna": "Tigrigna"
     },
     "brand": {
       "administration": "Administration",
@@ -848,13 +851,158 @@
       "awareness": "Awareness posts",
       "createAdvisor": "Create advisor",
       "advisors": "Advisors",
-      "messages": "Messages"
+      "messages": "Messages",
+      "createReviewer": "Create reviewer",
+      "reviewers": "Reviewers",
+      "ragDocuments": "RAG Knowledge Base"
     },
     "placeholders": {
       "users": "Users page coming soon",
       "reports": "Reports page coming soon",
       "resources": "Resources page coming soon",
       "settings": "Settings page coming soon"
+    },
+    "createReviewer": {
+      "validation": {
+        "name": "Enter the reviewer's full name.",
+        "email": "Enter a valid email address.",
+        "gender": "Select a gender.",
+        "phone": "Enter a valid phone number.",
+        "location": "Enter a location.",
+        "hours": "Enter valid working hours.",
+        "timeOrder": "The end time must be later than the start time."
+      },
+      "success": "Reviewer account created successfully.",
+      "errors": {
+        "create": "Unable to create reviewer account."
+      },
+      "back": "Back to reviewers",
+      "eyebrow": "Reviewer management",
+      "title": "Create a reviewer account",
+      "description": "Add a trusted reviewer to assess and respond to SafeLink reports.",
+      "personalInformation": "Personal information",
+      "personalDescription": "Enter the reviewer's personal and contact information.",
+      "fields": {
+        "fullName": "Full name",
+        "name": "Full name",
+        "email": "Email address",
+        "gender": "Gender",
+        "phone": "Phone number",
+        "location": "Location",
+        "availableFrom": "Available from",
+        "availableUntil": "Available until",
+        "accountStatus": "Account status"
+      },
+      "placeholders": {
+        "fullName": "Enter full name",
+        "email": "reviewer@example.com",
+        "phone": "Enter phone number",
+        "location": "Enter location"
+      },
+      "availability": "Availability",
+      "availabilityDescription": "Set the hours when this reviewer is available to review reports.",
+      "activeDescription": "This reviewer is active and can access assigned reports.",
+      "toggleAccountStatus": "Toggle account status",
+      "activeStatus": "Active",
+      "inactiveStatus": "Inactive",
+      "requiredFields": "Required fields",
+      "creating": "Creating reviewer…",
+      "submit": "Create reviewer",
+      "footerNote": "Reviewer details can be updated later."
+    },
+    "reviewers": {
+      "title": "Reviewers",
+      "description": "View, activate, edit, or remove SafeLink report reviewer accounts.",
+      "directory": "Reviewer directory",
+      "reviewerCount": "{{count}} reviewer(s)",
+      "loading": "Loading reviewers…",
+      "emptyTitle": "No reviewers yet",
+      "emptyDescription": "Create your first reviewer account to begin reviewing submitted reports.",
+      "profile": "Reviewer profile",
+      "details": "Reviewer details",
+      "editTitle": "Edit reviewer",
+      "deleteConfirmTitle": "Delete reviewer account?",
+      "deleteConfirmBody": "Are you sure you want to delete {{name}}? They will no longer be able to sign in.",
+      "fields": {
+        "reviewerId": "Reviewer ID"
+      },
+      "errors": {
+        "load": "Unable to load reviewers.",
+        "updateStatus": "Unable to update reviewer status.",
+        "update": "Unable to update reviewer details.",
+        "delete": "Unable to delete reviewer account."
+      }
+    },
+    "rag": {
+      "navTitle": "RAG Knowledge Base",
+      "eyebrow": "RAG Knowledge Management",
+      "title": "RAG Support Documentation",
+      "description": "Upload, verify, and manage multilingual PDF, DOCX, and TXT knowledge documents used by SafeLink's shared AI support and advisor recommendation engine.",
+      "uploadHeading": "Upload Knowledge Document",
+      "editHeading": "Update Knowledge Document",
+      "fields": {
+        "title": "Document Title",
+        "description": "Description",
+        "category": "Category",
+        "language": "Language",
+        "file": "File (PDF, DOCX, TXT)",
+        "replaceFile": "Replace File (optional)",
+        "approved": "Approved for RAG retrieval",
+        "active": "Active"
+      },
+      "placeholders": {
+        "title": "e.g., Legal Rights & Reporting Procedures",
+        "description": "Brief summary of what this document covers...",
+        "search": "Search by title, filename, or admin..."
+      },
+      "categories": {
+        "auto": "Auto-detect from content",
+        "legal": "Legal Support",
+        "psychological": "Psychological Support",
+        "medical": "Medical Support",
+        "safety": "Safety & Emergency",
+        "general_support": "General Guidance"
+      },
+      "languages": {
+        "auto": "Auto-detect language",
+        "en": "English",
+        "am": "Amharic",
+        "om": "Afaan Oromo",
+        "ti": "Tigrigna"
+      },
+      "stats": {
+        "total": "Total Documents",
+        "retrievable": "Active & Approved",
+        "chunks": "Indexed Vector Chunks",
+        "failed": "Processing Errors"
+      },
+      "actions": {
+        "upload": "Upload & Index Document",
+        "uploading": "Extracting, Chunking & Embedding...",
+        "save": "Save Changes",
+        "cancel": "Cancel",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "approve": "Approve",
+        "unapprove": "Unapprove",
+        "reprocess": "Reprocess",
+        "viewChunks": "View Chunks",
+        "download": "Download File",
+        "edit": "Edit / Replace",
+        "delete": "Delete"
+      },
+      "status": {
+        "ready": "Ready",
+        "processing": "Processing",
+        "failed": "Failed",
+        "approved": "Approved",
+        "unapproved": "Unapproved",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "confirmDelete": "Delete this document and permanently remove all its chunks and embeddings from the vector database?",
+      "empty": "No RAG documents uploaded yet. Upload PDF, DOCX, or TXT guidance above.",
+      "onlyApprovedNote": "Only Ready, Approved, and Active documents are retrieved by the AI support system."
     }
   },
   "advisorWorkspace": {
@@ -1041,6 +1189,58 @@
     "yourSafeLinkMessages": "Your SafeLink messages",
     "yourself": "Yourself"
   },
+  "voice": {
+    "recordVoiceNote": "Record a voice note",
+    "recordingInProgress": "Voice recording in progress",
+    "recording": "Recording",
+    "cancelRecording": "Cancel recording",
+    "cancel": "Cancel",
+    "stopRecording": "Stop recording",
+    "stop": "Stop",
+    "previewLabel": "Preview voice note",
+    "playPreview": "Play preview",
+    "pausePreview": "Pause preview",
+    "discard": "Discard",
+    "retry": "Retry",
+    "sendVoiceNote": "Send voice note",
+    "sending": "Sending...",
+    "send": "Send",
+    "dismissError": "Dismiss message",
+    "voiceNoteLabel": "Voice note",
+    "playVoiceNote": "Play voice note",
+    "pauseVoiceNote": "Pause voice note",
+    "seekVoiceNote": "Seek through voice note",
+    "lastMessageWithDuration": "Voice message · {{duration}}",
+    "clearChat": "Clear chat",
+    "deleteForMe": "Delete for me",
+    "deleteForMeHint": "Only remove this message from your view.",
+    "deleteForEveryone": "Delete for everyone",
+    "deleteForEveryoneHint": "Remove this message and its audio for everyone.",
+    "clearChatTitle": "Clear chat",
+    "clearForMe": "Clear for me",
+    "clearForMeHint": "Hide these messages only from your view.",
+    "clearForEveryone": "Clear for everyone",
+    "clearForEveryoneHint": "Delete these messages and their audio for everyone.",
+    "notice": {
+      "title": "Before you record",
+      "intro": "Please consider your privacy before sending a voice note.",
+      "voiceIdentifies": "Your voice can identify you; text messages cannot identify you by your voice.",
+      "textAlwaysWorks": "Voice is optional. You can always use text instead.",
+      "canDelete": "You can delete a voice note later.",
+      "useTextInstead": "Use text instead",
+      "continue": "Continue"
+    },
+    "errors": {
+      "permissionDenied": "Microphone access was denied. You can allow it in your browser settings, or keep using text.",
+      "noMicrophone": "No microphone was found. You can keep using text.",
+      "recordingFailed": "Recording could not be started. Please try again or use text.",
+      "uploadFailed": "Your voice note could not be sent. Please retry, or discard it and use text.",
+      "limitReached": "The 2-minute recording limit was reached.",
+      "audioUnavailable": "This voice note is unavailable right now. Please try again.",
+      "unsupported": "Voice recording is not supported in this browser. You can keep using text.",
+      "deleteFailed": "The message could not be deleted. Please try again."
+    }
+  },
   "quickExit.brand": "SafeLink community",
   "quickExit.community": "Community",
   "quickExit.communityDescription": "News and updates from your local community.",
@@ -1060,5 +1260,506 @@
   "quickExit.weather": "Weather",
   "quickExit.weatherDescription": "Check the latest weather forecast and conditions for your area.",
   "quickExit.whatsHappening": "What's happening",
-  "quickExit.dailyUpdates": "Daily updates"
+  "quickExit.dailyUpdates": "Daily updates",
+  "auth": {
+    "register": {
+      "chooseTitle": "Create your SafeLink account",
+      "chooseSubtitle": "Choose the level of privacy that feels safest for you.",
+      "anonymousCardTitle": "Anonymous Account",
+      "anonymousCardDescription": "No name, phone number, email, age, gender, or address is collected. You choose a password and receive a one-time recovery code.",
+      "chooseAnonymous": "Continue anonymously",
+      "confidentialCardTitle": "Confidential Account",
+      "confidentialCardDescription": "Optionally share contact details and safe contact preferences for account recovery. Advisors, administrators, and reviewers never see these details.",
+      "chooseConfidential": "Create confidential account",
+      "alreadyHaveAccount": "Already have a SafeLink account?",
+      "anonymousFormTitle": "Create an anonymous account",
+      "anonymousFormSubtitle": "Nothing personal is required. Choose a strong password you will remember.",
+      "anonymousHonestWarning": "Important: Because we do not store your email or phone, if you lose both your password and your recovery code, your account cannot be recovered.",
+      "creating": "Creating account...",
+      "createAnonymousButton": "Create anonymous account",
+      "confidentialFormTitle": "Create a confidential account",
+      "confidentialFormSubtitle": "All personal fields are optional. Only add what you feel comfortable sharing.",
+      "confidentialPrivacyNote": "Your personal details are kept strictly separate. Advisors, administrators, and reviewers only see your SafeLink ID.",
+      "createConfidentialButton": "Create confidential account"
+    },
+    "fields": {
+      "password": "Password",
+      "passwordPlaceholder": "Enter 8–72 characters",
+      "passwordHint": "Use between 8 and 72 characters.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "confirmPasswordPlaceholder": "Re-enter your password"
+    },
+    "confidential": {
+      "name": "Name",
+      "namePlaceholder": "Optional name or nickname",
+      "age": "Age",
+      "agePlaceholder": "Optional",
+      "gender": "Gender",
+      "genderOptions": {
+        "preferNotToSay": "Prefer not to say",
+        "female": "Female",
+        "male": "Male",
+        "nonBinary": "Non-binary",
+        "other": "Other"
+      },
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+251...",
+      "safeContactTitle": "Safe contact preferences",
+      "preferredMethod": "Preferred contact method",
+      "methods": {
+        "inAppOnly": "In-app only (recommended)",
+        "none": "None",
+        "email": "Email",
+        "phone": "Phone call",
+        "sms": "SMS"
+      },
+      "safeToCall": "Safe to call",
+      "safeToLeaveMessage": "Safe to leave a message",
+      "doNotContact": "Do not contact me"
+    },
+    "recovery": {
+      "oneTimeTitle": "Your one-time recovery code",
+      "oneTimeDescription": "This recovery code is shown only once. Save it somewhere safe in case you forget your password.",
+      "copyCode": "Copy code",
+      "downloadCode": "Download backup",
+      "savedCheckbox": "I have saved my recovery code in a safe place"
+    },
+    "verify": {
+      "title": "Verify recovery contact",
+      "subtitle": "Verify your email or phone now if you want to use it for password recovery later.",
+      "verifiedBadge": "Verified",
+      "sendCode": "Send code",
+      "codePlaceholder": "6-digit code",
+      "verifyButton": "Verify",
+      "codeSent": "Verification code sent.",
+      "sendFailed": "We could not send a verification code right now. Please try again.",
+      "invalidFormat": "Please enter the 6-digit verification code.",
+      "verifiedSuccess": "Contact verified successfully.",
+      "invalidCode": "The verification code is incorrect or has expired."
+    },
+    "login": {
+      "idLabel": "Account ID",
+      "idPlaceholder": "e.g. SF-2026-8K4P92",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot Password?",
+      "loginButton": "Login",
+      "createAccount": "Create Account"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Select your account type to recover access safely.",
+      "tabs": {
+        "anonymous": "Anonymous",
+        "confidential": "Confidential",
+        "professional": "Staff"
+      },
+      "recoveryCodeLabel": "Recovery code",
+      "recoveryCodePlaceholder": "XXXX-XXXX-XXXX-XXXX-XXXX",
+      "recoveryCodeRequired": "Please enter your recovery code.",
+      "invalidRecovery": "The ID or recovery code could not be verified.",
+      "resetButton": "Reset password",
+      "newRecoveryTitle": "Your password has been updated",
+      "newRecoveryDescription": "Your old recovery code is no longer valid. Save this new recovery code before continuing.",
+      "returnToLogin": "Return to Login",
+      "channelLabel": "Recovery contact method",
+      "professionalEmail": "Registered professional email",
+      "contactRequired": "Please enter your verified email or phone.",
+      "genericCodeSent": "If a matching verified contact is on file, a 6-digit code has been sent.",
+      "requestFailed": "We could not process your request right now. Please try again.",
+      "sendCode": "Send verification code",
+      "resetFailed": "We could not update your password. Please request a new code and try again.",
+      "passwordUpdated": "Your password has been updated. You can now log in."
+    },
+    "reviewer": {
+      "heading": "Reviewer Dashboard",
+      "welcome": "Welcome, {{name}}",
+      "roleName": "Reviewer",
+      "comingSoon": "Reviewer workspace tools are coming soon. Your account and session controls are active.",
+      "accountRoleLabel": "Account role",
+      "roles": {
+        "advisor": "Advisor",
+        "reviewer": "Reviewer"
+      },
+      "createdSuccess": "Reviewer account created and credentials sent by email.",
+      "createFailed": "Unable to create reviewer account. Please check the details and try again."
+    },
+    "errors": {
+      "passwordRequired": "Please enter a password.",
+      "passwordLength": "Password must be between 8 and 72 characters.",
+      "passwordsMismatch": "Passwords do not match.",
+      "invalidAge": "Please enter a valid age.",
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidPhone": "Please enter a valid phone number.",
+      "contactConflict": "This email or phone number is already in use.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "network": "Unable to connect right now. Please check your connection and try again.",
+      "checkFields": "Please check your entries and try again.",
+      "invalidCredentials": "ID or password is incorrect.",
+      "changePasswordFailed": "Unable to update your password. Please try again."
+    }
+  },
+  "report": {
+    "emergencyDisclaimer": "SafeLink is not an emergency service. A report here does not automatically reach the police or guarantee an emergency response. If you are in immediate danger, contact local emergency services if it is safe to do so.",
+    "nav": {
+      "reportGbv": "Report GBV"
+    },
+    "dashboard": {
+      "eyebrow": "Confidential Reporting",
+      "title": "Report Gender-Based Violence",
+      "description": "Share what happened at your own pace through a private form, chat, or written letter. If you are in immediate danger, use Urgent Help right away.",
+      "urgentButton": "Urgent Help",
+      "reportButton": "Report GBV"
+    },
+    "entry": {
+      "eyebrow": "Safe Reporting",
+      "title": "How would you like to proceed?",
+      "subtitle": "Choose Urgent Report if you need immediate help without answering screening questions, or Normal Report to begin gently at your own pace.",
+      "urgentBadge": "Immediate Assistance",
+      "urgentTitle": "Urgent Report",
+      "urgentDescription": "For situations of immediate danger or urgent need. Access emergency support contacts right away and send a brief urgent report without the screening questionnaire.",
+      "urgentAction": "Open Urgent Help & Report",
+      "normalBadge": "Standard Process",
+      "normalTitle": "Normal Report",
+      "normalDescription": "Starts with a short set of screening questions to help understand the situation, followed by a private form, direct chat, or written letter.",
+      "normalAction": "Start Normal Report",
+      "myReportsTitle": "Already submitted a report?",
+      "myReportsDescription": "Check status updates, read responses from your assigned reviewer, or add more information privately."
+    },
+    "urgent": {
+      "badge": "Urgent Assistance",
+      "title": "Urgent Help & Emergency Support",
+      "safetyMessage": "Your safety comes first. You can view emergency support contacts below right away without answering any questionnaire.",
+      "contactsTitle": "Emergency & Support Contacts",
+      "contactsSubtitle": "If it is safe to call, reach out to one of the verified emergency services or helplines below.",
+      "formTitle": "Send an Urgent Report",
+      "formSubtitle": "Share only what feels safe right now. This urgent report goes to the top of the reviewer queue under your SafeLink ID.",
+      "messageLabel": "How can we help or what happened?",
+      "messagePlaceholder": "Share a brief message about your urgent situation...",
+      "locationLabel": "Location (optional)",
+      "locationPlaceholder": "City, area, or safe landmark (optional)",
+      "safeContactLabel": "Preferred safe way to be reached (optional)",
+      "safeContactPlaceholder": "e.g., In-app only, or safe time/method",
+      "submitButton": "Send Urgent Report",
+      "submitting": "Sending urgent report...",
+      "validationMessage": "Please write a brief message so a reviewer can understand your urgent need.",
+      "authRequiredTitle": "Want to submit an urgent report inside SafeLink?",
+      "authRequiredDescription": "Emergency contacts above are always open without logging in. To send a private urgent report and receive reviewer follow-ups, log in or create an anonymous SafeLink account.",
+      "createAnonymous": "Create Anonymous Account",
+      "loginExisting": "Log in with SafeLink ID",
+      "publicLink": "Need urgent help or emergency contacts?"
+    },
+    "screening": {
+      "eyebrow": "Step 1 of 2 · Screening",
+      "title": "A few gentle questions first",
+      "subtitle": "These questions only help check whether your situation appears to fall within the gender-based violence (GBV) categories SafeLink handles. Nothing here judges your experience or checks truthfulness.",
+      "q1": "What happened to you or the person involved?",
+      "q1Options": {
+        "physical": "Physical violence or threats",
+        "sexual": "Sexual harassment or sexual violence",
+        "emotional": "Emotional or psychological abuse",
+        "economic": "Economic abuse or controlling someone's resources",
+        "discrimination": "Gender-based discrimination or intimidation",
+        "other": "Something else"
+      },
+      "q2": "Was the behavior unwanted, harmful, threatening, or controlling?",
+      "q3": "Did the situation involve force, threats, intimidation, sexual misconduct, or abuse of power?",
+      "q4": "Was the incident connected to gender, sex, gender-based discrimination, or unequal power?",
+      "q5": "Did the incident affect someone's safety, dignity, freedom, or well-being?",
+      "q6": "Briefly describe what happened (optional).",
+      "q6Placeholder": "You may share a brief note in your own words if you feel comfortable...",
+      "yes": "Yes",
+      "no": "No",
+      "notSure": "Not sure",
+      "validationMissing": "Please select an answer for questions 1 through 5.",
+      "evaluating": "Checking...",
+      "submitButton": "Continue",
+      "needUrgentInstead": "Need urgent help without questions? Open Urgent Help",
+      "potentialTitle": "You can continue to submit a report",
+      "potentialBody": "Based on your responses, this situation appears to fall within the categories SafeLink receives reports for. You can now choose how you would like to share your report.",
+      "unclearTitle": "A human reviewer can look at your report carefully",
+      "unclearBody": "Your situation may be something SafeLink can support, and because some details are uncertain, your report will be marked for careful human review. You can still continue and submit your report.",
+      "outOfScopeTitle": "This may fall outside SafeLink's GBV reporting section",
+      "outOfScopeBody": "Based on your answers, this situation does not appear to fall within the gender-based violence reporting categories here. You have done nothing wrong—if you answered quickly or want to review your responses, you can edit them, talk privately with an advisor in chat, or open Urgent Help.",
+      "gentleDisclaimer": "Please note: these questions only help route your report appropriately. They never judge whether you are truthful or prove what happened.",
+      "editAnswers": "Go back and edit answers",
+      "talkToAdvisor": "Talk to an Advisor in Chat",
+      "goToUrgent": "Open Urgent Help",
+      "continueToReport": "Choose Reporting Method"
+    },
+    "methods": {
+      "eyebrow": "Step 2 of 2 · Share Your Report",
+      "title": "Choose how you want to report",
+      "subtitle": "Pick whichever option feels most comfortable. You will review everything before it is formally submitted.",
+      "humanReviewFlagNotice": "Your report will be marked for human review so a reviewer looks closely at your situation.",
+      "screeningRequiredTitle": "Please complete the brief screening first",
+      "screeningRequiredBody": "Before starting a normal report, please complete the short screening questions—or go straight to Urgent Help if you are in immediate danger.",
+      "startScreening": "Start Screening Questions",
+      "roleLabel": "Your relationship to the incident",
+      "tabs": {
+        "form": "Structured Report Form",
+        "formDesc": "Fill in guided fields about what happened and attach optional files.",
+        "chat": "Direct Chat Reporting",
+        "chatDesc": "Write in chat bubbles or record voice notes privately before submitting.",
+        "letter": "Written Letter",
+        "letterDesc": "Write freely in your own words with optional title and evidence."
+      }
+    },
+    "roles": {
+      "survivor": "Survivor (it happened to me)",
+      "witness": "Witness (I saw or know about it)",
+      "onBehalf": "On behalf of someone else",
+      "other": "Other",
+      "otherPlaceholder": "Please specify your relationship..."
+    },
+    "form": {
+      "whatHappened": "What happened?",
+      "whatHappenedPlaceholder": "Describe what happened in as much or as little detail as feels safe...",
+      "where": "Where did it happen? (optional)",
+      "wherePlaceholder": "Location, neighborhood, workplace, or setting",
+      "when": "When did it happen? (optional)",
+      "whenPlaceholder": "Date or timeframe",
+      "whenPrecision": "Date precision",
+      "exact": "Exact date",
+      "approximate": "Approximate",
+      "whoInvolved": "Who was involved? (optional)",
+      "whoInvolvedPlaceholder": "Role, relationship, or description (optional)",
+      "additionalDetails": "Additional details (optional)",
+      "additionalPlaceholder": "Anything else you would like the reviewer to know..."
+    },
+    "evidence": {
+      "title": "Optional Evidence Attachments",
+      "optionalHint": "Evidence is always optional. Supported: images, audio, video, PDF, and documents (max 10 MB each).",
+      "exifNotice": "Privacy protection: Image metadata (EXIF, including GPS location) is automatically stripped on the server before storing.",
+      "addFiles": "Attach files",
+      "addFile": "Attach file",
+      "uploading": "Uploading...",
+      "noneAttached": "No evidence attached.",
+      "metadataRemoved": "Metadata stripped",
+      "open": "Open securely",
+      "remove": "Remove"
+    },
+    "drafts": {
+      "deleteDraft": "Delete draft",
+      "saving": "Saving draft privately...",
+      "privateAutosave": "Saved privately as a draft. Reviewers cannot see this until you confirm submission."
+    },
+    "chatDraft": {
+      "title": "Prepare Report via Chat",
+      "privateNotice": "Your messages and voice notes here stay completely private until you review and confirm submission.",
+      "empty": "Type a message or record a voice note to begin preparing your report.",
+      "inputPlaceholder": "Write a part of your report..."
+    },
+    "letter": {
+      "heading": "Written Letter Report",
+      "titleLabel": "Title (optional)",
+      "titlePlaceholder": "Optional title for your letter",
+      "bodyLabel": "Your letter",
+      "bodyPlaceholder": "Write freely in your own words..."
+    },
+    "review": {
+      "reviewButton": "Review & Submit",
+      "title": "Review your report before submitting",
+      "subtitle": "Please check the details below. Your report will only be sent to a reviewer when you confirm submission.",
+      "chatMessagesCount": "{{count}} chat message(s) / voice note(s) included",
+      "backToEdit": "Back to edit",
+      "confirmSubmit": "Confirm & Submit Report",
+      "submitting": "Submitting report..."
+    },
+    "confirmation": {
+      "title": "Your report has been submitted",
+      "subtitle": "Your report has been saved securely under your SafeLink ID. Please keep your reference number so you can follow updates in My Reports.",
+      "urgentTitle": "Your urgent report has been submitted",
+      "urgentSubtitle": "Your urgent report has been placed at the top of the reviewer queue. You can view updates and replies in My Reports.",
+      "referenceNumber": "Report Reference Number",
+      "copyRef": "Copy reference",
+      "viewReport": "Open This Report"
+    },
+    "myReports": {
+      "eyebrow": "Private Report History",
+      "title": "My Reports",
+      "subtitle": "Track the status of your reports, read responses from your assigned reviewer, and reply privately.",
+      "newReport": "New Report",
+      "submittedOn": "Submitted on {{date}}",
+      "emptyTitle": "You have not submitted any reports yet",
+      "emptyDescription": "If you ever decide to file a report, it will appear here with its reference number and private updates."
+    },
+    "detail": {
+      "submittedInfo": "Submitted Report Details",
+      "statusHistory": "Status History",
+      "conversationTitle": "Reviewer Responses & Conversation",
+      "conversationSubtitle": "Messages here are private between you and your assigned reviewer.",
+      "referredTo": "Referred service"
+    },
+    "chat": {
+      "emptyThread": "No messages yet. Updates or questions from your reviewer will appear here.",
+      "reviewerLabel": "Reviewer",
+      "reporterLabel": "Reporter",
+      "reply": "Reply",
+      "replyingTo": "Replying to",
+      "inputPlaceholder": "Write a message...",
+      "send": "Send",
+      "closedNotice": "This report is closed and no longer accepts new messages."
+    },
+    "messageKinds": {
+      "message": "Message",
+      "clarificationRequest": "Clarification Request",
+      "guidance": "Guidance",
+      "nextAction": "Next Action"
+    },
+    "status": {
+      "submitted": "Submitted",
+      "received": "Received",
+      "underReview": "Under Review",
+      "infoRequested": "Additional Info Requested",
+      "referred": "Referred",
+      "closed": "Closed"
+    },
+    "badges": {
+      "urgent": "Urgent",
+      "needsHumanReview": "Needs Human Review"
+    },
+    "notifications": {
+      "genericAccountUpdate": "You have an update in your SafeLink account.",
+      "markRead": "Mark as read",
+      "newUpdate": "Update"
+    },
+    "reviewer": {
+      "refresh": "Refresh",
+      "groups": {
+        "new": "New Reports",
+        "underReview": "Under Review",
+        "waiting": "Waiting for Response",
+        "completed": "Completed Reports"
+      },
+      "incomingQueueTitle": "Incoming Unclaimed Reports",
+      "incomingQueueNotice": "Only reference number, urgency, date, role, and review flag are shown until you claim a report.",
+      "noUnclaimed": "No unclaimed reports in the queue right now.",
+      "claimedNewTitle": "Your Newly Claimed Reports",
+      "emptyGroup": "No reports in this group.",
+      "roleLabel": "Reporter role",
+      "claimButton": "Claim Report",
+      "alreadyClaimed": "Another reviewer has already claimed this report.",
+      "safeId": "Anonymous SafeLink ID",
+      "screeningSummaryTitle": "Screening Context",
+      "screeningNeutralNote": "Screening only indicates how the situation may align with GBV categories; it never judges truthfulness.",
+      "screeningPotential": "Appears to fall within GBV categories.",
+      "screeningUnclear": "Unclear — flagged for human review.",
+      "chatTitle": "Private Communication with Reporter",
+      "updateStatusTitle": "Update Status",
+      "referralServicePlaceholder": "Referred service or organization name",
+      "referralNotesPlaceholder": "Referral notes for reporter (optional)",
+      "statusNotePlaceholder": "Optional update note visible to reporter...",
+      "saveStatus": "Save Status Update",
+      "internalActionsTitle": "Actions Taken (Internal Only)",
+      "internalActionsNotice": "Internal reviewer notes are never visible to the reporter.",
+      "internalActionPlaceholder": "Record an internal action or assessment note...",
+      "recordActionButton": "Record Action",
+      "auditTitle": "Report Audit Log"
+    },
+    "validation": {
+      "specifyRole": "Please specify your relationship to the incident.",
+      "whatHappened": "Please describe what happened before reviewing.",
+      "chatEmpty": "Please add at least one message or voice note before reviewing.",
+      "letterEmpty": "Please write your letter before reviewing."
+    },
+    "errors": {
+      "submitFailed": "We could not submit your report right now. Please try again.",
+      "screeningFailed": "We could not process your screening responses right now. Please try again.",
+      "draftSaveFailed": "Could not save your draft right now. Please try again.",
+      "draftDeleteFailed": "Could not delete the draft. Please try again.",
+      "evidenceUploadFailed": "Could not upload that file. Please check the file type and size (max 10 MB).",
+      "evidenceRemoveFailed": "Could not remove the attachment. Please try again.",
+      "openEvidenceFailed": "Could not open this attachment right now. Please try again.",
+      "loadReportsFailed": "We could not load your reports right now. Please try again.",
+      "loadDetailFailed": "We could not load this report right now. Please try again.",
+      "sendMessageFailed": "Your message could not be sent. Please try again.",
+      "loadReviewerQueueFailed": "Could not load reviewer queue. Please refresh.",
+      "claimFailed": "Could not claim this report. Please try again.",
+      "statusUpdateFailed": "Could not update the report status. Please try again.",
+      "recordActionFailed": "Could not record the action note. Please try again."
+    }
+  },
+  "rag": {
+    "eyebrow": "AI Support & Guidance",
+    "title": "SafeLink AI Support Assistant",
+    "subtitle": "Ask questions in your language by text or voice. I search verified SafeLink documentation and help recommend the right human advisor—never replacing human professionals.",
+    "disclaimerBanner": "AI Assistant (not a human advisor). Conversations are encrypted in SafePath and sent over TLS to Addis AI (not end-to-end encrypted). Does not replace Legal, Psychological, or Medical professionals.",
+    "autoDetect": "Auto-detect",
+    "preferredLanguageLabel": "Response language",
+    "inputPlaceholder": "Describe what happened or ask a question safely...",
+    "send": "Send",
+    "sending": "Analyzing...",
+    "newConversation": "New topic",
+    "voiceButton": "Record voice",
+    "stopRecording": "Stop",
+    "transcribing": "Transcribing voice...",
+    "reviewTranscriptTitle": "Review & edit transcription before sending",
+    "reviewTranscriptHint": "Please verify your words below and make any edits before sending to SafeLink AI Support.",
+    "useTranscript": "Use this text",
+    "discardTranscript": "Discard",
+    "voiceCapabilityNote": "Voice capabilities for {{language}}: {{note}}",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop audio",
+    "ttsUnavailable": "Audio playback is not available for this language on your browser.",
+    "sourcesTitle": "Verified SafeLink Sources",
+    "recommendationsHeading": "Based on what you have shared, these advisors may be able to support you.",
+    "recommendationsSubheading": "You choose if and when to connect. Nothing is shared without your explicit consent.",
+    "viewAllAdvisors": "View all three advisors",
+    "hideAllAdvisors": "Show only recommended advisors",
+    "allAdvisorsTitle": "All three SafeLink human advisors",
+    "connectButton": "Connect with this advisor",
+    "availability": {
+      "available": "Available now",
+      "active_outside_hours": "Active (outside typical hours)",
+      "unavailable": "Currently offline"
+    },
+    "categories": {
+      "legal": "Legal Advisor",
+      "psychological": "Psychological Advisor",
+      "medical": "Medical Advisor"
+    },
+    "urgentBannerTitle": "Immediate Safety Notice",
+    "urgentBannerBody": "If you are in immediate physical danger, please move to a safer place if possible and contact local emergency services or someone you trust right now. SafeLink has NOT automatically contacted emergency services.",
+    "insufficientDocsBadge": "Limited verified documentation matched",
+    "clarificationBadge": "Clarifying question",
+    "emptyStateTitle": "Start privately at your own pace",
+    "emptyStateBody": "Share what you need help with in English, Amharic, Afaan Oromo, or Tigrigna. You can type or record a voice message.",
+    "returnToRag": "Return to AI Support",
+    "sharedContextBanner": "Shared with your consent from AI Support",
+    "historyButton": "History",
+    "historyTitle": "Encrypted Conversation History",
+    "historyEmpty": "No saved AI support conversations yet.",
+    "untitledConversation": "Private support conversation",
+    "messagesCountLabel": "messages",
+    "deleteConversation": "Delete conversation",
+    "deleteConversationConfirm": "Delete permanently",
+    "deleting": "Deleting...",
+    "deleteMessageModal": {
+      "title": "Delete this message?",
+      "body": "This message will be permanently deleted from SafePath. This action cannot be undone."
+    },
+    "deleteConversationModal": {
+      "title": "Permanently delete this conversation?",
+      "body": "This will permanently delete the entire conversation, all messages, and associated summaries from SafePath. This action cannot be undone. Note: deleting SafePath data does not delete prompts already processed by Addis AI."
+    },
+    "consentModal": {
+      "title": "Connect with {{advisor}}",
+      "subtitle": "Your privacy comes first. Choose what—if anything—you want to share from your AI support chat before connecting.",
+      "scopeNoneTitle": "Start fresh (share nothing)",
+      "scopeNoneDesc": "Open a completely blank private chat with this advisor.",
+      "scopeSummaryTitle": "Share an editable summary (recommended)",
+      "scopeSummaryDesc": "Review and edit the summary below. Only this exact text will be shared.",
+      "scopeSelectedTitle": "Share selected messages + summary",
+      "scopeSelectedDesc": "Pick specific messages from your AI chat to include for context.",
+      "summaryLabel": "Summary to share (you can edit or clear this)",
+      "consentCheckbox": "I consent to connect with this human advisor and share only the information selected above.",
+      "confirmButton": "I consent & connect",
+      "connecting": "Connecting...",
+      "cancel": "Cancel",
+      "errorMissingConsent": "Please confirm your consent before connecting."
+    }
+  }
 }

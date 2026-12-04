@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./components/LanguageSwitcher";
+import Assistant from "./components/Assistant";
 import { getSafelinkId } from "./services/session";
 import AdvisorLayout from "./components/advisor/AdvisorLayout";
 import {
@@ -11,10 +12,10 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-
-
+import { VoiceRecorderProvider } from "./context/VoiceRecorderContext";
 import UserLayout from "./components/user/UserLayout";
 import UserProfile from "./pages/UserProfile";
+import RoleProtectedRoute from "./components/auth/RoleProtectedRoute";
 
 // =========================
 // Public Pages
@@ -22,26 +23,37 @@ import UserProfile from "./pages/UserProfile";
 
 import UserDashboard from "./pages/UserDashboard";
 import UserAdvisorChat from "./pages/UserAdvisorChat";
+import ReportEntryPage from "./pages/reports/ReportEntryPage";
+import UrgentReportPage from "./pages/reports/UrgentReportPage";
+import ReportScreeningPage from "./pages/reports/ReportScreeningPage";
+import ReportMethodPage from "./pages/reports/ReportMethodPage";
+import MyReportsPage from "./pages/reports/MyReportsPage";
+import ReportDetailPage from "./pages/reports/ReportDetailPage";
 
 import AwarenessPage from "./pages/AwarenessPage";
 import LandingPage from "./pages/LandingPage";
-import CreateSessionPage from "./pages/CreateSessionPage";
+import CreateSessionPage, {
+  type CreatedAccountInfo,
+} from "./pages/CreateSessionPage";
 import SessionCreatedPage from "./pages/SessionCreatedPage";
 import LoginPage from "./pages/LoginPage";
-import { Assistant } from "./components/Assistant";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import ChangeRequiredPasswordPage from "./pages/ChangeRequiredPasswordPage";
 
+// =========================
+// Reviewer Pages
+// =========================
 
-
+import ReviewerDashboard from "./pages/ReviewerDashboard";
+import ReviewerReportDetailPage from "./pages/ReviewerReportDetailPage";
 
 // =========================
 // Advisor Pages
 // =========================
 
 import AdvisorPage from "./pages/AdvisorPage";
-import AdvisorLoginPage from "./pages/AdvisorLoginPage";
 import AdvisorDashboardPage from "./pages/AdvisorDashboardPage";
 import AdvisorProfilePage from "./pages/AdvisorProfilePage";
-
 
 import VerifyOtp from "./pages/advisor/VerifyOtp";
 
@@ -57,6 +69,8 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminAwareness from "./pages/admin/AdminAwareness";
 import CreateAdvisor from "./pages/admin/CreateAdvisor";
 import Advisors from "./pages/admin/Advisors";
+import CreateReviewer from "./pages/admin/CreateReviewer";
+import Reviewers from "./pages/admin/Reviewers";
 import AdminAdvisorChat from "./pages/admin/AdminAdvisorChat";
 import AdminMessages from "./pages/admin/AdminMessages";
 
@@ -77,7 +91,6 @@ function LandingRoute({ hasSavedSession }: { hasSavedSession: boolean }) {
   return (
     <LandingPage
       onNeedHelp={() => navigate("/create")}
-    
       hasSavedSession={hasSavedSession}
       onContinueSession={() => navigate("/login")}
     />
@@ -91,14 +104,14 @@ function LandingRoute({ hasSavedSession }: { hasSavedSession: boolean }) {
 function CreateSessionRoute({
   onSessionCreated,
 }: {
-  onSessionCreated: (id: string) => void;
+  onSessionCreated: (info: CreatedAccountInfo) => void;
 }) {
   const navigate = useNavigate();
 
   return (
     <CreateSessionPage
-      onSessionCreated={(id: string) => {
-        onSessionCreated(id);
+      onSessionCreated={(info) => {
+        onSessionCreated(info);
         navigate("/session-created");
       }}
       onBack={() => navigate("/")}
@@ -110,220 +123,210 @@ function CreateSessionRoute({
 // Session Created Route
 // =========================
 
-function SessionCreatedRoute({ safelinkId }: { safelinkId: string }) {
+function SessionCreatedRoute({
+  accountInfo,
+}: {
+  accountInfo: CreatedAccountInfo | null;
+}) {
   const navigate = useNavigate();
+
+  if (!accountInfo) {
+    return <Navigate to="/create" replace />;
+  }
 
   return (
     <SessionCreatedPage
-      safelinkId={safelinkId}
-      onContinue={() => navigate("/user/dashboard")}
+      accountInfo={accountInfo}
+      onContinue={() => navigate("/user/dashboard", { replace: true })}
     />
   );
 }
 
-// =========================
-// Support Route
-// =========================
-
-// =========================
-// Helping Route
-// =========================
-
-// 
 // =========================
 // Main App
 // =========================
 
 function App() {
   const { t } = useTranslation();
-  const [safelinkId, setSafelinkId] = useState("");
+  const [createdAccount, setCreatedAccount] =
+    useState<CreatedAccountInfo | null>(null);
 
   const [hasSavedSession] = useState(() => {
     return Boolean(getSafelinkId());
   });
 
-  const handleSessionCreated = (id: string) => {
-    setSafelinkId(id);
+  const handleSessionCreated = (info: CreatedAccountInfo) => {
+    setCreatedAccount(info);
   };
 
   return (
     <BrowserRouter>
-      <LanguageSwitcher />
-      <Assistant />
-      <Routes>
-        {/* =====================================================
-            PUBLIC ROUTES
-        ====================================================== */}
+      <VoiceRecorderProvider>
+        <LanguageSwitcher />
+        <Routes>
+          {/* =====================================================
+              PUBLIC ROUTES
+          ====================================================== */}
 
-        <Route
-          path="/"
-          element={<LandingRoute hasSavedSession={hasSavedSession} />}
-        />
-
-        <Route
-          path="/create"
-          element={
-            <CreateSessionRoute onSessionCreated={handleSessionCreated} />
-          }
-        />
-
-        <Route
-          path="/session-created"
-          element={<SessionCreatedRoute safelinkId={safelinkId} />}
-        />
-
-        <Route path="/login" element={<LoginPage />} />
-
-        {/* =====================================================
-            USER DASHBOARD
-        ====================================================== */}
-
-        <Route element={<UserLayout />}>
-          <Route path="/user/dashboard" element={<UserDashboard />} />
-          <Route path="/user/profile" element={<UserProfile />} />
-          <Route path="/user/dashboard/chat" element={<UserAdvisorChat />} />
           <Route
-            path="/user/advisor-chat"
-            element={<Navigate to="/user/dashboard/chat" replace />}
-          />
-          <Route path="/awareness" element={<AwarenessPage />} />
-          
-        </Route>
-
-        
-
-  
-
-        {/* =====================================================
-            ADVISOR ROUTES
-        ====================================================== */}
-
-        {/* Advisor login */}
-        <Route path="/advisor/login" element={<AdvisorLoginPage />} />
-
-        {/* Advisor dashboard */}
-        {/* <Route path="/advisor/dashboard" element={<AdvisorDashboardPage />} /> */}
-
-        {/* Advisor profile */}
-        {/* <Route path="/advisor/profile" element={<AdvisorProfilePage />} /> */}
-
-        {/* Advisor change password */}
-        {/* <Route
-          path="/advisor/change-password"
-          element={<AdvisorProfilePage />}
-        /> */}
-
-        {/* Forgot password */}
-        {/* <Route path="/advisor/forgot-password" element={<ForgotPassword />} /> */}
-
-        {/* OTP verification */}
-        <Route path="/advisor/verify-otp" element={<VerifyOtp />} />
-
-        {/* Reset password */}
-        {/* <Route path="/advisor/reset-password" element={<ResetPassword />} /> */}
-
-        {/* Advisor messages */}
-        {/* <Route path="/advisor/messages" element={<AdvisorMessages />} /> */}
-
-        {/* Advisor → Admin Chat */}
-        {/* <Route
-          path="/advisor/messages/:conversationId"
-          element={<AdvisorAdminChat />}
-        /> */}
-
-        {/* Advisor Dashboard / Application */}
-        <Route path="/advisor" element={<AdvisorLayout />}>
-          <Route index element={<AdvisorPage />} />
-          <Route
-            path="user-conversations"
-            element={<UserConversations />}
-          />
-          {/* Dashboard */}
-          <Route path="dashboard" element={<AdvisorDashboardPage />} />
-
-          {/* Profile */}
-          <Route path="profile" element={<AdvisorProfilePage />} />
-
-          {/* Change password */}
-          <Route
-            path="change-password"
-            element={<AdvisorProfilePage />}
+            path="/"
+            element={<LandingRoute hasSavedSession={hasSavedSession} />}
           />
 
-          {/* Advisor messages */}
-          <Route path="messages" element={<AdvisorMessages />} />
-
-          {/* Advisor → Admin chat */}
           <Route
-            path="messages/:conversationId"
-            element={<AdvisorAdminChat />}
+            path="/create"
+            element={
+              <CreateSessionRoute onSessionCreated={handleSessionCreated} />
+            }
           />
-          <Route path="awareness" element={<AwarenessPage />} />
-          
-        </Route>
 
-        {/* {/* =====================================================
-            ADMIN LOGIN
-        ====================================================== */}
+          <Route
+            path="/session-created"
+            element={<SessionCreatedRoute accountInfo={createdAccount} />}
+          />
 
-       
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/report/urgent" element={<UrgentReportPage />} />
 
-        {/* =====================================================
-            PROTECTED ADMIN ROUTES
-        ====================================================== */}
+          {/* =====================================================
+              USER DASHBOARD
+          ====================================================== */}
 
-        <Route path="/admin" element={<AdminProtectedRoute />}>
-          <Route element={<AdminLayout />}>
-            {/* Admin Dashboard */}
-            <Route path="dashboard" element={<AdminDashboard />} />
-
-            {/* Awareness */}
-            <Route path="awareness" element={<AdminAwareness />} />
-
-            {/* Users */}
-            <Route path="users" element={<div>{t("admin.placeholders.users")}</div>} />
-
-            {/* Reports */}
-            <Route path="reports" element={<div>{t("admin.placeholders.reports")}</div>} />
-
-            {/* Resources */}
-            <Route path="resources" element={<div>{t("admin.placeholders.resources")}</div>} />
-
-            {/* Settings */}
-            <Route path="settings" element={<div>{t("admin.placeholders.settings")}</div>} />
-
-            {/* =================================================
-                ADVISOR MANAGEMENT
-            ================================================== */}
-
-            <Route path="advisors/create" element={<CreateAdvisor />} />
-
-            <Route path="advisors" element={<Advisors />} />
-
-            {/* =================================================
-                ADMIN → ADVISOR CHAT
-            ================================================== */}
-
-            <Route
-              path="advisors/:advisorId/chat"
-              element={<AdminAdvisorChat />}
-            />
-
-            {/* =================================================
-                ADMIN MESSAGES
-            ================================================== */}
-
-            <Route path="messages" element={<AdminMessages />} />
+          <Route element={<UserLayout />}>
+            <Route element={<RoleProtectedRoute allowedRoles={["survivor"]} />}>
+              <Route path="/user/dashboard" element={<UserDashboard />} />
+              <Route path="/user/profile" element={<UserProfile />} />
+              <Route
+                path="/user/dashboard/chat"
+                element={<UserAdvisorChat />}
+              />
+              <Route
+                path="/user/advisor-chat"
+                element={<Navigate to="/user/dashboard/chat" replace />}
+              />
+              <Route path="/user/report" element={<ReportEntryPage />} />
+              <Route
+                path="/user/report/urgent"
+                element={<UrgentReportPage />}
+              />
+              <Route
+                path="/user/report/screen"
+                element={<ReportScreeningPage />}
+              />
+              <Route path="/user/report/new" element={<ReportMethodPage />} />
+              <Route path="/user/reports" element={<MyReportsPage />} />
+              <Route
+                path="/user/reports/:reportId"
+                element={<ReportDetailPage />}
+              />
+            </Route>
+            <Route path="/awareness" element={<AwarenessPage />} />
           </Route>
-        </Route>
 
-        {/* =====================================================
-            FALLBACK
-        ====================================================== */}
+          {/* =====================================================
+              ADVISOR ROUTES
+          ====================================================== */}
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route
+            path="/advisor/login"
+            element={<Navigate to="/login" replace />}
+          />
+          <Route
+            path="/advisor/forgot-password"
+            element={
+              <Navigate to="/forgot-password?type=professional" replace />
+            }
+          />
+          <Route path="/advisor/verify-otp" element={<VerifyOtp />} />
 
+          <Route element={<RoleProtectedRoute allowedRoles={["advisor"]} />}>
+            <Route path="/advisor" element={<AdvisorLayout />}>
+              <Route index element={<AdvisorPage />} />
+              <Route
+                path="user-conversations"
+                element={<UserConversations />}
+              />
+              <Route path="dashboard" element={<AdvisorDashboardPage />} />
+              <Route path="profile" element={<AdvisorProfilePage />} />
+              <Route path="change-password" element={<AdvisorProfilePage />} />
+              <Route path="messages" element={<AdvisorMessages />} />
+              <Route
+                path="messages/:conversationId"
+                element={<AdvisorAdminChat />}
+              />
+              <Route path="awareness" element={<AwarenessPage />} />
+            </Route>
+          </Route>
+
+          {/* =====================================================
+              PROTECTED ADMIN ROUTES
+          ====================================================== */}
+
+          <Route path="/admin" element={<AdminProtectedRoute />}>
+            <Route
+              path="change-password"
+              element={<ChangeRequiredPasswordPage />}
+            />
+            <Route element={<AdminLayout />}>
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="awareness" element={<AdminAwareness />} />
+              <Route
+                path="users"
+                element={<div>{t("admin.placeholders.users")}</div>}
+              />
+              <Route
+                path="reports"
+                element={<div>{t("admin.placeholders.reports")}</div>}
+              />
+              <Route
+                path="resources"
+                element={<div>{t("admin.placeholders.resources")}</div>}
+              />
+              <Route
+                path="settings"
+                element={<div>{t("admin.placeholders.settings")}</div>}
+              />
+              <Route path="advisors/create" element={<CreateAdvisor />} />
+              <Route path="advisors" element={<Advisors />} />
+              <Route path="reviewers/create" element={<CreateReviewer />} />
+              <Route path="reviewers" element={<Reviewers />} />
+              <Route
+                path="advisors/:advisorId/chat"
+                element={<AdminAdvisorChat />}
+              />
+              <Route path="messages" element={<AdminMessages />} />
+            </Route>
+          </Route>
+
+          {/* =====================================================
+              PROTECTED REVIEWER ROUTES
+          ====================================================== */}
+
+          <Route element={<RoleProtectedRoute allowedRoles={["reviewer"]} />}>
+            <Route
+              path="/reviewer/dashboard"
+              element={<ReviewerDashboard />}
+            />
+            <Route
+              path="/reviewer/reports/:reportId"
+              element={<ReviewerReportDetailPage />}
+            />
+            <Route
+              path="/reviewer/change-password"
+              element={<ChangeRequiredPasswordPage />}
+            />
+          </Route>
+
+          {/* =====================================================
+              FALLBACK
+          ====================================================== */}
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+
+        <Assistant />
+      </VoiceRecorderProvider>
     </BrowserRouter>
   );
 }

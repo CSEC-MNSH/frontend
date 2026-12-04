@@ -294,7 +294,7 @@ export default function Advisors() {
   };
   const translateType = (type: string) => {
     const key = type.toLowerCase();
-    return ["medical", "legal", "psychological", "general"].includes(key)
+    return ["medical", "legal", "psychological"].includes(key)
       ? t(`admin.createAdvisor.options.${key}`)
       : type;
   };
@@ -830,7 +830,6 @@ export default function Advisors() {
                     <option value="psychological">
                       {t("admin.createAdvisor.options.psychological")}
                     </option>
-                    <option value="general">{t("admin.createAdvisor.options.general")}</option>
                   </select>
                 </div>
 

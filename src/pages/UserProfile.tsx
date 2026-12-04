@@ -2,14 +2,23 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { useTranslation } from "react-i18next";
+import { useVoiceRecorder } from "../context/VoiceRecorderContext";
+import {
+  getConfidentialProfile,
+  logoutUnified,
+  sendConfidentialVerification,
+  verifyConfidentialContact,
+  type ConfidentialProfileData,
+} from "../api/authApi";
 
 interface UserSession {
   safelink_id: string;
-  language: "en" | "am" | "om";
+  account_type?: "anonymous" | "confidential";
+  language: "en" | "am" | "om" | "ti";
   created_at: string;
 }
 
-type AdvisorType = "medical" | "legal" | "psychological" | "general";
+type AdvisorType = "medical" | "legal" | "psychological";
 
 const advisorInfo: Record<
   AdvisorType,
@@ -34,19 +43,23 @@ const advisorInfo: Record<
     description: "profile.psychologicalDescription",
     symbol: "◌",
   },
-  general: {
-    title: "profile.generalAdvisor",
-    description: "profile.generalDescription",
-    symbol: "•",
-  },
 };
 
 function UserProfile() {
   const navigate = useNavigate();
   const { language: activeLanguage, setLanguage } = useLanguage();
   const { t } = useTranslation();
+  const { cancelRecording } = useVoiceRecorder();
 
   const [session, setSession] = useState<UserSession | null>(null);
+  const [confidentialProfile, setConfidentialProfile] =
+    useState<ConfidentialProfileData | null>(null);
+  const [verifyChannel, setVerifyChannel] = useState<"email" | "phone" | null>(
+    null,
+  );
+  const [verifyCode, setVerifyCode] = useState("");
+  const [verifyStatus, setVerifyStatus] = useState("");
+  const [verifyError, setVerifyError] = useState("");
   const [selectedAdvisor, setSelectedAdvisor] = useState<AdvisorType | null>(
     null,
   );
@@ -72,6 +85,14 @@ function UserProfile() {
 
       setSession(parsedSession);
 
+      if (parsedSession.account_type === "confidential") {
+        void getConfidentialProfile()
+          .then((res) => {
+            if (res.profile) setConfidentialProfile(res.profile);
+          })
+          .catch(() => {});
+      }
+
       const savedAdvisor = localStorage.getItem(
         `safelink_selected_advisor_${parsedSession.safelink_id}`,
       );
@@ -79,8 +100,7 @@ function UserProfile() {
       if (
         savedAdvisor === "medical" ||
         savedAdvisor === "legal" ||
-        savedAdvisor === "psychological" ||
-        savedAdvisor === "general"
+        savedAdvisor === "psychological"
       ) {
         setSelectedAdvisor(savedAdvisor);
       }
@@ -136,9 +156,40 @@ function UserProfile() {
     navigate("/user/dashboard");
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("safelink_session");
-    navigate("/login");
+  const handleLogout = async () => {
+    cancelRecording();
+    await logoutUnified();
+    navigate("/login", { replace: true });
+  };
+
+  const handleSendVerification = async (channel: "email" | "phone") => {
+    setVerifyError("");
+    setVerifyStatus("");
+    try {
+      const res = await sendConfidentialVerification(channel);
+      setConfidentialProfile(res.profile);
+      setVerifyChannel(channel);
+      setVerifyCode("");
+      setVerifyStatus(t("auth.verify.codeSent"));
+    } catch {
+      setVerifyError(t("auth.verify.sendFailed"));
+    }
+  };
+
+  const handleConfirmVerification = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!verifyChannel) return;
+    setVerifyError("");
+    setVerifyStatus("");
+    try {
+      const res = await verifyConfidentialContact(verifyChannel, verifyCode.trim());
+      setConfidentialProfile(res.profile);
+      setVerifyChannel(null);
+      setVerifyCode("");
+      setVerifyStatus(t("auth.verify.verifiedSuccess"));
+    } catch {
+      setVerifyError(t("auth.verify.invalidCode"));
+    }
   };
 
   if (!session) {
@@ -146,7 +197,13 @@ function UserProfile() {
   }
 
   const formattedDate = new Date(session.created_at).toLocaleDateString(
-    activeLanguage === "am" ? "am-ET" : activeLanguage === "om" ? "om-ET" : "en",
+    activeLanguage === "am"
+      ? "am-ET"
+      : activeLanguage === "om"
+        ? "om-ET"
+        : activeLanguage === "ti"
+          ? "ti-ET"
+          : "en",
     {
       year: "numeric",
       month: "long",
@@ -266,7 +323,7 @@ function UserProfile() {
 
               {showLanguageMenu && (
                 <div className="absolute right-6 top-[70px] z-20 w-44 overflow-hidden rounded-lg border border-[#D5E3D5] bg-white shadow-lg">
-                  {(["en", "am", "om"] as UserSession["language"][]).map(
+                  {(["en", "am", "om", "ti"] as UserSession["language"][]).map(
                     (language) => (
                       <button
                         key={language}
@@ -288,7 +345,11 @@ function UserProfile() {
             <div className="grid grid-cols-1 gap-1 border-t border-[#DDE8DC] px-6 py-5 sm:grid-cols-2">
               <span className="text-sm text-[#607568]">{t("profile.accountType")}</span>
 
-              <span className="text-sm font-medium sm:text-right">{t("profile.user")}</span>
+              <span className="text-sm font-medium sm:text-right">
+                {session.account_type === "confidential"
+                  ? t("auth.register.confidentialCardTitle")
+                  : t("auth.register.anonymousCardTitle")}
+              </span>
             </div>
 
             <div className="grid grid-cols-1 gap-1 border-t border-[#DDE8DC] px-6 py-5 sm:grid-cols-2">
@@ -300,6 +361,110 @@ function UserProfile() {
             </div>
           </div>
         </section>
+
+        {confidentialProfile && (
+          <section className="mt-10">
+            <div className="mb-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F8F4E]">
+                {t("auth.register.confidentialCardTitle")}
+              </p>
+              <h3 className="mt-1 text-lg font-semibold">
+                {t("auth.confidential.safeContactTitle")}
+              </h3>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-[#DDE8DC] bg-white px-6 py-5 text-sm">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <span className="text-xs text-[#607568]">
+                    {t("auth.confidential.email")}
+                  </span>
+                  <div className="mt-1 flex items-center gap-2">
+                    <span className="font-medium">
+                      {confidentialProfile.email || t("advisorWorkspace.notProvided")}
+                    </span>
+                    {confidentialProfile.email &&
+                      (confidentialProfile.email_verified ? (
+                        <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-xs font-semibold text-[#176B3A]">
+                          {t("auth.verify.verifiedBadge")}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleSendVerification("email")}
+                          className="text-xs font-semibold text-[#2F8F4E] hover:underline"
+                        >
+                          {t("auth.verify.sendCode")}
+                        </button>
+                      ))}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="text-xs text-[#607568]">
+                    {t("auth.confidential.phone")}
+                  </span>
+                  <div className="mt-1 flex items-center gap-2">
+                    <span className="font-medium">
+                      {confidentialProfile.phone || t("advisorWorkspace.notProvided")}
+                    </span>
+                    {confidentialProfile.phone &&
+                      (confidentialProfile.phone_verified ? (
+                        <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-xs font-semibold text-[#176B3A]">
+                          {t("auth.verify.verifiedBadge")}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleSendVerification("phone")}
+                          className="text-xs font-semibold text-[#2F8F4E] hover:underline"
+                        >
+                          {t("auth.verify.sendCode")}
+                        </button>
+                      ))}
+                  </div>
+                </div>
+              </div>
+
+              {verifyChannel && (
+                <form
+                  onSubmit={handleConfirmVerification}
+                  className="mt-4 flex flex-wrap gap-2"
+                >
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={verifyCode}
+                    onChange={(e) =>
+                      setVerifyCode(e.target.value.replace(/\D/g, ""))
+                    }
+                    placeholder={t("auth.verify.codePlaceholder")}
+                    className="rounded-lg border border-[#BFD5C2] px-3 py-2 text-sm outline-none focus:border-[#2F8F4E]"
+                  />
+                  <button
+                    type="submit"
+                    disabled={verifyCode.length !== 6}
+                    className="rounded-lg bg-[#2F8F4E] px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                  >
+                    {t("auth.verify.verifyButton")}
+                  </button>
+                </form>
+              )}
+
+              {verifyStatus && (
+                <p className="mt-2 text-xs font-medium text-[#2F8F4E]">
+                  {verifyStatus}
+                </p>
+              )}
+              {verifyError && (
+                <p className="mt-2 text-xs font-medium text-red-600">
+                  {verifyError}
+                </p>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Support */}
         <section className="mt-10">

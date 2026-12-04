@@ -1,11 +1,15 @@
-export type AdvisorType = "medical" | "legal" | "psychological" | "general";
+import type { AudioMetadata } from "../api/voiceAudioApi";
+
+export type AdvisorType = "medical" | "legal" | "psychological";
 
 export type ChatAdvisorType = Exclude<AdvisorType, "medical">;
 
 export interface Message {
   message_id?: string;
   sender: "user" | "advisor";
+  type?: "text" | "audio";
   text: string;
+  audio?: AudioMetadata | null;
   timestamp: string;
   edited: boolean;
   deleted?: boolean;

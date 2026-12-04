@@ -1,6 +1,20 @@
 import type { AdvisorType, Conversation } from "../types/advisor";
+import { getAuthToken } from "../services/auth";
 
 const BASE_URL = "/api/advisor";
+
+function authFetch(url: string, init: RequestInit = {}) {
+  const token = getAuthToken();
+  const headers: Record<string, string> = {
+    ...((init.headers as Record<string, string>) || {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+  return fetch(url, {
+    ...init,
+    credentials: "include",
+    headers,
+  });
+}
 
 async function handle<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -14,7 +28,7 @@ export function requestAdvisor(
   sessionId: string,
   advisorType: AdvisorType
 ): Promise<Conversation> {
-  return fetch(`${BASE_URL}/request`, {
+  return authFetch(`${BASE_URL}/request`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ session_id: sessionId, advisor_type: advisorType }),
@@ -22,13 +36,13 @@ export function requestAdvisor(
 }
 
 export function getConversation(id: string): Promise<Conversation> {
-  return fetch(`${BASE_URL}/conversation/${id}`).then(handle<Conversation>);
+  return authFetch(`${BASE_URL}/conversation/${id}`).then(handle<Conversation>);
 }
 
 export function getConversationsForSession(
   sessionId: string
 ): Promise<Conversation[]> {
-  return fetch(`${BASE_URL}/conversations?session_id=${sessionId}`).then(
+  return authFetch(`${BASE_URL}/conversations?session_id=${sessionId}`).then(
     handle<Conversation[]>
   );
 }
@@ -39,7 +53,7 @@ export function sendMessage(
   text: string,
   urgent?: boolean
 ): Promise<Conversation> {
-  return fetch(`${BASE_URL}/conversation/${conversationId}/message`, {
+  return authFetch(`${BASE_URL}/conversation/${conversationId}/message`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ sender, text, urgent }),
@@ -51,7 +65,7 @@ export function editMessage(
   index: number,
   text: string
 ): Promise<Conversation> {
-  return fetch(`${BASE_URL}/conversation/${conversationId}/message/${index}`, {
+  return authFetch(`${BASE_URL}/conversation/${conversationId}/message/${index}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text }),
@@ -59,7 +73,7 @@ export function editMessage(
 }
 
 export function clearConversation(conversationId: string): Promise<Conversation> {
-  return fetch(`${BASE_URL}/conversation/${conversationId}/clear`, {
+  return authFetch(`${BASE_URL}/conversation/${conversationId}/clear`, {
     method: "POST",
   }).then(handle<Conversation>);
 }
@@ -67,7 +81,7 @@ export function clearConversation(conversationId: string): Promise<Conversation>
 export function deleteConversation(
   conversationId: string
 ): Promise<{ status: string }> {
-  return fetch(`${BASE_URL}/conversation/${conversationId}`, {
+  return authFetch(`${BASE_URL}/conversation/${conversationId}`, {
     method: "DELETE",
   }).then(handle<{ status: string }>);
 }

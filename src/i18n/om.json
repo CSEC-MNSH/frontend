@@ -19,7 +19,8 @@
     "select": "Afaan filadhaa",
     "en": "Ingiliffa",
     "am": "Amaaraa",
-    "om": "Afaan Oromoo"
+    "om": "Afaan Oromoo",
+    "ti": "Tigriffa"
   },
   "landing": {
     "home": "Fuula jalqabaa",
@@ -128,7 +129,8 @@
     "closeNavigation": "Navigeeshinii cufi",
     "dashboardNavigation": "Navigeeshinii daashboordii",
     "logoAlt": "Asxaa SafeLink",
-    "openNavigation": "Navigeeshinii bani"
+    "openNavigation": "Navigeeshinii bani",
+    "aiSupport": "Deeggarsa AI"
   },
   "dashboard": {
     "welcome": "Baga deebitan",
@@ -626,7 +628,8 @@
     "languages": {
       "afaanOromo": "Afaan Oromoo",
       "english": "Afaan Ingilizii",
-      "amharic": "Afaan Amaaraa"
+      "amharic": "Afaan Amaaraa",
+      "tigrigna": "Tigriffa"
     },
     "brand": {
       "administration": "Bulchiinsa",
@@ -848,13 +851,158 @@
       "awareness": "Barreeffamoota hubannoo",
       "createAdvisor": "Gorsaa uumi",
       "advisors": "Gorsitoota",
-      "messages": "Ergaawwan"
+      "messages": "Ergaawwan",
+      "createReviewer": "Gamaaggamaa Uumi",
+      "reviewers": "Gamaaggamtoota",
+      "ragDocuments": "Kuusaa Beekumsaa RAG"
     },
     "placeholders": {
       "users": "Fuulli fayyadamtootaa dhiyeenyatti ni dhufa",
       "reports": "Fuulli gabaasaa dhiyeenyatti ni dhufa",
       "resources": "Fuulli qabeenyaa dhiyeenyatti ni dhufa",
       "settings": "Fuulli qindaa'inootaa dhiyeenyatti ni dhufa"
+    },
+    "createReviewer": {
+      "validation": {
+        "name": "Maqaa guutuu gamaaggamaa galchaa.",
+        "email": "Teessoo imeeyilii sirrii galchaa.",
+        "gender": "Saala filadhaa.",
+        "phone": "Lakkoofsa bilbilaa sirrii galchaa.",
+        "location": "Bakka galchaa.",
+        "hours": "Sa'aatii hojii sirrii galchaa.",
+        "timeOrder": "Sa'aatiin xumuraa sa'aatii jalqabaa booda ta'uu qaba."
+      },
+      "success": "Herregni gamaaggamaa milkaa'inaan uumameera.",
+      "errors": {
+        "create": "Herrega gamaaggamaa uumuu hin dandeenye."
+      },
+      "back": "Gara gamaaggamtootaatti deebi'i",
+      "eyebrow": "Bulchiinsa gamaaggamaa",
+      "title": "Herrega gamaaggamaa uumi",
+      "description": "Gabaasota SafeLink gamaaggamuu fi deebisuuf gamaaggamaa amanamaa dabalaa.",
+      "personalInformation": "Odeeffannoo dhuunfaa",
+      "personalDescription": "Odeeffannoo dhuunfaa fi quunnamtii gamaaggamaa galchaa.",
+      "fields": {
+        "fullName": "Maqaa guutuu",
+        "name": "Maqaa guutuu",
+        "email": "Teessoo imeeyilii",
+        "gender": "Saala",
+        "phone": "Lakkoofsa bilbilaa",
+        "location": "Bakka",
+        "availableFrom": "Kan argamu irraa",
+        "availableUntil": "Kan argamu hanga",
+        "accountStatus": "Haala herregaa"
+      },
+      "placeholders": {
+        "fullName": "Maqaa guutuu galchaa",
+        "email": "reviewer@example.com",
+        "phone": "Lakkoofsa bilbilaa galchaa",
+        "location": "Bakka galchaa"
+      },
+      "availability": "Yeroo argamu",
+      "availabilityDescription": "Sa'aatii gamaaggamaan kun gabaasota ilaaluuf argamu qindeessaa.",
+      "activeDescription": "Gamaaggamaan kun hojii irra jira, gabaasota ramadaman ilaaluu danda'a.",
+      "toggleAccountStatus": "Haala herregaa jijjiiri",
+      "activeStatus": "Hojii irra",
+      "inactiveStatus": "Hojii irra hin jiru",
+      "requiredFields": "Bakka dirqamaa",
+      "creating": "Gamaaggamaa uumaa jira…",
+      "submit": "Gamaaggamaa uumi",
+      "footerNote": "Bal'inni gamaaggamaa booda haaromfamuu ni danda'a."
+    },
+    "reviewers": {
+      "title": "Gamaaggamtoota",
+      "description": "Herregota gamaaggamaa gabaasa SafeLink ilaalaa, hojii irra oolchaa, sirreessaa ykn haqaa.",
+      "directory": "Tarree gamaaggamtootaa",
+      "reviewerCount": "Gamaaggamaa {{count}}",
+      "loading": "Gamaaggamtoota fe'aa jira…",
+      "emptyTitle": "Ammatti gamaaggamtoonni hin jiran",
+      "emptyDescription": "Gabaasota ergaman gamaaggamuu jalqabuuf herrega gamaaggamaa jalqabaa uumaa.",
+      "profile": "Piroofaayilii gamaaggamaa",
+      "details": "Bal'ina gamaaggamaa",
+      "editTitle": "Gamaaggamaa sirreessi",
+      "deleteConfirmTitle": "Herregni gamaaggamaa haqamuu?",
+      "deleteConfirmBody": "{{name}} haquu akka barbaaddan mirkaneeffattaniittuu? Ammaan booda seenuu hin danda'an.",
+      "fields": {
+        "reviewerId": "ID Gamaaggamaa"
+      },
+      "errors": {
+        "load": "Gamaaggamtoota fe'uu hin dandeenye.",
+        "updateStatus": "Haala gamaaggamaa haaromsuu hin dandeenye.",
+        "update": "Bal'ina gamaaggamaa haaromsuu hin dandeenye.",
+        "delete": "Herrega gamaaggamaa haquu hin dandeenye."
+      }
+    },
+    "rag": {
+      "navTitle": "Kuusaa Beekumsaa RAG",
+      "eyebrow": "Bulchiinsa Galmee RAG",
+      "title": "Galmeewwan Deeggarsa RAG",
+      "description": "Galmeewwan PDF, DOCX, fi TXT afaanota hedduu sirni AI SafeLink fayyadamu olkaa'aa, mirkaneessaa, bulchaa.",
+      "uploadHeading": "Galmee Beekumsaa Olkaa'i",
+      "editHeading": "Galmee Beekumsaa Haaromsi",
+      "fields": {
+        "title": "Document Title",
+        "description": "Description",
+        "category": "Category",
+        "language": "Language",
+        "file": "File (PDF, DOCX, TXT)",
+        "replaceFile": "Replace File (optional)",
+        "approved": "Approved for RAG retrieval",
+        "active": "Active"
+      },
+      "placeholders": {
+        "title": "e.g., Legal Rights & Reporting Procedures",
+        "description": "Brief summary of what this document covers...",
+        "search": "Search by title, filename, or admin..."
+      },
+      "categories": {
+        "auto": "Auto-detect from content",
+        "legal": "Legal Support",
+        "psychological": "Psychological Support",
+        "medical": "Medical Support",
+        "safety": "Safety & Emergency",
+        "general_support": "General Guidance"
+      },
+      "languages": {
+        "auto": "Auto-detect language",
+        "en": "English",
+        "am": "Amharic",
+        "om": "Afaan Oromo",
+        "ti": "Tigrigna"
+      },
+      "stats": {
+        "total": "Total Documents",
+        "retrievable": "Active & Approved",
+        "chunks": "Indexed Vector Chunks",
+        "failed": "Processing Errors"
+      },
+      "actions": {
+        "upload": "Galmee Olkaa'ii Qindeessi",
+        "uploading": "Barreeffama baasaa fi qoodaa jira...",
+        "save": "Jijjiirama Olkaa'i",
+        "cancel": "Dhiisi",
+        "activate": "Hojiirra Oolchi",
+        "deactivate": "Dhaabi",
+        "approve": "Mirkaneessi",
+        "unapprove": "Mirkaneessa Kaasi",
+        "reprocess": "Irra Deebi'ii Qindeessi",
+        "viewChunks": "Kutaawwan Ilaali",
+        "download": "Faayilii Buusi",
+        "edit": "Gulaali / Bakka Buusi",
+        "delete": "Haqi"
+      },
+      "status": {
+        "ready": "Ready",
+        "processing": "Processing",
+        "failed": "Failed",
+        "approved": "Approved",
+        "unapproved": "Unapproved",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "confirmDelete": "Delete this document and permanently remove all its chunks and embeddings from the vector database?",
+      "empty": "No RAG documents uploaded yet. Upload PDF, DOCX, or TXT guidance above.",
+      "onlyApprovedNote": "Only Ready, Approved, and Active documents are retrieved by the AI support system."
     }
   },
   "advisorWorkspace": {
@@ -1041,6 +1189,58 @@
     "yourSafeLinkMessages": "Ergaawwan SafeLink keessan",
     "yourself": "Ofii keessan"
   },
+  "voice": {
+    "recordVoiceNote": "Ergaa sagalee waraabi",
+    "recordingInProgress": "Sagaleen waraabamaa jira",
+    "recording": "Waraabamaa jira",
+    "cancelRecording": "Waraabuu dhiisi",
+    "cancel": "Dhiisi",
+    "stopRecording": "Waraabuu dhaabi",
+    "stop": "Dhaabi",
+    "previewLabel": "Ergaa sagalee dhaggeeffadhu",
+    "playPreview": "Dursee dhaggeeffadhu",
+    "pausePreview": "Dursee dhaggeeffachuu dhaabi",
+    "discard": "Gati",
+    "retry": "Irra deebi'ii yaali",
+    "sendVoiceNote": "Ergaa sagalee ergi",
+    "sending": "Ergaa jira...",
+    "send": "Ergi",
+    "dismissError": "Beeksisa cufi",
+    "voiceNoteLabel": "Ergaa sagalee",
+    "playVoiceNote": "Ergaa sagalee taphachiisi",
+    "pauseVoiceNote": "Ergaa sagalee dhaabi",
+    "seekVoiceNote": "Ergaa sagalee keessatti socho'i",
+    "lastMessageWithDuration": "Ergaa sagalee · {{duration}}",
+    "clearChat": "Haasawa qulqulleessi",
+    "deleteForMe": "Anaaf haqi",
+    "deleteForMeHint": "Ergaa kana ilaalcha keessan keessaa qofa balleessaa.",
+    "deleteForEveryone": "Nama hundaaf haqi",
+    "deleteForEveryoneHint": "Ergaa kanaa fi sagalee isaa nama hundaaf balleessaa.",
+    "clearChatTitle": "Haasawa qulqulleessi",
+    "clearForMe": "Anaaf qulqulleessi",
+    "clearForMeHint": "Ergaawwan kana ilaalcha keessan keessaa qofa dhoksaa.",
+    "clearForEveryone": "Nama hundaaf qulqulleessi",
+    "clearForEveryoneHint": "Ergaawwan kanaa fi sagalee isaanii nama hundaaf haqi.",
+    "notice": {
+      "title": "Waraabuu dura",
+      "intro": "Ergaa sagalee erguu dura iccitii keessan yaadaa.",
+      "voiceIdentifies": "Sagaleen keessan eenyummaa keessan mul'isuu danda'a; barreeffamni garuu sagalee keessaniin isin hin adda baasu.",
+      "textAlwaysWorks": "Sagalee fayyadamuun filannoo keessani. Yeroo hunda barreeffama fayyadamuu dandeessu.",
+      "canDelete": "Ergaa sagalee booda haquu dandeessu.",
+      "useTextInstead": "Barreeffama fayyadami",
+      "continue": "Itti fufi"
+    },
+    "errors": {
+      "permissionDenied": "Hayyamni maayikiroofoonii hin kennamne. Qindaa'ina biraawzarii keessan keessatti hayyamuu ykn barreeffama fayyadamuu dandeessu.",
+      "noMicrophone": "Maayikiroofoonii hin argamne. Barreeffama fayyadamuu dandeessu.",
+      "recordingFailed": "Waraabuun jalqabamuu hin dandeenye. Irra deebi'aa yaalaa ykn barreeffama fayyadamaa.",
+      "uploadFailed": "Ergaa sagalee erguun hin milkoofne. Irra deebi'aa yaalaa, ykn gataa barreeffama fayyadamaa.",
+      "limitReached": "Daangaan waraabuu daqiiqaa 2 ga'eera.",
+      "audioUnavailable": "Ergaan sagalee kun amma hin argamu. Maaloo irra deebi'aa yaalaa.",
+      "unsupported": "Biraawzarii kana keessatti sagalee waraabuun hin deeggaramu. Barreeffama fayyadamuu dandeessu.",
+      "deleteFailed": "Ergaa haquun hin danda'amne. Maaloo irra deebi'aa yaalaa."
+    }
+  },
   "quickExit.brand": "Hawaasa SafeLink",
   "quickExit.community": "Hawaasa",
   "quickExit.communityDescription": "Oduu fi odeeffannoo haaraa hawaasa naannoo keessanii irraa.",
@@ -1060,5 +1260,506 @@
   "quickExit.weather": "Haala qilleensaa",
   "quickExit.weatherDescription": "Tilmaama fi haala qilleensaa naannoo keessanii isa haaraa ilaalaa.",
   "quickExit.whatsHappening": "Maal ta'aa jira",
-  "quickExit.dailyUpdates": "Odeeffannoo haaraa guyyaa guyyaa"
+  "quickExit.dailyUpdates": "Odeeffannoo haaraa guyyaa guyyaa",
+  "auth": {
+    "register": {
+      "chooseTitle": "Herrega SafeLink keessan uumaa",
+      "chooseSubtitle": "Sadarkaa dhuunfummaa isiniif nageenya qabu filadhaa.",
+      "anonymousCardTitle": "Herrega Maqaa-malee",
+      "anonymousCardDescription": "Maqaan, lakkoofsi bilbilaa, imeeyiliin, umriin, saalli ykn teessoon hin funaanamu. Jecha darbii filattu; koodii deebisaa yeroo tokko mul'atu argattu.",
+      "chooseAnonymous": "Maqaa-malee itti fufi",
+      "confidentialCardTitle": "Herrega Iccitii",
+      "confidentialCardDescription": "Deebisa jecha darbiitiif odeeffannoo quunnamtii fi filannoo nageenyaa dabalaa. Gorsitoonni, bulchitoonnii fi gamaaggamtoonni odeeffannoo kana gonkumaa hin argan.",
+      "chooseConfidential": "Herrega iccitii uumi",
+      "alreadyHaveAccount": "Duraan herrega SafeLink qabduu?",
+      "anonymousFormTitle": "Herrega maqaa-malee uumi",
+      "anonymousFormSubtitle": "Odeeffannoon dhuunfaa hin barbaachisu. Jecha darbii cimaa yaadattan filadhaa.",
+      "anonymousHonestWarning": "Hubachiisa barbaachisaa: Imeeyilii ykn bilbila keessan waan hin kuufneef, jecha darbii fi koodii deebisaa lamaanuu yoo dhabdan herregni keessan deebi'uu hin danda'u.",
+      "creating": "Herregni uumamaa jira...",
+      "createAnonymousButton": "Herrega maqaa-malee uumi",
+      "confidentialFormTitle": "Herrega iccitii uumi",
+      "confidentialFormSubtitle": "Odeeffannoon dhuunfaa hundi dirqama miti. Waan qooduu barbaaddan qofa galchaa.",
+      "confidentialPrivacyNote": "Odeeffannoon dhuunfaa keessan addatti eegama. Gorsitoonni, bulchitoonnii fi gamaaggamtoonni lakkoofsa SafeLink keessan qofa argu.",
+      "createConfidentialButton": "Herrega iccitii uumi"
+    },
+    "fields": {
+      "password": "Jecha darbii",
+      "passwordPlaceholder": "Arfiilee 8–72 galchaa",
+      "passwordHint": "Arfiilee 8 hanga 72 fayyadamaa.",
+      "newPassword": "Jecha darbii haaraa",
+      "confirmPassword": "Jecha darbii mirkaneessi",
+      "confirmPasswordPlaceholder": "Jecha darbii keessan irra deebi'aa galchaa"
+    },
+    "confidential": {
+      "name": "Maqaa",
+      "namePlaceholder": "Maqaa ykn maqaa masoo (dirqama miti)",
+      "age": "Umrii",
+      "agePlaceholder": "Dirqama miti",
+      "gender": "Saala",
+      "genderOptions": {
+        "preferNotToSay": "Ibsuu hin barbaadu",
+        "female": "Dubartii",
+        "male": "Dhiira",
+        "nonBinary": "Lamaanuu miti",
+        "other": "Kan biraa"
+      },
+      "email": "Imeeyilii",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Bilbila",
+      "phonePlaceholder": "+251...",
+      "safeContactTitle": "Filannoo quunnamtii nageenyaa",
+      "preferredMethod": "Karaa quunnamtii filatamaa",
+      "methods": {
+        "inAppOnly": "Appii keessatti qofa (gorfama)",
+        "none": "Homaa",
+        "email": "Imeeyilii",
+        "phone": "Bilbila",
+        "sms": "Ergaa gabaabaa (SMS)"
+      },
+      "safeToCall": "Bilbiluun nageenya qaba",
+      "safeToLeaveMessage": "Ergaa dhiisuun nageenya qaba",
+      "doNotContact": "Na hin quunnaminaa"
+    },
+    "recovery": {
+      "oneTimeTitle": "Koodii deebisaa yeroo tokkoo",
+      "oneTimeDescription": "Koodiin deebisaa kun yeroo tokko qofa mul'ata. Jecha darbii yoo dagattan itti fayyadamuuf iddoo nageenya qabutti olkaa'aa.",
+      "copyCode": "Koodii garagalchi",
+      "downloadCode": "Kuusaa buufadhu",
+      "savedCheckbox": "Koodii deebisaa koo iddoo nageenya qabutti olkaa'eera"
+    },
+    "verify": {
+      "title": "Quunnamtii deebisaa mirkaneessi",
+      "subtitle": "Booda deebisa jecha darbiitiif itti fayyadamuuf imeeyilii ykn bilbila keessan amma mirkaneessaa.",
+      "verifiedBadge": "Mirkanaa'eera",
+      "sendCode": "Koodii ergi",
+      "codePlaceholder": "Koodii dijiitii 6",
+      "verifyButton": "Mirkaneessi",
+      "codeSent": "Koodiin mirkaneessaa ergameera.",
+      "sendFailed": "Amma koodii mirkaneessaa erguu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
+      "invalidFormat": "Maaloo koodii mirkaneessaa dijiitii 6 galchaa.",
+      "verifiedSuccess": "Quunnamtiin milkaa'inaan mirkanaa'eera.",
+      "invalidCode": "Koodiin mirkaneessaa dogoggora ykn yeroon isaa darbeera."
+    },
+    "login": {
+      "idLabel": "Lakkoofsa Eenyummaa (ID)",
+      "idPlaceholder": "fkn. SF-2026-8K4P92",
+      "passwordPlaceholder": "Jecha darbii keessan galchaa",
+      "forgotPassword": "Jecha darbii dagattanii?",
+      "loginButton": "Seeni",
+      "createAccount": "Herrega Uumi"
+    },
+    "forgot": {
+      "title": "Jecha darbii haaromsi",
+      "subtitle": "Karaa nageenya qabuun deebisuuf gosa herrega keessanii filadhaa.",
+      "tabs": {
+        "anonymous": "Maqaa-malee",
+        "confidential": "Iccitii",
+        "professional": "Hojjataa"
+      },
+      "recoveryCodeLabel": "Koodii deebisaa",
+      "recoveryCodePlaceholder": "XXXX-XXXX-XXXX-XXXX-XXXX",
+      "recoveryCodeRequired": "Maaloo koodii deebisaa keessan galchaa.",
+      "invalidRecovery": "Lakkoofsi eenyummaa ykn koodiin deebisaa mirkanaa'uu hin dandeenye.",
+      "resetButton": "Jecha darbii jijjiiri",
+      "newRecoveryTitle": "Jechi darbii keessan haaromfameera",
+      "newRecoveryDescription": "Koodiin deebisaa duraanii hin hojjetu. Itti fufuun dura koodii haaraa kana olkaa'aa.",
+      "returnToLogin": "Gara seensaatti deebi'i",
+      "channelLabel": "Karaa quunnamtii deebisaa",
+      "professionalEmail": "Imeeyilii ogummaa galmaa'e",
+      "contactRequired": "Maaloo imeeyilii ykn bilbila mirkanaa'e galchaa.",
+      "genericCodeSent": "Quunnamtiin mirkanaa'e yoo jiraate, koodiin dijiitii 6 ergameera.",
+      "requestFailed": "Gaaffii keessan amma raawwachuu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
+      "sendCode": "Koodii mirkaneessaa ergi",
+      "resetFailed": "Jecha darbii haaromsuu hin dandeenye. Maaloo koodii haaraa gaafadhaa.",
+      "passwordUpdated": "Jechi darbii keessan haaromfameera. Amma seenuu dandeessu."
+    },
+    "reviewer": {
+      "heading": "Daashboordii Gamaaggamaa",
+      "welcome": "Baga nagaan dhuftan, {{name}}",
+      "roleName": "Gamaaggamaa",
+      "comingSoon": "Meeshaaleen gamaaggamaa dhiyootti ni dhufu. Herregnii fi to'annoon seensaa keessan hojii irra jiru.",
+      "accountRoleLabel": "Gahee herregaa",
+      "roles": {
+        "advisor": "Gorsaa",
+        "reviewer": "Gamaaggamaa"
+      },
+      "createdSuccess": "Herregni gamaaggamaa uumamee ragaan seensaa imeeyiliin ergameera.",
+      "createFailed": "Herrega gamaaggamaa uumuun hin danda'amne. Odeeffannoo ilaalaa irra deebi'aa yaalaa."
+    },
+    "errors": {
+      "passwordRequired": "Maaloo jecha darbii galchaa.",
+      "passwordLength": "Jechi darbii arfiilee 8 hanga 72 ta'uu qaba.",
+      "passwordsMismatch": "Jechi darbii wal hin simu.",
+      "invalidAge": "Maaloo umrii sirrii galchaa.",
+      "invalidEmail": "Maaloo imeeyilii sirrii galchaa.",
+      "invalidPhone": "Maaloo lakkoofsa bilbilaa sirrii galchaa.",
+      "contactConflict": "Imeeyiliin ykn lakkoofsi bilbilaa kun duraan itti fayyadamameera.",
+      "rateLimited": "Yaaliin baay'ateera. Maaloo daqiiqaa muraasa eegaa irra deebi'aa yaalaa.",
+      "network": "Amma wal quunnamuun hin danda'amne. Maaloo quunnamtii keessan ilaalaa irra deebi'aa yaalaa.",
+      "checkFields": "Maaloo odeeffannoo galchitan ilaalaa irra deebi'aa yaalaa.",
+      "invalidCredentials": "Lakkoofsi eenyummaa ykn jechi darbii sirrii miti.",
+      "changePasswordFailed": "Jecha darbii haaromsuun hin danda'amne. Maaloo irra deebi'aa yaalaa."
+    }
+  },
+  "report": {
+    "emergencyDisclaimer": "SafeLink tajaajila balaa tasaa miti. Gabaasni asitti ergamu ofumaan poolisii bira hin ga'u ykn deebii balaa tasaa hin mirkaneessu. Balaa hatattamaa keessa yoo jiraattan, haala nageenya qabuun tajaajila balaa tasaa naannoo keessanii qunnamaa.",
+    "nav": {
+      "reportGbv": "Miidhaa Gabaasi"
+    },
+    "dashboard": {
+      "eyebrow": "Gabaasa Iccitii",
+      "title": "Miidhaa Saala Irratti Hundaa'e Gabaasi",
+      "description": "Waan mudate saffisa keessaniin unka dhuunfaa, haasaa ykn xalayaadhaan qooddadhaa. Balaa hatattamaa keessa yoo jiraattan Gargaarsa Hatattamaa battalumatti fayyadamaa.",
+      "urgentButton": "Gargaarsa Hatattamaa",
+      "reportButton": "Miidhaa Gabaasi"
+    },
+    "entry": {
+      "eyebrow": "Gabaasa Nageenya Qabu",
+      "title": "Akkamitti itti fufuu barbaaddu?",
+      "subtitle": "Gaaffilee calallii osoo hin deebisin gargaarsa hatattamaa yoo barbaaddan Gargaarsa Hatattamaa filadhaa, ykn suuta jalqabuuf Gabaasa Idilee filadhaa.",
+      "urgentBadge": "Gargaarsa Battalaa",
+      "urgentTitle": "Gabaasa Hatattamaa",
+      "urgentDescription": "Haala balaa hatattamaa ykn gargaarsa ariifachiisaa barbaaduuf. Gaaffilee calallii malee lakkoofsota gargaarsa balaa tasaa battalumatti argadhaa fi gabaasa gabaabaa ergaa.",
+      "urgentAction": "Gargaarsa Hatattamaa fi Gabaasa Bani",
+      "normalBadge": "Adeemsa Idilee",
+      "normalTitle": "Gabaasa Idilee",
+      "normalDescription": "Haala isaa hubachuuf gaaffilee gabaabaa calalliitiin jalqaba; itti aansuun unka, haasaa kallattii ykn xalayaadhaan itti fufuu dandeessu.",
+      "normalAction": "Gabaasa Idilee Jalqabi",
+      "myReportsTitle": "Duraan gabaasa ergitaniirtuu?",
+      "myReportsDescription": "Haala gabaasa keessanii hordofaa, deebii gamaaggamaa ramadamee dubbisaa ykn odeeffannoo dabalataa dhuunfaatti dabalaa."
+    },
+    "urgent": {
+      "badge": "Deeggarsa Hatattamaa",
+      "title": "Gargaarsa Hatattamaa fi Deeggarsa Balaa Tasaa",
+      "safetyMessage": "Nageenyi keessan dursa qaba. Gaaffii kamiyyuu osoo hin guutin lakkoofsota deeggarsa balaa tasaa armaan gadii battalumatti ilaaluu dandeessu.",
+      "contactsTitle": "Lakkoofsota Balaa Tasaa fi Deeggarsaa",
+      "contactsSubtitle": "Bilbiluun nageenya qaba yoo ta'e, tajaajiloota balaa tasaa mirkanaa'an ykn sarara gargaarsaa armaan gadii qunnamaa.",
+      "formTitle": "Gabaasa Hatattamaa Ergaa",
+      "formSubtitle": "Amma waan nageenya qabu qofa qooddadhaa. Gabaasni hatattamaa kun ID SafeLink keessaniin gara gubbaa tarree gamaaggamtootaatti deema.",
+      "messageLabel": "Akkamitti isin gargaaruu dandeenya ykn maaltu ta'e?",
+      "messagePlaceholder": "Waa'ee haala hatattamaa keessanii ergaa gabaabaa barreessaa...",
+      "locationLabel": "Bakka (dirqama miti)",
+      "locationPlaceholder": "Magaalaa, naannoo ykn mallattoo bakkaa (dirqama miti)",
+      "safeContactLabel": "Karaa nageenya qabu ittiin qunnamamtan (dirqama miti)",
+      "safeContactPlaceholder": "Fkn: Appii keessatti qofa, ykn yeroo nageenya qabu",
+      "submitButton": "Gabaasa Hatattamaa Ergi",
+      "submitting": "Gabaasa hatattamaa ergaa jira...",
+      "validationMessage": "Gamaaggamaan fedhii hatattamaa keessan akka hubatuuf ergaa gabaabaa barreessaa.",
+      "authRequiredTitle": "SafeLink keessatti gabaasa hatattamaa erguu barbaadduu?",
+      "authRequiredDescription": "Lakkoofsonni balaa tasaa armaan olii osoo hin seenin yeroo hunda banaadha. Gabaasa hatattamaa dhuunfaa erguu fi deebii gamaaggamaa argachuuf seenaa ykn eenyummaa dhoksaadhaan herrega uumaa.",
+      "createAnonymous": "Herrega Eenyummaa Dhoksaa Uumi",
+      "loginExisting": "ID SafeLink'tiin Seeni",
+      "publicLink": "Gargaarsa hatattamaa ykn lakkoofsota balaa tasaa barbaadduu?"
+    },
+    "screening": {
+      "eyebrow": "Tarkaanfii 1ffaa / 2 · Calallii Jalqabaa",
+      "title": "Dura gaaffilee sasalphoo muraasa",
+      "subtitle": "Gaaffileen kun haalli keessan ramaddii miidhaa saala irratti hundaa'e (GBV) SafeLink simatu keessa galuu danda'uu isaa ilaaluuf qofa gargaaru. Muuxannoo keessan hin murtessan ykn dhugummaa hin qoratan.",
+      "q1": "Isin ykn nama dhimmi kun ilaallatu irra maaltu gahe?",
+      "q1Options": {
+        "physical": "Miidhaa qaamaa ykn doorsisa",
+        "sexual": "Rakkisa saalaa ykn miidhaa saalaa",
+        "emotional": "Miidhaa miiraa ykn xiinsammuu",
+        "economic": "Miidhaa diinagdee ykn qabeenya namaa to'achuu",
+        "discrimination": "Loogii saala irratti hundaa'e ykn sodaachisuu",
+        "other": "Waan biraa"
+      },
+      "q2": "Gochaan sun kan hin barbaadamne, kan miidhu, kan doorsisu ykn kan to'atu turee?",
+      "q3": "Haalli kun humna, doorsisa, sodaachisuu, balleessaa saalaa ykn aangoo karaa hin taaneen fayyadamuu of keessaa qaba turee?",
+      "q4": "Taateen kun saala, loogii saalaa ykn humna wal hin madaalle waliin wal qabatee turee?",
+      "q5": "Taateen kun nageenya, kabaja, bilisummaa ykn fayyaa nama tokkoo miidheeraa?",
+      "q6": "Waan ta'e gabaabinaan ibsaa (dirqama miti).",
+      "q6Placeholder": "Yoo isinitti tole jechoota keessaniin yaadannoo gabaabaa qooduu dandeessu...",
+      "yes": "Eeyyee",
+      "no": "Lakki",
+      "notSure": "Mirkaneeffachuu hin dandeenye",
+      "validationMissing": "Mee gaaffii 1 hanga 5tti deebii filadhaa.",
+      "evaluating": "Madaalamaa jira...",
+      "submitButton": "Itti Fufi",
+      "needUrgentInstead": "Gaaffii malee gargaarsa hatattamaa barbaadduu? Gargaarsa Hatattamaa banaa",
+      "potentialTitle": "Gabaasa erguuf itti fufuu dandeessu",
+      "potentialBody": "Deebii keessan irratti hundaa'uun haalli kun ramaddii SafeLink gabaasa simatu keessa kan galu fakkaata. Amma akkamitti gabaasa keessan qooduu akka barbaaddan filachuu dandeessu.",
+      "unclearTitle": "Gamaaggamaan namaa gabaasa keessan of eeggannoodhaan ilaaluu danda'a",
+      "unclearBody": "Haalli keessan waan SafeLink deeggaruu danda'u ta'uu mala; wantoonni tokko tokko ifa waan hin taaneef gabaasni keessan gamaaggama namaatiif mallatteeffama. Itti fuftanii gabaasa keessan erguu dandeessu.",
+      "outOfScopeTitle": "Kun kutaa gabaasa GBV SafeLink alatti ta'uu danda'a",
+      "outOfScopeBody": "Deebii keessan irratti hundaa'uun haalli kun ramaddii gabaasa miidhaa saalaa asitti argaman keessa kan galu hin fakkaatu. Dogoggora hin hojjenne—deebii keessan jijjiiruu, gorsaa waliin haasa'uu ykn Gargaarsa Hatattamaa banuu dandeessu.",
+      "gentleDisclaimer": "Hubachiisa: Gaaffileen kun gabaasa keessan karaa sirriin qajeelchuuf qofa tajaajilu. Dhugummaa keessan hin murtessan ykn waan ta'e hin mirkaneessan.",
+      "editAnswers": "Deebi'aatii deebii sirreessaa",
+      "talkToAdvisor": "Haasaa keessatti Gorsaa waliin dubbadhaa",
+      "goToUrgent": "Gargaarsa Hatattamaa Bani",
+      "continueToReport": "Karaa Gabaasaa Filadhaa"
+    },
+    "methods": {
+      "eyebrow": "Tarkaanfii 2ffaa / 2 · Gabaasa Keessan Qooddadhaa",
+      "title": "Akkamitti gabaasuu akka barbaaddan filadhaa",
+      "subtitle": "Filannoo isinitti tolu kamuu filadhaa. Osoo sirnaan hin ergamin dura waan hunda ni ilaaltu.",
+      "humanReviewFlagNotice": "Gamaaggamaan haala keessan dhiyeenyaan akka ilaaluuf gabaasni keessan gamaaggama namaatiif mallatteeffama.",
+      "screeningRequiredTitle": "Mee dura gaaffilee calallii gabaabaa guutaa",
+      "screeningRequiredBody": "Gabaasa idilee jalqabuun dura gaaffilee calallii guutaa—ykn balaa hatattamaa keessa yoo jiraattan kallattiin gara Gargaarsa Hatattamaa deemaa.",
+      "startScreening": "Gaaffilee Calallii Jalqabi",
+      "roleLabel": "Walitti dhufeenya taatee kana waliin qabdan",
+      "tabs": {
+        "form": "Unka Gabaasa Qindaa'e",
+        "formDesc": "Waa'ee waan ta'ee bakkeewwan qajeelfamaa guutaa fi ragaa dirqama hin taane dabalaa.",
+        "chat": "Gabaasa Haasaa Kallattii",
+        "chatDesc": "Erguun dura kuufama haasaa ykn waraabbii sagalee dhuunfaatti qopheessaa.",
+        "letter": "Xalayaa Barreeffamaa",
+        "letterDesc": "Mata duree fi ragaa dirqama hin taane waliin jechoota keessaniin bilisaan barreessaa."
+      }
+    },
+    "roles": {
+      "survivor": "Miidhamtuu / Miidhamaa (ana irra gahe)",
+      "witness": "Ragaa (argeera ykn beeka)",
+      "onBehalf": "Bakka nama biraa bu'uun",
+      "other": "Kan biraa",
+      "otherPlaceholder": "Mee walitti dhufeenya keessan ibsaa..."
+    },
+    "form": {
+      "whatHappened": "Maaltu ta'e?",
+      "whatHappenedPlaceholder": "Hamma isinitti nageenya qabutti waan ta'e ibsaa...",
+      "where": "Eessatti ta'e? (dirqama miti)",
+      "wherePlaceholder": "Bakka, naannoo, bakka hojii ykn haala",
+      "when": "Yoom ta'e? (dirqama miti)",
+      "whenPlaceholder": "Guyyaa ykn yeroo",
+      "whenPrecision": "Sirrummaa guyyaa",
+      "exact": "Guyyaa sirrii",
+      "approximate": "Tilmaamaan",
+      "whoInvolved": "Eenyutu hirmaate? (dirqama miti)",
+      "whoInvolvedPlaceholder": "Gahee, walitti dhufeenya ykn ibsa (dirqama miti)",
+      "additionalDetails": "Bal'ina dabalataa (dirqama miti)",
+      "additionalPlaceholder": "Waan biraa gamaaggamaan akka beeku barbaaddan..."
+    },
+    "evidence": {
+      "title": "Ragaa Dabalataa (Dirqama Miti)",
+      "optionalHint": "Ragaan yeroo hunda dirqama miti. Kan deeggaraman: suuraa, sagalee, viidiyoo, PDF fi sanadoota (tokkoon tokkoon max 10 MB).",
+      "exifNotice": "Eegumsa dhuunfaa: Meetaadaataan suuraa (EXIF, bakka GPS dabalatee) osoo hin kuufamin dura sarvara irratti ofumaan ni haqama.",
+      "addFiles": "Faayiloota dabali",
+      "addFile": "Faayilii dabali",
+      "uploading": "Olkaa'aa jira...",
+      "noneAttached": "Ragaan hin dabalamne.",
+      "metadataRemoved": "Meetaadaataan haqameera",
+      "open": "Nageenyaan bani",
+      "remove": "Balleessi"
+    },
+    "drafts": {
+      "deleteDraft": "Qopheessa haqi",
+      "saving": "Qopheessi dhuunfaatti kuufamaa jira...",
+      "privateAutosave": "Dhuunfaatti akka qopheessaatti kuufameera. Hanga mirkaneessitanitti gamaaggamtoonni hin argan."
+    },
+    "chatDraft": {
+      "title": "Haasaan Gabaasa Qopheessi",
+      "privateNotice": "Ergaawwan fi waraabbiin sagalee asii hanga ilaaltanii erguu mirkaneessitanitti guutummaatti dhuunfaatti turu.",
+      "empty": "Gabaasa keessan qopheessuu jalqabuuf ergaa barreessaa ykn sagalee waraabaa.",
+      "inputPlaceholder": "Kutaa gabaasa keessanii barreessaa..."
+    },
+    "letter": {
+      "heading": "Gabaasa Xalayaa Barreeffamaa",
+      "titleLabel": "Mata duree (dirqama miti)",
+      "titlePlaceholder": "Mata duree xalayaa keessanii (dirqama miti)",
+      "bodyLabel": "Xalayaa keessan",
+      "bodyPlaceholder": "Jechoota keessaniin bilisaan barreessaa..."
+    },
+    "review": {
+      "reviewButton": "Ilaali & Ergi",
+      "title": "Osoo hin ergin dura gabaasa keessan ilaalaa",
+      "subtitle": "Mee bal'ina armaan gadii mirkaneessaa. Gabaasni keessan gamaaggamaatti kan ergamu yoo mirkaneessitan qofa.",
+      "chatMessagesCount": "Ergaa haasaa / waraabbii sagalee {{count}} dabalameera",
+      "backToEdit": "Sirreessuuf deebi'i",
+      "confirmSubmit": "Mirkaneessi & Gabaasa Ergi",
+      "submitting": "Gabaasa ergaa jira..."
+    },
+    "confirmation": {
+      "title": "Gabaasni keessan ergameera",
+      "subtitle": "Gabaasni keessan ID SafeLink keessaniin nageenyaan kuufameera. Gabaasota Koo keessatti haala isaa hordofuuf lakkoofsa wabii keessan qabadhaa.",
+      "urgentTitle": "Gabaasni hatattamaa keessan ergameera",
+      "urgentSubtitle": "Gabaasni hatattamaa keessan gubbaa tarree gamaaggamtootaatti kaa'ameera. Gabaasota Koo keessatti deebii ilaaluu dandeessu.",
+      "referenceNumber": "Lakkoofsa Wabii Gabaasaa",
+      "copyRef": "Wabii garagalchi",
+      "viewReport": "Gabaasa Kana Bani"
+    },
+    "myReports": {
+      "eyebrow": "Seenaa Gabaasa Dhuunfaa",
+      "title": "Gabaasota Koo",
+      "subtitle": "Haala gabaasota keessanii hordofaa, deebii gamaaggamaa ramadamee dubbisaa fi dhuunfaatti deebisaa.",
+      "newReport": "Gabaasa Haaraa",
+      "submittedOn": "Guyyaa ergame {{date}}",
+      "emptyTitle": "Ammatti gabaasa tokko illee hin ergine",
+      "emptyDescription": "Yeroo gabaasa erguu murteessitan, lakkoofsa wabii fi odeeffannoo dhuunfaa waliin asitti mul'ata."
+    },
+    "detail": {
+      "submittedInfo": "Bal'ina Gabaasa Ergamee",
+      "statusHistory": "Seenaa Haala Gabaasaa",
+      "conversationTitle": "Deebii Gamaaggamaa fi Haasaa",
+      "conversationSubtitle": "Ergaawwan asii isinii fi gamaaggamaa ramadame gidduutti dhuunfaatti eegamu.",
+      "referredTo": "Tajaajila itti ergame"
+    },
+    "chat": {
+      "emptyThread": "Ammatti ergaan hin jiru. Odeeffannoon ykn gaaffiin gamaaggamaa asitti mul'ata.",
+      "reviewerLabel": "Gamaaggamaa",
+      "reporterLabel": "Gabaasaa",
+      "reply": "Deebisi",
+      "replyingTo": "Deebii kennamaa jiru",
+      "inputPlaceholder": "Ergaa barreessaa...",
+      "send": "Ergi",
+      "closedNotice": "Gabaasni kun cufameera, ergaa haaraa hin simatu."
+    },
+    "messageKinds": {
+      "message": "Ergaa",
+      "clarificationRequest": "Gaaffii Ibsa Dabalataa",
+      "guidance": "Qajeelfama",
+      "nextAction": "Tarkaanfii Itti Aanu"
+    },
+    "status": {
+      "submitted": "Ergameera",
+      "received": "Fudhatameera",
+      "underReview": "Gamaaggama Irra",
+      "infoRequested": "Odeeffannoon Dabalataa Gaafatame",
+      "referred": "Ergifameera / Qajeelfame",
+      "closed": "Cufameera"
+    },
+    "badges": {
+      "urgent": "Hatattamaa",
+      "needsHumanReview": "Gamaaggama Namaa Barbaada"
+    },
+    "notifications": {
+      "genericAccountUpdate": "Herrega SafeLink keessan keessatti haaromsi jira.",
+      "markRead": "Akka dubbifameetti mallatteessi",
+      "newUpdate": "Haaromsa"
+    },
+    "reviewer": {
+      "refresh": "Haaromsi",
+      "groups": {
+        "new": "Gabaasota Haaraa",
+        "underReview": "Gamaaggama Irra",
+        "waiting": "Deebii Eegaa Jiru",
+        "completed": "Gabaasota Xumuraman"
+      },
+      "incomingQueueTitle": "Gabaasota Haaraa Hin Fudhatamin",
+      "incomingQueueNotice": "Hanga gabaasa fudhattanitti lakkoofsi wabii, hatattamaan ta'uu, guyyaan, gaheen fi mallattoon gamaaggamaa qofa mul'atu.",
+      "noUnclaimed": "Ammatti gabaasni hin fudhatamin hin jiru.",
+      "claimedNewTitle": "Gabaasota Haaraa Fudhattan",
+      "emptyGroup": "Garee kana keessatti gabaasni hin jiru.",
+      "roleLabel": "Gahee gabaasaa",
+      "claimButton": "Gabaasa Fudhadhu",
+      "alreadyClaimed": "Gamaaggamaan biraa duraan gabaasa kana fudhateera.",
+      "safeId": "ID SafeLink Dhoksaa",
+      "screeningSummaryTitle": "Haala Calallii",
+      "screeningNeutralNote": "Calalliin haalli kun ramaddii GBV waliin akkamitti akka wal simu qofa agarsiisa; dhugummaa hin murtessu.",
+      "screeningPotential": "Ramaddii GBV keessa kan galu fakkaata.",
+      "screeningUnclear": "Ifa miti — gamaaggama namaatiif mallatteeffameera.",
+      "chatTitle": "Quunnamtii Dhuunfaa Gabaasaa Waliin",
+      "updateStatusTitle": "Haala Haaromsi",
+      "referralServicePlaceholder": "Maqaa tajaajilaa ykn dhaabbata itti ergamu",
+      "referralNotesPlaceholder": "Yaadannoo ergiinsaa gabaasaaf (dirqama miti)",
+      "statusNotePlaceholder": "Yaadannoo haaromsaa gabaasaatti mul'atu (dirqama miti)...",
+      "saveStatus": "Haala Haaromsaa Olkaa'i",
+      "internalActionsTitle": "Tarkaanfii Fudhatame (Keessoo Qofa)",
+      "internalActionsNotice": "Yaadannoon keessoo gamaaggamaa gabaasaatti gonkumaa hin mul'atu.",
+      "internalActionPlaceholder": "Tarkaanfii keessoo ykn yaadannoo madaallii galmeessaa...",
+      "recordActionButton": "Tarkaanfii Galmeessi",
+      "auditTitle": "Galmee Odiitii Gabaasaa"
+    },
+    "validation": {
+      "specifyRole": "Mee walitti dhufeenya taatee kana waliin qabdan ibsaa.",
+      "whatHappened": "Osoo hin ilaalin dura mee waan ta'e ibsaa.",
+      "chatEmpty": "Osoo hin ilaalin dura mee yoo xiqqaate ergaa tokko ykn sagalee dabalaa.",
+      "letterEmpty": "Osoo hin ilaalin dura mee xalayaa keessan barreessaa."
+    },
+    "errors": {
+      "submitFailed": "Ammatti gabaasa keessan erguu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "screeningFailed": "Ammatti deebii calallii keessanii adeemsisuu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "draftSaveFailed": "Qopheessa keessan ammatti olkaa'uu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "draftDeleteFailed": "Qopheessa haquu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "evidenceUploadFailed": "Faayila sana olkaa'uu hin dandeenye. Gosa fi hanga faayilaa (max 10 MB) mirkaneessaa.",
+      "evidenceRemoveFailed": "Ragaa sana balleessuu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "openEvidenceFailed": "Ragaa kana ammatti banuu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "loadReportsFailed": "Gabaasota keessan ammatti fe'uu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "loadDetailFailed": "Gabaasa kana ammatti fe'uu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "sendMessageFailed": "Ergaan keessan hin ergamne. Mee irra deebi'aa yaalaa.",
+      "loadReviewerQueueFailed": "Tarree gamaaggamaa fe'uu hin dandeenye. Mee haaromsaa.",
+      "claimFailed": "Gabaasa kana fudhachuu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "statusUpdateFailed": "Haala gabaasaa haaromsuu hin dandeenye. Mee irra deebi'aa yaalaa.",
+      "recordActionFailed": "Yaadannoo tarkaanfii galmeessuu hin dandeenye. Mee irra deebi'aa yaalaa."
+    }
+  },
+  "rag": {
+    "eyebrow": "Deeggarsaa fi Qajeelfama AI",
+    "title": "Gargaaraa Deeggarsa AI SafeLink",
+    "subtitle": "Afaan keessaniin barreeffamaan ykn sagaleedhaan gaafadhaa. Galmeewwan SafeLink mirkanaa'an sakatta'ee gorsaa namaa isiniif malu isin gorsa — ogeessa namaa hin bakka bu'u.",
+    "disclaimerBanner": "Gargaaraa AI (gorsaa namaa miti). Haasawawwan SafePath keessatti icciitii'amanii kuufamu; TLSn gara Addis AI ergamu (end-to-end encrypted miti). Ogeessota Seeraa, Xiinsammuu ykn Yaalaa hin bakka bu'u.",
+    "autoDetect": "Afaan ofumaan adda baasi",
+    "preferredLanguageLabel": "Afaan deebii",
+    "inputPlaceholder": "Waan isin mudate ibsaa ykn gaaffii keessan nageenyaan gaafadhaa...",
+    "send": "Ergi",
+    "sending": "Xiinxalaa jira...",
+    "newConversation": "Mata duree haaraa",
+    "voiceButton": "Sagalee waraabi",
+    "stopRecording": "Dhaabi",
+    "transcribing": "Sagalee gara barreeffamaatti jijjiiraa jira...",
+    "reviewTranscriptTitle": "Erguu keessan dura barreeffama gulaalaa",
+    "reviewTranscriptHint": "Gara SafeLink AI erguu keessan dura jechoota keessan mirkaneeffadhaa.",
+    "useTranscript": "Barreeffama kana fayyadami",
+    "discardTranscript": "Haqi",
+    "voiceCapabilityNote": "Dandeettii sagalee {{language}}f: {{note}}",
+    "readAloud": "Sagaleedhaan dubbisi",
+    "stopReading": "Sagalee dhaabi",
+    "ttsUnavailable": "Afaan kanaaf sagaleen dubbisuun braawzarii kanarratti hin argamu.",
+    "sourcesTitle": "Maddoota SafeLink Mirkanaa'an",
+    "recommendationsHeading": "Waan qooddan irratti hundaa'uun, gorsitoonni kun isin deeggaruu danda'u.",
+    "recommendationsSubheading": "Yoom akka wal qunnamtan isintu murteessa. Hayyama keessan malee homtuu hin qoodamu.",
+    "viewAllAdvisors": "Gorsitoota sadanuu ilaali",
+    "hideAllAdvisors": "Kan gorfaman qofa agarsiisi",
+    "allAdvisorsTitle": "Gorsitoota namaa SafeLink sadanuu",
+    "connectButton": "Gorsaa kana waliin wal qunnami",
+    "availability": {
+      "available": "Amma argama",
+      "active_outside_hours": "Socho'aa (sa'aatii idilee ala)",
+      "unavailable": "Amma toora irra hin jiru"
+    },
+    "categories": {
+      "legal": "Gorsaa Seeraa",
+      "psychological": "Gorsaa Xiinsammuu",
+      "medical": "Gorsaa Yaalaa"
+    },
+    "urgentBannerTitle": "Hubachiisa Nageenyaa Hatattamaa",
+    "urgentBannerBody": "Yoo amma balaa qaamaa hatattamaa keessa jirtan, yoo danda'ame gara bakka nageenya qabuu deemaa tajaajila hatattamaa naannoo keessanii ykn nama amantan qunnamaa. SafeLink ofumaan tajaajila hatattamaa hin qunnamne.",
+    "insufficientDocsBadge": "Galmeen mirkanaa'e murtaa'aan argame",
+    "clarificationBadge": "Gaaffii ifa godhu",
+    "emptyStateTitle": "Saffisa keessaniin dhuunfaatti jalqabaa",
+    "emptyStateBody": "Ingiliffa, Amaariffa, Afaan Oromoo ykn Tigriffaan gargaarsa barbaaddan qoodaa.",
+    "returnToRag": "Gara Deeggarsa AI deebi'i",
+    "sharedContextBanner": "Hayyama keessaniin Deeggarsa AI irraa qoodame",
+    "historyButton": "Seenaa",
+    "historyTitle": "Seenaa Haasawa Iccitii'ame",
+    "historyEmpty": "Haasawawwan deeggarsa AI kuufaman ammaaf hin jiran.",
+    "untitledConversation": "Haasawa deeggarsa dhuunfaa",
+    "messagesCountLabel": "ergaawwan",
+    "deleteConversation": "Haasawa haqi",
+    "deleteConversationConfirm": "Dhaabbataatti haqi",
+    "deleting": "Haqaa jira...",
+    "deleteMessageModal": {
+      "title": "Ergaa kana haquu?",
+      "body": "Ergaan kun SafePath irraa dhaabbataatti ni haqama. Gochi kun deebi'uu hin danda'u."
+    },
+    "deleteConversationModal": {
+      "title": "Haasawa kana dhaabbataatti haquu?",
+      "body": "Kunis haasawa guutuu, ergaawwan hunda fi cuunfaawwan walqabatan SafePath irraa dhaabbataatti ni haqa. Gochi kun deebi'uu hin danda'u. Hubachiisa: daataa SafePath haquun gaaffiiwwan Addis AI tiin duraan hojjetaman hin haqu."
+    },
+    "consentModal": {
+      "title": "{{advisor}} waliin wal qunnamaa",
+      "subtitle": "Dhuunfummaan keessan dursa qaba. Wal qunnamuu dura haasawa AI irraa maal qooduu akka barbaaddan filadhaa.",
+      "scopeNoneTitle": "Haaraa jalqabi (homaa hin qoodin)",
+      "scopeNoneDesc": "Gorsaa kana waliin haasawa dhuunfaa duwwaa bani.",
+      "scopeSummaryTitle": "Cuunfaa gulaalamuu danda'u qoodi (kan gorfamu)",
+      "scopeSummaryDesc": "Cuunfaa armaan gadii ilaalaa gulaalaa. Barreeffama kana qofatu qoodama.",
+      "scopeSelectedTitle": "Ergaawwan filataman + cuunfaa qoodi",
+      "scopeSelectedDesc": "Ergaawwan haasawa AI keessaa gorsaa waliin qoodamu filadhu.",
+      "summaryLabel": "Cuunfaa qoodamu (gulaaluu dandeessu)",
+      "consentCheckbox": "Gorsaa namaa kana waliin wal qunnamuu fi odeeffannoo armaan olitti filatame qofa qooduuf nan hayyama.",
+      "confirmButton": "Hayyamee wal qunnami",
+      "connecting": "Wal qunnamsiisaa jira...",
+      "cancel": "Dhiisi",
+      "errorMissingConsent": "Maaloo wal qunnamuu dura hayyama keessan mirkaneessaa."
+    }
+  }
 }
