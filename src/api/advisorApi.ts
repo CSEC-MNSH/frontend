@@ -18,6 +18,11 @@ function authFetch(url: string, init: RequestInit = {}) {
   });
 }
 
+async function userCsrfHeaders(): Promise<Record<string, string>> {
+  if (getAuthToken()) return {};
+  return { "X-CSRF-Token": await getSessionCsrfToken() };
+}
+
 async function handle<T>(res: Response): Promise<T> {
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -30,14 +35,12 @@ export async function requestAdvisor(
   _sessionId: string,
   advisorType: AdvisorType,
 ): Promise<Conversation> {
-  const csrfToken = await getSessionCsrfToken();
-  const result = await fetch(`${API_URL}/advisor/request`, {
-  return authFetch(`${BASE_URL}/request`, {
+  const csrfHeaders = await userCsrfHeaders();
+  const result = await authFetch(`${API_URL}/advisor/request`, {
     method: "POST",
-    credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      "X-CSRF-Token": csrfToken,
+      ...csrfHeaders,
     },
     body: JSON.stringify({ advisor_type: advisorType }),
   });
@@ -45,23 +48,18 @@ export async function requestAdvisor(
 }
 
 export async function getConversation(id: string): Promise<Conversation> {
-  const result = await fetch(`${API_URL}/conversations/${encodeURIComponent(id)}`, {
-    credentials: "include",
-  });
+  const result = await authFetch(
+    `${API_URL}/conversations/${encodeURIComponent(id)}`,
+  );
   const body = await handle<{ conversation: Conversation }>(result);
   return body.conversation;
-export function getConversation(id: string): Promise<Conversation> {
-  return authFetch(`${BASE_URL}/conversation/${id}`).then(handle<Conversation>);
 }
 
 export async function getConversationsForSession(
   sessionId: string,
 ): Promise<Conversation[]> {
-  const result = await fetch(
+  const result = await authFetch(
     `${API_URL}/advisor/conversations?session_id=${encodeURIComponent(sessionId)}`,
-    { credentials: "include" },
-  return authFetch(`${BASE_URL}/conversations?session_id=${sessionId}`).then(
-    handle<Conversation[]>
   );
   return handle<Conversation[]>(result);
 }
@@ -72,26 +70,20 @@ export async function sendMessage(
   text: string,
   urgent?: boolean,
 ): Promise<Conversation> {
-  const csrfToken = await getSessionCsrfToken();
-  const result = await fetch(
+  const csrfHeaders = await userCsrfHeaders();
+  const result = await authFetch(
     `${API_URL}/conversations/${encodeURIComponent(conversationId)}/message`,
     {
       method: "POST",
-      credentials: "include",
       headers: {
         "Content-Type": "application/json",
-        "X-CSRF-Token": csrfToken,
+        ...csrfHeaders,
       },
       body: JSON.stringify({ text, urgent }),
     },
   );
   const body = await handle<{ conversation: Conversation }>(result);
   return body.conversation;
-  return authFetch(`${BASE_URL}/conversation/${conversationId}/message`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ sender, text, urgent }),
-  }).then(handle<Conversation>);
 }
 
 export async function editMessage(
@@ -99,16 +91,12 @@ export async function editMessage(
   index: number,
   text: string,
 ): Promise<Conversation> {
-  const token = localStorage.getItem("advisor_token");
-  if (!token) throw new Error("Advisor authentication is required.");
-
-  const result = await fetch(
+  const result = await authFetch(
     `${API_URL}/advisor/conversation/${encodeURIComponent(conversationId)}/message/${index}`,
     {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({ text }),
     },
@@ -119,46 +107,23 @@ export async function editMessage(
 export async function clearConversation(
   conversationId: string,
 ): Promise<Conversation> {
-  const token = localStorage.getItem("advisor_token");
-  if (!token) throw new Error("Advisor authentication is required.");
-
-  const result = await fetch(
+  const result = await authFetch(
     `${API_URL}/advisor/conversation/${encodeURIComponent(conversationId)}/clear`,
     {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
     },
   );
   return handle<Conversation>(result);
-  return authFetch(`${BASE_URL}/conversation/${conversationId}/message/${index}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text }),
-  }).then(handle<Conversation>);
-}
-
-export function clearConversation(conversationId: string): Promise<Conversation> {
-  return authFetch(`${BASE_URL}/conversation/${conversationId}/clear`, {
-    method: "POST",
-  }).then(handle<Conversation>);
 }
 
 export async function deleteConversation(
   conversationId: string,
 ): Promise<{ status: string }> {
-  const token = localStorage.getItem("advisor_token");
-  if (!token) throw new Error("Advisor authentication is required.");
-
-  const result = await fetch(
+  const result = await authFetch(
     `${API_URL}/advisor/conversation/${encodeURIComponent(conversationId)}`,
     {
       method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
     },
   );
   return handle<{ status: string }>(result);
-}
-  return authFetch(`${BASE_URL}/conversation/${conversationId}`, {
-    method: "DELETE",
-  }).then(handle<{ status: string }>);
 }

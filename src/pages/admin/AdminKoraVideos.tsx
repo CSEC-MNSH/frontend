@@ -69,7 +69,7 @@ export default function AdminKoraVideos() {
     const token = localStorage.getItem("adminToken");
     if (!token || videos.length === 0) return;
 
-    void Promise.all(
+    void Promise.allSettled(
       videos.filter((video) => !video.deletion_pending).map(async (video) => {
         const blob = await getAdminKoraVideoPreview(token, video.previewUrl);
         const url = URL.createObjectURL(blob);
@@ -80,19 +80,16 @@ export default function AdminKoraVideos() {
         objectUrls.push(url);
         return [video.id, url] as const;
       }),
-    )
-      .then((entries) => {
-        if (active) setPreviews(Object.fromEntries(entries));
-      })
-      .catch((previewError: unknown) => {
-        if (active) {
-          setError(
-            previewError instanceof Error
-              ? previewError.message
-              : "Failed to load video previews.",
-          );
-        }
-      });
+    ).then((results) => {
+      if (!active) return;
+      const entries = results
+        .filter(
+          (result): result is PromiseFulfilledResult<readonly [string, string]> =>
+            result.status === "fulfilled" && Boolean(result.value[1]),
+        )
+        .map((result) => result.value);
+      setPreviews(Object.fromEntries(entries));
+    });
 
     return () => {
       active = false;

@@ -135,7 +135,7 @@
     "logoAlt": "የSafeLink አርማ",
     "openNavigation": "ዳሰሳን ክፈት",
     "reportInjustice": "ኢፍትሐዊነትን ሪፖርት አድርግ",
-    "justiceAccountability": "ፍትሕ እና ተጠያቂነት"
+    "justiceAccountability": "ፍትሕ እና ተጠያቂነት",
     "aiSupport": "የAI ድጋፍ"
   },
   "dashboard": {
@@ -860,7 +860,7 @@
       "advisors": "አማካሪዎች",
       "messages": "መልዕክቶች",
       "civicReports": "የሲቪክ ሪፖርቶች",
-      "justiceEntries": "የፍትሕ መዝገቦች"
+      "justiceEntries": "የፍትሕ መዝገቦች",
       "createReviewer": "ገምጋሚ ፍጠር",
       "reviewers": "ገምጋሚዎች",
       "ragDocuments": "የRAG እውቀት መሠረት"
@@ -1423,8 +1423,7 @@
       "translating": "በመተርጎም ላይ...",
       "unavailable": "ትርጉም አሁን አይገኝም። ዋናው ጽሑፍ እየታየ ነው።"
     }
-  }
-}
+  },
   "auth": {
     "register": {
       "chooseTitle": "የSafeLink መለያዎን ይፍጠሩ",

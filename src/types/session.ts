@@ -1,4 +1,3 @@
-export type Language = "am" | "om" | "en" | "ti";
 export type Language = "am" | "om" | "ti" | "en";
 
 export interface Session {

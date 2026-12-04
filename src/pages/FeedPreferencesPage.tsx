@@ -126,7 +126,7 @@ function FeedPreferencesPage() {
     }
   };
 
-  const canSave = isValidActionSequence(sequence);
+  const canSave: boolean = isValidActionSequence(sequence);
 
   return (
     <main className="min-h-screen bg-[#FAFBF7] px-4 py-10 text-[#173B28]">

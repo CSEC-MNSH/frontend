@@ -1,5 +1,7 @@
 import { getSessionCsrfToken } from "./sessionApi";
 import { API_ROOT } from "./apiConfig";
+import { getAuthToken } from "../services/auth";
+import type { AudioMetadata } from "./voiceAudioApi";
 
 const API_URL = API_ROOT;
 
@@ -11,13 +13,19 @@ const getAdvisorHeaders = (): Record<string, string> => {
   return { Authorization: `Bearer ${token}` };
 };
 
-const userHeaders = async (): Promise<Record<string, string>> => ({
-  "Content-Type": "application/json",
-  "X-CSRF-Token": await getSessionCsrfToken(),
-});
-import type { AudioMetadata } from "./voiceAudioApi";
-
-const API_URL = "http://localhost:5000/api";
+const userHeaders = async (): Promise<Record<string, string>> => {
+  const token = getAuthToken();
+  if (token) {
+    return {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    };
+  }
+  return {
+    "Content-Type": "application/json",
+    "X-CSRF-Token": await getSessionCsrfToken(),
+  };
+};
 
 export type AdvisorType =
   | "medical"
@@ -246,7 +254,6 @@ export async function editMessage(
 
 export async function deleteMessage(
   conversationId: string,
-  messageId: string
   messageId: string,
   sender: "user" | "advisor",
   deleteType: "me" | "everyone" = "everyone",
@@ -256,6 +263,7 @@ export async function deleteMessage(
     `${API_URL}/conversations/${conversationId}/message/${messageId}`,
     {
       method: "DELETE",
+      credentials: "include",
       headers: {
         ...getAdvisorHeaders(),
         "Content-Type": "application/json",
@@ -278,7 +286,6 @@ export async function deleteMessage(
 
 export async function clearConversationMessages(
   conversationId: string,
-  messageIds: string[]
   deleteType: "me" | "everyone" = "everyone",
 ): Promise<Conversation> {
   const token = localStorage.getItem("advisor_token");
@@ -286,6 +293,7 @@ export async function clearConversationMessages(
     `${API_URL}/conversations/${conversationId}/messages`,
     {
       method: "DELETE",
+      credentials: "include",
       headers: {
         ...getAdvisorHeaders(),
         "Content-Type": "application/json",
@@ -401,9 +409,9 @@ export async function deleteConversationForAdvisor(
     `${API_URL}/conversations/${conversationId}/advisor`,
     {
       method: "DELETE",
-      headers: getAdvisorHeaders(),
+      credentials: "include",
       headers: {
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...getAdvisorHeaders(),
       },
     }
   );

@@ -53,7 +53,6 @@
     "en": "English",
     "am": "Amharic",
     "om": "Afaan Oromo",
-    "ti": "Tigrinya"
     "ti": "Tigrigna"
   },
   "landing": {
@@ -169,7 +168,7 @@
     "logoAlt": "SafeLink logo",
     "openNavigation": "Open navigation",
     "reportInjustice": "Report Injustice",
-    "justiceAccountability": "Justice & Accountability"
+    "justiceAccountability": "Justice & Accountability",
     "aiSupport": "AI Support"
   },
   "dashboard": {
@@ -861,7 +860,7 @@
       "advisors": "Advisors",
       "messages": "Messages",
       "civicReports": "Civic Reports",
-      "justiceEntries": "Justice Entries"
+      "justiceEntries": "Justice Entries",
       "createReviewer": "Create reviewer",
       "reviewers": "Reviewers",
       "ragDocuments": "RAG Knowledge Base"
@@ -1424,8 +1423,7 @@
       "translating": "Translating...",
       "unavailable": "Translation unavailable right now. Showing original text."
     }
-  }
-}
+  },
   "auth": {
     "register": {
       "chooseTitle": "Create your SafeLink account",

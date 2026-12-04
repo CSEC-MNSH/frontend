@@ -16,11 +16,12 @@ const getSocketAuth = () => {
       token: localStorage.getItem("advisor_token") || "",
     };
   }
-  return {};
+  const token = getAuthToken();
+  return token ? { token } : {};
 };
 
 const socket = io(SOCKET_BASE_URL, {
-  autoConnect: false,
+  autoConnect: true,
   transports: ["websocket", "polling"],
   withCredentials: true,
   auth: (callback) => callback(getSocketAuth()),
@@ -31,15 +32,6 @@ export const connectSocket = () => {
   if (socket.connected) socket.disconnect();
   socket.connect();
 };
-const socket = io(SOCKET_URL, {
-  autoConnect: true,
-  withCredentials: true,
-  transports: ["websocket", "polling"],
-  auth: (cb) => {
-    const token = getAuthToken();
-    cb(token ? { token } : {});
-  },
-});
 
 export function disconnectSocket(): void {
   if (socket.connected || socket.active) {

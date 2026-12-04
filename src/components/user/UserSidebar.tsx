@@ -2,13 +2,11 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   BookOpen,
-  LayoutDashboard,
-  MessageCircle,
-  Scale,
   Bot,
   FileCheck2,
   LayoutDashboard,
   MessageCircle,
+  Scale,
   ShieldAlert,
   User,
   X,

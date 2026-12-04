@@ -20,7 +20,6 @@
     "en": "Ingiliffa",
     "am": "Amaaraa",
     "om": "Afaan Oromoo",
-    "ti": "Afaan Tigiree"
     "ti": "Tigriffa"
   },
   "landing": {
@@ -136,7 +135,7 @@
     "logoAlt": "Asxaa SafeLink",
     "openNavigation": "Navigeeshinii bani",
     "reportInjustice": "Jal'ina Gabaasi",
-    "justiceAccountability": "Haqaa fi Itti Gaafatamummaa"
+    "justiceAccountability": "Haqaa fi Itti Gaafatamummaa",
     "aiSupport": "Deeggarsa AI"
   },
   "dashboard": {
@@ -861,7 +860,7 @@
       "advisors": "Gorsitoota",
       "messages": "Ergaawwan",
       "civicReports": "Gabaasawwan Siiviikii",
-      "justiceEntries": "Galmeewwan Haqaa"
+      "justiceEntries": "Galmeewwan Haqaa",
       "createReviewer": "Gamaaggamaa Uumi",
       "reviewers": "Gamaaggamtoota",
       "ragDocuments": "Kuusaa Beekumsaa RAG"
@@ -1424,8 +1423,7 @@
       "translating": "Hiikaa jira...",
       "unavailable": "Hiikni amma hin argamu. Barreeffamni jalqabaa mul'ataa jira."
     }
-  }
-}
+  },
   "auth": {
     "register": {
       "chooseTitle": "Herrega SafeLink keessan uumaa",

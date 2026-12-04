@@ -1,11 +1,4 @@
 {
-  "language": {
-    "select": "ቋንቋ ምረጽ",
-    "en": "English",
-    "am": "አማርኛ",
-    "om": "Afaan Oromoo",
-    "ti": "ትግርኛ"
-  },
   "dictation": {
     "start": "ብድምጺ ጽሓፍ",
     "stop": "ድምጺ ደው ኣብል",
@@ -160,17 +153,6 @@
       "unavailable": "ትርጉም ሕጂ ኣይርከብን። ዋና ጽሑፍ ይረአ ኣሎ።"
     }
   },
-  "common": {
-    "reportInjustice": "ዘይፍትሓውነት ጸብጽብ",
-    "justiceAccountability": "ፍትሕን ተሓታትነትን"
-  },
-  "admin": {
-    "navigation": {
-      "civicReports": "ሲቪካዊ ጸብጻባት",
-      "justiceEntries": "መዝገባት ፍትሒ"
-    }
-  }
-}
   "privateSafeSupportive": "ግላዊ • ውሑስ • ደጋፊ",
   "youreNotAlone": "ብሕትኹም ኣይኮንኩምን። SafeLink ኣብዚ ኣሎ።",
   "landingDescription": "እትደልዩዎ ደገፍን ኣገልግሎትን ብግላዊ መንገዲ ንምርካብ።",
@@ -335,6 +317,8 @@
     "dashboardNavigation": "Dashboard navigation",
     "logoAlt": "SafeLink logo",
     "openNavigation": "Open navigation",
+    "reportInjustice": "ዘይፍትሓውነት ጸብጽብ",
+    "justiceAccountability": "ፍትሕን ተሓታትነትን",
     "aiSupport": "AI ደገፍ"
   },
   "dashboard": {
@@ -1024,6 +1008,8 @@
       "createAdvisor": "Create advisor",
       "advisors": "Advisors",
       "messages": "Messages",
+      "civicReports": "ሲቪካዊ ጸብጻባት",
+      "justiceEntries": "መዝገባት ፍትሒ",
       "ragDocuments": "መሰረት ፍልጠት RAG"
     },
     "placeholders": {

@@ -1,4 +1,6 @@
-const DEFAULT_API_BASE_URL = "https://backend-tncs.onrender.com";
+const DEFAULT_API_BASE_URL = import.meta.env.DEV
+  ? "http://localhost:5000"
+  : "https://backend-tncs.onrender.com";
 
 export const API_BASE_URL = (
   import.meta.env.VITE_API_URL || DEFAULT_API_BASE_URL

@@ -772,7 +772,6 @@ export default function AdvisorPage() {
 
       const updated = await deleteMessage(
         selectedConversation.conversation_id,
-        currentMessage.message_id,
         deleteMessageTarget.message_id,
         "advisor",
         deleteType,
@@ -855,6 +854,7 @@ export default function AdvisorPage() {
       const updated = await deleteSelectedMessages(
         selectedConversation.conversation_id,
         selectedMessageIds,
+        "advisor",
       );
 
       setSelectedConversation(updated);

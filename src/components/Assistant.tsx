@@ -6,26 +6,11 @@ import { requestAdvisor } from "../api/conversationApi";
 import { useLanguage, type Language } from "../context/LanguageContext";
 import { getSafelinkId, getSavedLanguage } from "../services/session";
 
-// Select the Voxide public key based on the saved language.
-const language = getSavedLanguage();
-
-const publicKey =
-  language === "am"
-    ? import.meta.env.VITE_VOXIDE_PUBLIC_KEY_AM
-    : language === "om"
-      ? import.meta.env.VITE_VOXIDE_PUBLIC_KEY_OM
-      : language === "en"
-        ? import.meta.env.VITE_VOXIDE_PUBLIC_KEY_EN
-        : import.meta.env.VITE_VOXIDE_PUBLIC_KEY_DEFAULT;
-
-if (!publicKey) {
-  console.error(
-    `[Assistant] Voxide public key is not configured for language: ${language}.`,
-  );
 const languageToKey = {
   en: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_EN,
   am: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_AM,
   om: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_OM,
+  ti: import.meta.env.VITE_VOXIDE_PUBLIC_KEY_TI,
 } satisfies Record<Language, string | undefined>;
 
 const initialLanguage = getSavedLanguage();
@@ -82,63 +67,6 @@ ai
     {
       push: navigateTo,
     },
-    dangerous: false,
-    handler: async (args) => {
-      const requestedAdvisorType = args.advisorType;
-
-      if (
-        typeof requestedAdvisorType !== "string" ||
-        !advisorTypes.includes(requestedAdvisorType as AdvisorType)
-      ) {
-        throw new Error("Unsupported advisor type.");
-      }
-
-      const advisorType = requestedAdvisorType as AdvisorType;
-      const sessionId = getSafelinkId();
-
-      if (!sessionId) {
-        navigateTo?.("/create");
-        return {
-          status: "session_required",
-          message:
-            "The user needs to create or continue a SafeLink session first.",
-        };
-      }
-
-      const conversations = await getUserConversations(sessionId);
-
-      const existingConversation = conversations.find(
-        (conversation) => conversation.advisor_type === advisorType,
-      );
-
-      if (!existingConversation) {
-        await requestAdvisor(advisorType);
-      }
-
-      localStorage.setItem("safelink_selected_advisor", advisorType);
-
-      localStorage.setItem(
-        `safelink_selected_advisor_${sessionId}`,
-        advisorType,
-      );
-
-      navigateTo?.("/user/dashboard/chat");
-
-      return {
-        status: existingConversation ? "opened" : "started",
-        advisorType,
-      };
-    },
-  },
-
-  goToAwareness: {
-    description:
-      "Open SafeLink's awareness and education section, where the user can read safety and support information.",
-    params: {},
-    dangerous: false,
-    handler: (): { status: string } => {
-      navigateTo?.("/awareness");
-      return { status: "opened" };
     routes,
   )
   .enableMultilingual({
@@ -152,14 +80,24 @@ ai
     advisorSignedIn: Boolean(localStorage.getItem("advisor_token")),
   }))
   .register({
+    goToAwareness: {
+      description:
+        "Open SafeLink's awareness and education section, where the user can read safety and support information.",
+      params: {},
+      dangerous: false,
+      handler: (): { status: string } => {
+        navigateTo("/awareness");
+        return { status: "opened" };
+      },
+    },
     requestAdvisorSupport: {
       description:
-        "Connect the user with a SafeLink medical, legal, psychological, or general support advisor. Ask for confirmation before submitting the request.",
+        "Connect the user with a SafeLink medical, legal, or psychological support advisor. Ask for confirmation before submitting the request.",
       params: {
         advisorType: {
           type: "string",
           required: true,
-          enum: ["medical", "legal", "psychological", "general"],
+          enum: ["medical", "legal", "psychological"],
         },
       },
       dangerous: true,
@@ -175,16 +113,12 @@ ai
         if (
           advisorType !== "medical" &&
           advisorType !== "legal" &&
-          advisorType !== "psychological" &&
-          advisorType !== "general"
+          advisorType !== "psychological"
         ) {
           return { status: "error", message: "Choose a valid advisor type." };
         }
 
-        const conversation = await requestAdvisor(
-          sessionId,
-          advisorType,
-        );
+        const conversation = await requestAdvisor(advisorType);
         navigateTo("/user/dashboard/chat");
         return {
           status: "success",
@@ -263,16 +197,7 @@ ai
     },
   });
 
-  return {
-    currentRoute: window.location.pathname,
-    preferredLanguage: getSavedLanguage(),
-    hasSession: Boolean(sessionId),
-  };
-});
-
 export function Assistant() {
-  const navigate = useNavigate();
-export default function Assistant() {
   const location = useLocation();
   const navigate = useNavigate();
   const { language, setLanguage } = useLanguage();
@@ -289,3 +214,5 @@ export default function Assistant() {
 
   return <VoxideWidget client={ai} />;
 }
+
+export default Assistant;
