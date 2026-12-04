@@ -1,7 +1,8 @@
 import axios from "axios";
 import type { Conversation, Message } from "./conversationApi";
+import { API_ROOT } from "./apiConfig";
 
-const API_URL = "https://backend-tncs.onrender.com/api/conversations";
+const API_URL = `${API_ROOT}/conversations`;
 
 interface ConversationsResponse {
   success: boolean;
@@ -14,6 +15,9 @@ interface ConversationResponse {
 
 const getAdvisorHeaders = () => {
   const token = localStorage.getItem("advisor_token");
+  if (!token) {
+    throw new Error("Advisor authentication is required.");
+  }
 
   return {
     Authorization: `Bearer ${token}`,
@@ -51,7 +55,6 @@ export const sendAdvisorMessage = async (
   const response = await axios.post<ConversationResponse>(
     `${API_URL}/${conversationId}/message`,
     {
-      sender: "advisor",
       text,
     },
     {

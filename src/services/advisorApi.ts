@@ -1,6 +1,7 @@
 import axios from "axios";
+import { API_ROOT } from "../api/apiConfig";
 
-const API_URL = "https://backend-tncs.onrender.com/api/advisors";
+const API_URL = `${API_ROOT}/advisors`;
 
 export interface Advisor {
   advisor_id: string;

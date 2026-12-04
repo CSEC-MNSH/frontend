@@ -4,6 +4,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { MoreVertical, X, MessageCircle, Eye, Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { API_ROOT } from "../../api/apiConfig";
 
 interface Advisor {
   _id?: string;
@@ -42,7 +43,7 @@ export default function Advisors() {
 
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
-  const API_URL = "https://backend-tncs.onrender.com/api";
+  const API_URL = API_ROOT;
 
   const fetchAdvisors = async () => {
     try {

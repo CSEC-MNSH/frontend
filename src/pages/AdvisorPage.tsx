@@ -338,7 +338,7 @@ export default function AdvisorPage() {
 
     const markSeen = async () => {
       try {
-        await markMessagesSeen(selectedConversation.conversation_id, "advisor");
+        await markMessagesSeen(selectedConversation.conversation_id);
       } catch (error) {
         console.error("Failed to mark messages as seen:", error);
       }
@@ -744,7 +744,6 @@ export default function AdvisorPage() {
         selectedConversation.conversation_id,
         editingMessageId,
         editingText.trim(),
-        "advisor",
       );
 
       setSelectedConversation(updated);
@@ -773,6 +772,7 @@ export default function AdvisorPage() {
 
       const updated = await deleteMessage(
         selectedConversation.conversation_id,
+        currentMessage.message_id,
         deleteMessageTarget.message_id,
         "advisor",
         deleteType,
@@ -855,7 +855,6 @@ export default function AdvisorPage() {
       const updated = await deleteSelectedMessages(
         selectedConversation.conversation_id,
         selectedMessageIds,
-        "advisor",
       );
 
       setSelectedConversation(updated);

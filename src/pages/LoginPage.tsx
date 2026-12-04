@@ -1,6 +1,30 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { loginSession } from "../api/sessionApi";
+import { loginAdvisor } from "../api/advisorAuthApi";
+import { API_ROOT } from "../api/apiConfig";
+
+interface AdminLoginResponse {
+  message?: string;
+  token?: string;
+  accessToken?: string;
+  admin?: {
+    admin_id?: string;
+  };
+}
+
+type Role = "user" | "advisor" | "admin";
+
+function detectRole(id: string): Role | null {
+  const value = id.trim().toUpperCase();
+
+  if (value.startsWith("SL")) return "user";
+  if (value.startsWith("ADV")) return "advisor";
+  if (value.startsWith("ADMIN")) return "admin";
+
+  return null;
+}
 import { useTranslation } from "react-i18next";
 import { useLanguage, type Language } from "../context/LanguageContext";
 import { ApiClientError, loginUnified } from "../api/authApi";
@@ -63,6 +87,32 @@ export default function LoginPage() {
         } else {
           setError(t("auth.errors.invalidCredentials"));
         }
+
+        return;
+      }
+
+      /* ADMIN */
+      const response = await fetch(`${API_ROOT}/admin/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          admin_id: loginId,
+          password,
+        }),
+      });
+
+      const data: AdminLoginResponse = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Admin login failed.");
+      }
+
+      const token = data.token || data.accessToken;
+
+      if (!token) {
+        throw new Error("No login token received.");
       } else {
         setError(t("login.failed"));
       }

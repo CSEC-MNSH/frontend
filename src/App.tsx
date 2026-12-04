@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import Assistant from "./components/Assistant";
@@ -9,6 +9,7 @@ import {
   Routes,
   Route,
   Navigate,
+  useLocation,
   useNavigate,
 } from "react-router-dom";
 
@@ -32,6 +33,15 @@ import ReportDetailPage from "./pages/reports/ReportDetailPage";
 
 import AwarenessPage from "./pages/AwarenessPage";
 import LandingPage from "./pages/LandingPage";
+import PublicFeedPage from "./pages/PublicFeedPage";
+import FeedPreferencesPage from "./pages/FeedPreferencesPage";
+import ContinuePage from "./pages/ContinuePage";
+import CreateSessionPage from "./pages/CreateSessionPage";
+import SessionCreatedPage from "./pages/SessionCreatedPage";
+import LoginPage from "./pages/LoginPage";
+import { Assistant } from "./components/Assistant";
+import { loadActionSequence } from "./utils/discreetAccessSequence";
+
 import CreateSessionPage, {
   type CreatedAccountInfo,
 } from "./pages/CreateSessionPage";
@@ -67,6 +77,7 @@ import UserConversations from "./pages/advisor/UserConversations";
 
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminAwareness from "./pages/admin/AdminAwareness";
+import AdminKoraVideos from "./pages/admin/AdminKoraVideos";
 import CreateAdvisor from "./pages/admin/CreateAdvisor";
 import Advisors from "./pages/admin/Advisors";
 import CreateReviewer from "./pages/admin/CreateReviewer";
@@ -119,7 +130,7 @@ function CreateSessionRoute({
         onSessionCreated(info);
         navigate("/session-created");
       }}
-      onBack={() => navigate("/")}
+      onBack={() => navigate("/support")}
     />
   );
 }
@@ -151,8 +162,46 @@ function SessionCreatedRoute({
 // Main App
 // =========================
 
-function App() {
+function AppContent({
+  hasSavedSession,
+  safelinkId,
+  onSessionCreated,
+}: {
+  hasSavedSession: boolean;
+  safelinkId: string;
+  onSessionCreated: (id: string) => void;
+}) {
   const { t } = useTranslation();
+  const location = useLocation();
+
+  const isContinueRoute = location.pathname === "/continue";
+  const isFeedPreferencesRoute = location.pathname === "/feed-preferences";
+  const isKoraRoute =
+    location.pathname === "/" ||
+    location.pathname === "/explore" ||
+    isContinueRoute ||
+    isFeedPreferencesRoute;
+
+  useEffect(() => {
+    void loadActionSequence().then(({ error }) => {
+      if (error) console.error("Unable to load Kora preferences:", error);
+    });
+  }, []);
+
+  useEffect(() => {
+    document.title = isContinueRoute
+      ? "Continue"
+      : isFeedPreferencesRoute
+        ? "Settings"
+        : isKoraRoute
+          ? "Kora — Short Videos"
+          : "SafeLink";
+  }, [isContinueRoute, isFeedPreferencesRoute, isKoraRoute]);
+
+  return (
+    <>
+      {!isKoraRoute && <LanguageSwitcher />}
+      {!isKoraRoute && <Assistant />}
   const [createdAccount, setCreatedAccount] =
     useState<CreatedAccountInfo | null>(null);
 
@@ -170,18 +219,40 @@ function App() {
     {/*  <Assistant /> */}
       <Routes>
         {/* =====================================================
-            PUBLIC ROUTES
+            PUBLIC SOCIAL FEED ROUTES
+        ====================================================== */}
+
+        <Route path="/" element={<PublicFeedPage />} />
+        <Route
+          path="/explore"
+          element={
+            <PublicFeedPage
+              initialBottomTab="explore"
+              initialTopTab="explore"
+            />
+          }
+        />
+        <Route
+          path="/feed-preferences"
+          element={<FeedPreferencesPage />}
+        />
+        <Route
+          path="/continue"
+          element={<ContinuePage />}
+        />
+        {/* =====================================================
+            SAFELINK SUPPORT LANDING & SESSION ROUTES
         ====================================================== */}
 
         <Route
-          path="/"
+          path="/support"
           element={<LandingRoute hasSavedSession={hasSavedSession} />}
         />
 
         <Route
           path="/create"
           element={
-            <CreateSessionRoute onSessionCreated={handleSessionCreated} />
+            <CreateSessionRoute onSessionCreated={onSessionCreated} />
           }
         />
 
@@ -291,6 +362,9 @@ function App() {
 
             {/* Awareness */}
             <Route path="awareness" element={<AdminAwareness />} />
+
+            {/* Kora video library */}
+            <Route path="kora-videos" element={<AdminKoraVideos />} />
 
             {/* Users */}
             <Route path="users" element={<div>{t("admin.placeholders.users")}</div>} />
@@ -441,6 +515,30 @@ function App() {
               FALLBACK
           ====================================================== */}
 
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
+  );
+}
+
+function App() {
+  const [safelinkId, setSafelinkId] = useState("");
+
+  const [hasSavedSession] = useState(() => {
+    return Boolean(getSafelinkId());
+  });
+
+  const handleSessionCreated = (id: string) => {
+    setSafelinkId(id);
+  };
+
+  return (
+    <BrowserRouter>
+      <AppContent
+        hasSavedSession={hasSavedSession}
+        safelinkId={safelinkId}
+        onSessionCreated={handleSessionCreated}
+      />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 

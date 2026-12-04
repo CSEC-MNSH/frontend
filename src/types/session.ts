@@ -10,6 +10,7 @@ export interface Session {
 
 export interface CreateSessionResponse {
   message: string;
+  csrfToken: string;
   token?: string;
   role?: "survivor";
   recovery_code?: string;
@@ -18,6 +19,7 @@ export interface CreateSessionResponse {
 
 export interface LoginSessionResponse {
   message: string;
+  csrfToken: string;
   token?: string;
   role?: "survivor";
   session: Session;
@@ -25,4 +27,8 @@ export interface LoginSessionResponse {
 
 export interface GetSessionResponse {
   session: Session;
+}
+
+export interface SessionMessageResponse {
+  message: string;
 }

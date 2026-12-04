@@ -1,5 +1,6 @@
 import {
   ChevronRight,
+  Film,
   LayoutDashboard,
   LogOut,
   MessageSquare,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { API_ROOT } from "../../api/apiConfig";
 import { logoutUnified } from "../../api/authApi";
 import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
 
@@ -32,6 +34,11 @@ const navItems = [
     labelKey: "admin.navigation.awareness",
     path: "/admin/awareness",
     icon: Megaphone,
+  },
+  {
+    labelKey: "admin.navigation.koraVideos",
+    path: "/admin/kora-videos",
+    icon: Film,
   },
   {
     labelKey: "admin.navigation.createAdvisor",
@@ -79,6 +86,24 @@ export default function AdminSidebar({
   const { cancelRecording } = useVoiceRecorder();
 
   const handleLogout = async () => {
+    const token = localStorage.getItem("adminToken");
+
+    try {
+      if (token) {
+        await fetch(`${API_ROOT}/admin/logout`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+      }
+    } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
+      localStorage.removeItem("adminToken");
+      localStorage.removeItem("adminId");
+      navigate("/", { replace: true });
+    }
     cancelRecording();
     await logoutUnified();
     onClose();

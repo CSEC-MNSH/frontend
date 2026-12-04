@@ -1,3 +1,20 @@
+import { getSessionCsrfToken } from "./sessionApi";
+import { API_ROOT } from "./apiConfig";
+
+const API_URL = API_ROOT;
+
+const getAdvisorHeaders = (): Record<string, string> => {
+  const token = localStorage.getItem("advisor_token");
+  if (!token) {
+    throw new Error("Advisor authentication is required.");
+  }
+  return { Authorization: `Bearer ${token}` };
+};
+
+const userHeaders = async (): Promise<Record<string, string>> => ({
+  "Content-Type": "application/json",
+  "X-CSRF-Token": await getSessionCsrfToken(),
+});
 import type { AudioMetadata } from "./voiceAudioApi";
 
 const API_URL = "http://localhost:5000/api";
@@ -65,18 +82,16 @@ async function handleResponse<T>(
 }
 
 export async function requestMedicalSupport(
-  sessionId: string
+  _sessionId: string
 ): Promise<Conversation> {
+  const headers = await userHeaders();
   const response = await fetch(
     `${API_URL}/conversations/request/medical`,
     {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        session_id: sessionId,
-      }),
+      credentials: "include",
+      headers,
+      body: JSON.stringify({}),
     }
   );
 
@@ -93,20 +108,17 @@ export async function requestMedicalSupport(
  * Used by MedicalFlowPage's pre-chat picker.
  */
 export async function requestAdvisorSupport(
-  sessionId: string,
+  _sessionId: string,
   advisorType: AdvisorType
 ): Promise<Conversation> {
+  const headers = await userHeaders();
   const response = await fetch(
     `${API_URL}/conversations/request`,
     {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        session_id: sessionId,
-        advisor_type: advisorType,
-      }),
+      credentials: "include",
+      headers,
+      body: JSON.stringify({ advisor_type: advisorType }),
     }
   );
 
@@ -122,7 +134,8 @@ export async function getConversation(
   conversationId: string
 ): Promise<Conversation> {
   const response = await fetch(
-    `${API_URL}/conversations/${conversationId}`
+    `${API_URL}/conversations/${conversationId}`,
+    { headers: getAdvisorHeaders() }
   );
 
   const data =
@@ -139,7 +152,8 @@ export async function getConversationBySession(
   const response = await fetch(
     `${API_URL}/conversations/session/${encodeURIComponent(
       sessionId
-    )}`
+    )}`,
+    { credentials: "include" }
   );
 
   const data =
@@ -155,15 +169,14 @@ export async function sendUserMessage(
   text: string,
   urgent = false
 ): Promise<Conversation> {
+  const headers = await userHeaders();
   const response = await fetch(
     `${API_URL}/conversations/${conversationId}/message`,
     {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      credentials: "include",
+      headers,
       body: JSON.stringify({
-        sender: "user",
         text,
         urgent,
       }),
@@ -187,10 +200,10 @@ export async function sendAdvisorMessage(
     {
       method: "POST",
       headers: {
+        ...getAdvisorHeaders(),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        sender: "advisor",
         text,
       }),
     }
@@ -207,19 +220,18 @@ export async function sendAdvisorMessage(
 export async function editMessage(
   conversationId: string,
   messageId: string,
-  text: string,
-  sender: "user" | "advisor"
+  text: string
 ): Promise<Conversation> {
   const response = await fetch(
     `${API_URL}/conversations/${conversationId}/message/${messageId}`,
     {
       method: "PATCH",
       headers: {
+        ...getAdvisorHeaders(),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         text,
-        sender,
       }),
     }
   );
@@ -234,6 +246,7 @@ export async function editMessage(
 
 export async function deleteMessage(
   conversationId: string,
+  messageId: string
   messageId: string,
   sender: "user" | "advisor",
   deleteType: "me" | "everyone" = "everyone",
@@ -244,6 +257,7 @@ export async function deleteMessage(
     {
       method: "DELETE",
       headers: {
+        ...getAdvisorHeaders(),
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
@@ -264,6 +278,7 @@ export async function deleteMessage(
 
 export async function clearConversationMessages(
   conversationId: string,
+  messageIds: string[]
   deleteType: "me" | "everyone" = "everyone",
 ): Promise<Conversation> {
   const token = localStorage.getItem("advisor_token");
@@ -272,6 +287,7 @@ export async function clearConversationMessages(
     {
       method: "DELETE",
       headers: {
+        ...getAdvisorHeaders(),
         "Content-Type": "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
@@ -345,6 +361,7 @@ export async function recommendFacility(
     {
       method: "POST",
       headers: {
+        ...getAdvisorHeaders(),
         "Content-Type": "application/json",
       },
       body: JSON.stringify(recommendation),
@@ -362,13 +379,10 @@ export async function recommendFacility(
 export async function getPendingConversations(): Promise<
   Conversation[]
 > {
-  const token = localStorage.getItem("advisor_token");
   const response = await fetch(
     `${API_URL}/conversations/pending`,
     {
-      headers: {
-        Authorization: `Bearer ${token ?? ""}`,
-      },
+      headers: getAdvisorHeaders(),
     }
   );
 
@@ -387,6 +401,7 @@ export async function deleteConversationForAdvisor(
     `${API_URL}/conversations/${conversationId}/advisor`,
     {
       method: "DELETE",
+      headers: getAdvisorHeaders(),
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
@@ -415,24 +430,19 @@ export async function deleteSelectedConversations(
   );
 }
 
-/**
- * Mark all messages from the other party as seen.
- *
- * viewer = "advisor" → marks all `sender: "user"` messages as seen.
- * viewer = "user"    → marks all `sender: "advisor"` messages as seen.
- */
+/** Mark messages from the other participant as seen. */
 export async function markMessagesSeen(
-  conversationId: string,
-  viewer: "user" | "advisor"
+  conversationId: string
 ): Promise<Conversation> {
   const response = await fetch(
     `${API_URL}/conversations/${conversationId}/seen`,
     {
       method: "PATCH",
       headers: {
+        ...getAdvisorHeaders(),
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ viewer }),
+      body: JSON.stringify({}),
     }
   );
 

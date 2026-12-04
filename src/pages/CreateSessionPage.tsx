@@ -1,4 +1,8 @@
 import { useState } from "react";
+import axios from "axios";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { createSession } from "../api/sessionApi";
+import { useLanguage } from "../context/LanguageContext";
 import { ArrowLeft, Eye, EyeOff, Lock, Shield, UserCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -56,6 +60,13 @@ function CreateSessionPage({
   const [doNotContact, setDoNotContact] = useState(false);
 
   const [isCreating, setIsCreating] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [consentDeclined, setConsentDeclined] = useState(false);
+
+  const handleCreateSession = async () => {
+    setHasError(false);
+    setConsentDeclined(false);
+    setIsCreating(true);
   const [errorMessage, setErrorMessage] = useState("");
 
   const resetFormState = (nextStep: RegistrationStep) => {
@@ -101,6 +112,7 @@ function CreateSessionPage({
 
     setIsCreating(true);
     try {
+      const response = await createSession(language, true, password || undefined);
       const response = await registerAnonymousAccount(password, language);
       saveAuthSession({
         token: response.token,
@@ -189,6 +201,29 @@ function CreateSessionPage({
     }
   };
 
+  const handleDeclineConsent = async () => {
+    setHasError(false);
+    setConsentDeclined(false);
+    setIsCreating(true);
+
+    try {
+      await createSession(language, false);
+      setHasError(true);
+    } catch (error) {
+      if (
+        axios.isAxiosError<{ code?: string }>(error) &&
+        error.response?.data.code === "CONSENT_REQUIRED"
+      ) {
+        setConsentDeclined(true);
+        return;
+      }
+
+      console.error("Failed to submit consent decision:", error);
+      setHasError(true);
+    } finally {
+      setIsCreating(false);
+    }
+  };
   const inputClass =
     "w-full rounded-xl border border-[#2F8F4E]/25 bg-[#FAFBF7] px-4 py-2.5 text-sm text-[#173B28] outline-none transition placeholder:text-[#91A197] focus:border-[#2F8F4E] focus:bg-white focus:ring-2 focus:ring-[#2F8F4E]/15";
 
@@ -452,6 +487,63 @@ function CreateSessionPage({
                 />
               </div>
 
+          <div
+            aria-labelledby="session-consent-heading"
+            className="rounded-xl border border-[#2F8F4E]/15 bg-[#E7F1E3] px-3.5 py-3"
+          >
+            <p
+              id="session-consent-heading"
+              className="text-sm font-semibold text-[#173B28]"
+            >
+              {t("sessionForm.consentHeading")}
+            </p>
+            <p className="mt-1 text-xs leading-5 text-[#365844]">
+              {t("sessionForm.privacy")}
+            </p>
+          </div>
+
+          {/* Error */}
+          {hasError && (
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2">
+              <p className="text-xs leading-5 text-red-700">{t("sessionForm.createError")}</p>
+            </div>
+          )}
+
+          {consentDeclined && (
+            <p role="status" className="text-center text-xs leading-5 text-[#607568]">
+              {t("sessionForm.consentDeclined")}
+            </p>
+          )}
+
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={handleCreateSession}
+              disabled={isCreating}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2F8F4E] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#176B3A] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isCreating ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  {t("sessionForm.createLoading")}
+                </>
+              ) : (
+                <>
+                  {t("sessionForm.agreeAndCreate")}
+                  <span aria-hidden="true">→</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={handleDeclineConsent}
+              disabled={isCreating}
+              className="w-full rounded-xl px-5 py-2.5 text-sm font-medium text-[#607568] transition hover:bg-[#F5F8F3] hover:text-[#173B28] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {t("sessionForm.declineConsent")}
+            </button>
+          </div>
+        </div>
               <div>
                 <label
                   htmlFor="conf-gender"

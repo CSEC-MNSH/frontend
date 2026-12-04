@@ -7,6 +7,7 @@ import { getUserConversations } from "../../api/conversationApi";
 import { fetchSurvivorNotifications } from "../../api/reportApi";
 import UserSidebar from "./UserSidebar";
 import { getSafelinkId } from "../../services/session";
+import { logoutSession } from "../../api/sessionApi";
 import { logoutUnified } from "../../api/authApi";
 import { useVoiceRecorder } from "../../context/VoiceRecorderContext";
 import { clearVoiceNoticeForRole } from "../voice/VoiceNoticeModal";
@@ -31,6 +32,7 @@ export default function UserLayout() {
   const wasMenuOpen = useRef(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [unreadMessages, setUnreadMessages] = useState(0);
+  const [logoutError, setLogoutError] = useState(false);
   const [unreadReportUpdates, setUnreadReportUpdates] = useState(0);
   const { cancelRecording } = useVoiceRecorder();
   const hasSession = Boolean(getSafelinkId());
@@ -99,6 +101,15 @@ export default function UserLayout() {
   }, [mobileMenuOpen]);
 
   const handleLogout = async () => {
+    setLogoutError(false);
+    try {
+      await logoutSession();
+    } catch (error) {
+      console.error("Unable to securely log out the SafeLink session:", error);
+      setLogoutError(true);
+      return;
+    }
+
     cancelRecording();
     const sessionId = readSessionId();
     if (sessionId) {
@@ -131,6 +142,11 @@ export default function UserLayout() {
       )}
 
       <div className="min-w-0 lg:ml-[230px]">
+        {logoutError && (
+          <p role="alert" className="bg-red-50 px-4 py-2 text-sm text-red-700">
+            Unable to securely log out. Please check your connection and try again.
+          </p>
+        )}
         <header className="border-b border-[#DCE8D9] bg-white px-4 py-4 sm:px-5 lg:hidden">
           <div className="flex items-center justify-between gap-3">
             <button

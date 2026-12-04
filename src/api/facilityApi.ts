@@ -21,7 +21,9 @@ export interface FacilityFilters {
   supportTypes?: SupportType[];
 }
 
-const API_URL = "https://backend-tncs.onrender.com/api";
+import { API_ROOT } from "./apiConfig";
+
+const API_URL = API_ROOT;
 
 export async function getFacilities(
   filters: FacilityFilters = {},
