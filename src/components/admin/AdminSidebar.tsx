@@ -1,5 +1,6 @@
 import {
   ChevronRight,
+  Film,
   LayoutDashboard,
   LogOut,
   MessageSquare,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { API_ROOT } from "../../api/apiConfig";
 
 type AdminSidebarProps = {
   mobileMenuOpen: boolean;
@@ -26,6 +28,11 @@ const navItems = [
     labelKey: "admin.navigation.awareness",
     path: "/admin/awareness",
     icon: Megaphone,
+  },
+  {
+    labelKey: "admin.navigation.koraVideos",
+    path: "/admin/kora-videos",
+    icon: Film,
   },
   {
     labelKey: "admin.navigation.createAdvisor",
@@ -56,7 +63,7 @@ export default function AdminSidebar({
 
     try {
       if (token) {
-        await fetch("https://backend-tncs.onrender.com/api/admin/logout", {
+        await fetch(`${API_ROOT}/admin/logout`, {
           method: "POST",
           headers: {
             Authorization: `Bearer ${token}`,

@@ -8,14 +8,20 @@ export interface Session {
 
 export interface CreateSessionResponse {
   message: string;
+  csrfToken: string;
   session: Session;
 }
 
 export interface LoginSessionResponse {
   message: string;
+  csrfToken: string;
   session: Session;
 }
 
 export interface GetSessionResponse {
   session: Session;
+}
+
+export interface SessionMessageResponse {
+  message: string;
 }

@@ -3,9 +3,10 @@ import axios from "axios";
 import { io, Socket } from "socket.io-client";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { API_ROOT, SOCKET_BASE_URL } from "../../api/apiConfig";
 
-const API_URL = "https://backend-tncs.onrender.com/api";
-const SOCKET_URL = "https://backend-tncs.onrender.com";
+const API_URL = API_ROOT;
+const SOCKET_URL = SOCKET_BASE_URL;
 
 const COLORS = {
   background: "#FAFBF7",
@@ -250,9 +251,7 @@ function AdvisorMessages() {
       setSocketConnected(true);
 
       if (selectedConversationId) {
-        socket.emit("join_conversation", {
-          conversation_id: selectedConversationId,
-        });
+        socket.emit("join_conversation", selectedConversationId);
       }
     });
 
@@ -267,12 +266,9 @@ function AdvisorMessages() {
 
     socket.on(
       "new_message",
-      (
-        message: Message & {
-          conversation_id?: string;
-        },
-      ) => {
-        const conversationId = message.conversation_id;
+      (payload: { conversation_id?: string; message?: Message } & Partial<Message>) => {
+        const message = payload.message ?? payload as Message;
+        const conversationId = payload.conversation_id;
 
         if (!conversationId) return;
 
@@ -315,7 +311,8 @@ function AdvisorMessages() {
       },
     );
 
-    socket.on("message_edited", (updatedMessage: Message) => {
+    socket.on("message_edited", (payload: { message?: Message } & Partial<Message>) => {
+      const updatedMessage = payload.message ?? payload as Message;
       setConversations((previous) =>
         previous.map((conversation) => ({
           ...conversation,
@@ -445,9 +442,7 @@ function AdvisorMessages() {
   useEffect(() => {
     if (!selectedConversationId || !socketRef.current) return;
 
-    socketRef.current.emit("join_conversation", {
-      conversation_id: selectedConversationId,
-    });
+    socketRef.current.emit("join_conversation", selectedConversationId);
   }, [selectedConversationId, socketConnected]);
 
   /*
@@ -699,7 +694,7 @@ function AdvisorMessages() {
     socketRef.current.emit("delete_message", {
       conversation_id: selectedConversation.conversation_id,
       message_id: deleteTarget.message.message_id,
-      delete_type: deleteTarget.type,
+      deleteType: deleteTarget.type,
     });
 
     setDeleteTarget(null);

@@ -1,6 +1,7 @@
 import axios from "axios";
+import { API_BASE_URL } from "./apiConfig";
 
-const API_URL = "https://backend-tncs.onrender.com";
+const API_URL = API_BASE_URL;
 
 export type Language = "en" | "am" | "om";
 

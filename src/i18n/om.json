@@ -86,7 +86,11 @@
     "createLoading": "Seensi uumamaa jira...",
     "create": "Seensa dhuunfaa uumaa",
     "createError": "Seensa dhuunfaa keessan uumuu hin dandeenye. Walitti dhufeenya interneetii keessan ilaalaa; sana booda irra deebi'aa yaalaa.",
+    "consentHeading": "Maaloo odeeffannoo kana ilaalaa",
     "privacy": "Maqaa, lakkoofsa bilbilaa ykn imeeyilii hin barbaachisu. Gara seensa keessanitti deebi'uuf SafeLink ID keessan bakka nageenya qabu kaa'adhaa.",
+    "agreeAndCreate": "Nan walii gala, seensa uumi",
+    "declineConsent": "Walii hin galu",
+    "consentDeclined": "Hayyamni waan hin kennamneef seensi hin uumamne.",
     "tagline": "Dhuunfaa. Nageenya qabu. Isiniif qophaa'e."
   },
   "login": {
@@ -846,6 +850,7 @@
       "logOut": "Ba'i",
       "dashboard": "Daashboordii",
       "awareness": "Barreeffamoota hubannoo",
+      "koraVideos": "Viidiyoo Koraa",
       "createAdvisor": "Gorsaa uumi",
       "advisors": "Gorsitoota",
       "messages": "Ergaawwan"

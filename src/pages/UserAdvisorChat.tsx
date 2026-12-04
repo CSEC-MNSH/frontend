@@ -275,7 +275,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
     if (!hasUnreadMessages) return;
 
-    markConversationSeen(conversation.conversation_id, "user")
+    markConversationSeen(conversation.conversation_id)
       .then((updatedConversation) => {
         setConversation(updatedConversation);
 
@@ -322,7 +322,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
     try {
       setLoading(true);
 
-      const newConversation = await requestAdvisor(sessionId, advisorType);
+      const newConversation = await requestAdvisor(advisorType);
 
       setConversation(newConversation);
 
@@ -398,7 +398,6 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
       const updatedConversation = await sendMessage(
         conversation.conversation_id,
-        "user",
         text,
         false,
         replyingTo?.message_id ?? null,

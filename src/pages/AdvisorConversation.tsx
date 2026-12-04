@@ -23,7 +23,7 @@ import {
 
 import { getAdvisorConversation } from "../api/advisorConversationApi";
 import type { Conversation, Message } from "../api/conversationApi";
-import socket from "../services/socket";
+import socket, { connectSocket } from "../services/socket";
 
 interface SocketMessagePayload {
   conversation_id?: string;
@@ -32,6 +32,7 @@ interface SocketMessagePayload {
   text?: string;
   deliveredAt?: string | null;
   delivered_at?: string | null;
+  seen_at?: string | null;
   readAt?: string | null;
   read_at?: string | null;
 }
@@ -66,6 +67,10 @@ export default function AdvisorConversation() {
   );
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    connectSocket();
+  }, []);
 
   // =========================================================
   // LOAD CONVERSATION
@@ -169,7 +174,9 @@ export default function AdvisorConversation() {
         conversationId,
       );
 
-      socket.emit("join_conversation", conversationId);
+      socket.emit("advisor_user_join", {
+        conversation_id: conversationId,
+      });
     };
 
     if (socket.connected) {
@@ -360,7 +367,10 @@ export default function AdvisorConversation() {
       }
 
       const readAt =
-        payload.readAt ?? payload.read_at ?? new Date().toISOString();
+        payload.readAt ??
+        payload.read_at ??
+        payload.seen_at ??
+        new Date().toISOString();
 
       setConversation((current) => {
         if (!current) return current;
@@ -395,7 +405,7 @@ export default function AdvisorConversation() {
       navigate("/advisor/messages");
     };
 
-    socket.on("new_message", handleNewMessage);
+    socket.on("user_advisor_message", handleNewMessage);
     socket.on("message_edited", handleMessageEdited);
     socket.on("message_deleted_for_me", handleMessageDeletedForMe);
     socket.on("message_deleted_for_everyone", handleMessageDeletedForEveryone);
@@ -404,9 +414,10 @@ export default function AdvisorConversation() {
     socket.on("conversation_deleted", handleConversationDeleted);
 
     return () => {
+      socket.emit("advisor_user_leave", conversationId);
       socket.off("connect", joinConversation);
 
-      socket.off("new_message", handleNewMessage);
+      socket.off("user_advisor_message", handleNewMessage);
       socket.off("message_edited", handleMessageEdited);
       socket.off("message_deleted_for_me", handleMessageDeletedForMe);
       socket.off(
@@ -433,13 +444,13 @@ export default function AdvisorConversation() {
     );
 
     userMessages.forEach((msg) => {
-      socket.emit("message_delivered", {
+      socket.emit("advisor_user_mark_message_delivered", {
         conversation_id: conversationId,
         message_id: msg.message_id,
         sender: "advisor",
       });
 
-      socket.emit("message_read", {
+      socket.emit("advisor_user_mark_message_read", {
         conversation_id: conversationId,
         message_id: msg.message_id,
         sender: "advisor",
@@ -467,7 +478,7 @@ export default function AdvisorConversation() {
       setSending(true);
       setError("");
 
-      socket.emit("send_message", {
+      socket.emit("advisor_user_send_message", {
         conversation_id: conversationId,
         sender: "advisor",
         text: message.trim(),
@@ -511,7 +522,7 @@ export default function AdvisorConversation() {
       return;
     }
 
-    socket.emit("edit_message", {
+    socket.emit("advisor_user_edit_message", {
       conversation_id: conversationId,
       message_id: editingMessageId,
       sender: "advisor",
@@ -530,7 +541,7 @@ export default function AdvisorConversation() {
       return;
     }
 
-    socket.emit("delete_message", {
+    socket.emit("advisor_user_delete_message", {
       conversation_id: conversationId,
       message_id: confirmation.messageId,
       sender: "advisor",

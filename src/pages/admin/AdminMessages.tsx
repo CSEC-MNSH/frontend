@@ -23,7 +23,8 @@ import {
   X,
 } from "lucide-react";
 
-import socket from "../../services/socket";
+import socket, { connectSocket } from "../../services/socket";
+import { API_ROOT } from "../../api/apiConfig";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -92,7 +93,7 @@ interface StatusMessage {
   text: string;
 }
 
-const API_URL = "https://backend-tncs.onrender.com/api";
+const API_URL = API_ROOT;
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
@@ -173,6 +174,10 @@ export default function AdminMessages() {
   const [search, setSearch] = useState("");
   const [showListMenu, setShowListMenu] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
+
+  useEffect(() => {
+    connectSocket();
+  }, []);
 
   /* Chat delete mode (conversations) */
   const [chatDeleteMode, setChatDeleteMode] = useState(false);

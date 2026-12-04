@@ -1,11 +1,35 @@
 import { io } from "socket.io-client";
+import { SOCKET_BASE_URL } from "../api/apiConfig";
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "https://backend-tncs.onrender.com";
+const getSocketAuth = () => {
+  const path = window.location.pathname;
+  if (path.startsWith("/admin")) {
+    return {
+      role: "admin",
+      token: localStorage.getItem("adminToken") || "",
+    };
+  }
+  if (path.startsWith("/advisor")) {
+    return {
+      role: "advisor",
+      token: localStorage.getItem("advisor_token") || "",
+    };
+  }
+  return {};
+};
 
-const socket = io(SOCKET_URL, {
-  autoConnect: true,
+const socket = io(SOCKET_BASE_URL, {
+  autoConnect: false,
   transports: ["websocket", "polling"],
+  withCredentials: true,
+  auth: (callback) => callback(getSocketAuth()),
 });
+
+export const connectSocket = () => {
+  socket.auth = getSocketAuth();
+  if (socket.connected) socket.disconnect();
+  socket.connect();
+};
 
 socket.on("connect", () => {
   console.log("[Socket] Connected:", socket.id);

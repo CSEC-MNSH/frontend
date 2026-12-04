@@ -10,6 +10,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
+import { API_ROOT } from "../../api/apiConfig";
 
 type Language = "en" | "am" | "om";
 
@@ -79,7 +80,7 @@ export default function AdminAwareness() {
 
     try {
       const response = await fetch(
-        "https://backend-tncs.onrender.com/api/admin/awareness-posts",
+        `${API_ROOT}/admin/awareness-posts`,
         {
           method: "GET",
           headers: {
@@ -136,8 +137,8 @@ export default function AdminAwareness() {
 
     try {
       const url = editingPostId
-        ? `https://backend-tncs.onrender.com/api/admin/awareness-posts/${editingPostId}`
-        : "https://backend-tncs.onrender.com/api/admin/awareness-posts";
+        ? `${API_ROOT}/admin/awareness-posts/${editingPostId}`
+        : `${API_ROOT}/admin/awareness-posts`;
 
       const response = await fetch(url, {
         method: editingPostId ? "PUT" : "POST",
@@ -220,7 +221,7 @@ export default function AdminAwareness() {
 
     try {
       const response = await fetch(
-        `https://backend-tncs.onrender.com/api/admin/awareness-posts/${postId}`,
+        `${API_ROOT}/admin/awareness-posts/${postId}`,
         {
           method: "DELETE",
           headers: {

@@ -119,7 +119,11 @@
     "createLoading": "Creating session...",
     "create": "Create private session",
     "createError": "We couldn't create your private session. Please check your connection and try again.",
+    "consentHeading": "Please review this information",
     "privacy": "No name, phone number, or email is required. Keep your SafeLink ID safe so you can access your session again.",
+    "agreeAndCreate": "I agree and create a session",
+    "declineConsent": "I do not agree",
+    "consentDeclined": "No session was created because consent was declined.",
     "tagline": "Private. Safe. Designed for you."
   },
   "login": {
@@ -846,6 +850,7 @@
       "logOut": "Log out",
       "dashboard": "Dashboard",
       "awareness": "Awareness posts",
+      "koraVideos": "Kora videos",
       "createAdvisor": "Create advisor",
       "advisors": "Advisors",
       "messages": "Messages"

@@ -86,7 +86,11 @@
     "createLoading": "ክፍለ ጊዜው በመፈጠር ላይ ነው...",
     "create": "የግል ክፍለ ጊዜ ይፍጠሩ",
     "createError": "የግል ክፍለ ጊዜዎን መፍጠር አልቻልንም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
+    "consentHeading": "እባክዎ ይህን መረጃ ይመልከቱ",
     "privacy": "ስም፣ ስልክ ቁጥር ወይም ኢሜይል አያስፈልግም። ወደ ክፍለ ጊዜዎ እንደገና ለመግባት የSafeLink መለያዎን በደህና ያስቀምጡ።",
+    "agreeAndCreate": "እስማማለሁ፣ ክፍለ ጊዜ ፍጠር",
+    "declineConsent": "አልስማማም",
+    "consentDeclined": "ፈቃድ ስላልተሰጠ ክፍለ ጊዜ አልተፈጠረም።",
     "tagline": "የግል። ደህንነቱ የተጠበቀ። ለእርስዎ የተዘጋጀ።"
   },
   "login": {
@@ -846,6 +850,7 @@
       "logOut": "ውጣ",
       "dashboard": "ዳሽቦርድ",
       "awareness": "የግንዛቤ ልጥፎች",
+      "koraVideos": "የኮራ ቪዲዮዎች",
       "createAdvisor": "አማካሪ ፍጠር",
       "advisors": "አማካሪዎች",
       "messages": "መልዕክቶች"

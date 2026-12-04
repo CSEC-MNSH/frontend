@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, MessageCircle, Send, User } from "lucide-react";
 import axios from "axios";
-import socket from "../../services/socket";
+import socket, { connectSocket } from "../../services/socket";
 
 type AdvisorType = "general" | "legal" | "medical" | "psychological";
 
@@ -53,6 +53,10 @@ export default function AdvisorUserChat({
   const [error, setError] = useState("");
 
   const conversationIdRef = useRef(conversationId);
+
+  useEffect(() => {
+    connectSocket();
+  }, []);
 
   /*
    * -----------------------------------------------

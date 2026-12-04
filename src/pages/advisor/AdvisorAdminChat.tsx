@@ -20,7 +20,8 @@ import {
   X,
 } from "lucide-react";
 
-import socket from "../../services/socket";
+import socket, { connectSocket } from "../../services/socket";
+import { API_BASE_URL } from "../../api/apiConfig";
 
 /* =========================================================
    TYPES
@@ -54,7 +55,7 @@ interface Conversation {
    CONSTANTS
 ========================================================= */
 
-const API_URL = "https://backend-tncs.onrender.com";
+const API_URL = API_BASE_URL;
 
 /* =========================================================
    COMPONENT
@@ -106,6 +107,10 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    connectSocket();
+  }, []);
 
   /* =======================================================
      CURRENT CONVERSATION ID
@@ -300,8 +305,9 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
     ------------------------------------------------------- */
 
     const handleNewMessage = (
-      message: Message,
+      payload: { message?: Message; conversation_id?: string } & Partial<Message>,
     ) => {
+      const message = payload.message ?? payload as Message;
       console.log(
         "[AdvisorAdminChat] New message:",
         message,
@@ -337,18 +343,16 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
       ----------------------------------------------------- */
 
       if (message.sender === "admin") {
-        socket.emit("message_delivered", {
+        socket.emit("mark_message_delivered", {
           conversation_id:
             currentConversationId,
           message_id: message.message_id,
-          sender: "advisor",
         });
 
-        socket.emit("message_read", {
+        socket.emit("mark_message_read", {
           conversation_id:
             currentConversationId,
           message_id: message.message_id,
-          sender: "advisor",
         });
       }
     };
@@ -358,8 +362,9 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
     ------------------------------------------------------- */
 
     const handleEditedMessage = (
-      message: Message,
+      payload: { message?: Message } & Partial<Message>,
     ) => {
+      const message = payload.message ?? payload as Message;
       setConversation((prev) => {
         if (!prev) {
           return prev;
@@ -406,8 +411,9 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
     ------------------------------------------------------- */
 
     const handleDeletedForEveryone = (
-      message: Message,
+      payload: { message_id?: string; message?: Message } & Partial<Message>,
     ) => {
+      const message = payload.message ?? payload as Message;
       setConversation((prev) => {
         if (!prev) {
           return prev;
@@ -431,8 +437,9 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
     ------------------------------------------------------- */
 
     const handleDeletedMessage = (
-      message: Message,
+      payload: { message_id?: string; message?: Message } & Partial<Message>,
     ) => {
+      const message = payload.message ?? payload as Message;
       setConversation((prev) => {
         if (!prev) {
           return prev;
@@ -458,6 +465,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
     const handleMessageDelivered = (data: {
       message_id: string;
       delivered_at?: string;
+      deliveredAt?: string;
     }) => {
       setConversation((prev) => {
         if (!prev) {
@@ -474,6 +482,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                     ...message,
                     delivered_at:
                       data.delivered_at ||
+                      data.deliveredAt ||
                       new Date().toISOString(),
                   }
                 : message,
@@ -489,6 +498,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
     const handleMessageRead = (data: {
       message_id: string;
       seen_at?: string;
+      readAt?: string;
     }) => {
       setConversation((prev) => {
         if (!prev) {
@@ -505,6 +515,7 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
                     ...message,
                     seen_at:
                       data.seen_at ||
+                      data.readAt ||
                       new Date().toISOString(),
                   }
                 : message,
@@ -1269,4 +1280,3 @@ function AdvisorAdminChat({ onBack }: AdvisorAdminChatProps) {
 }
 
 export default AdvisorAdminChat;
-

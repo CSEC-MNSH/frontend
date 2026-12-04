@@ -22,6 +22,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { API_ROOT } from "../../api/apiConfig";
 
 interface DashboardStatistics {
   advisors: {
@@ -88,7 +89,7 @@ interface DistributionSectionProps {
   emptyMessage: string;
 }
 
-const API_URL = "https://backend-tncs.onrender.com/api/admin/dashboard";
+const API_URL = `${API_ROOT}/admin/dashboard`;
 
 const formatNumber = (value: number) => new Intl.NumberFormat().format(value);
 

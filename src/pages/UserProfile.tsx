@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { useTranslation } from "react-i18next";
+import { logoutSession } from "../api/sessionApi";
 
 interface UserSession {
   safelink_id: string;
@@ -53,6 +54,7 @@ function UserProfile() {
 
   const [copied, setCopied] = useState(false);
   const [showLanguageMenu, setShowLanguageMenu] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
 
   useEffect(() => {
     const savedSession = localStorage.getItem("safelink_session");
@@ -136,7 +138,16 @@ function UserProfile() {
     navigate("/user/dashboard");
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    setLogoutError(false);
+    try {
+      await logoutSession();
+    } catch (error) {
+      console.error("Unable to securely log out the SafeLink session:", error);
+      setLogoutError(true);
+      return;
+    }
+
     localStorage.removeItem("safelink_session");
     navigate("/login");
   };
@@ -409,6 +420,11 @@ function UserProfile() {
 
         {/* Logout */}
         <div className="mt-8 border-t border-[#DDE8DC] pt-6">
+          {logoutError && (
+            <p role="alert" className="mb-3 text-sm text-red-700">
+              Unable to securely log out. Please check your connection and try again.
+            </p>
+          )}
           <button
             onClick={handleLogout}
             className="text-sm font-medium text-red-600 transition hover:text-red-700 hover:underline"

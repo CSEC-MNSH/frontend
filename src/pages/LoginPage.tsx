@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginSession } from "../api/sessionApi";
 import { loginAdvisor } from "../api/advisorAuthApi";
+import { API_ROOT } from "../api/apiConfig";
 
 interface AdminLoginResponse {
   message?: string;
@@ -99,7 +100,7 @@ export default function LoginPage() {
       }
 
       /* ADMIN */
-      const response = await fetch("https://backend-tncs.onrender.com/api/admin/login", {
+      const response = await fetch(`${API_ROOT}/admin/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

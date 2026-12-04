@@ -11,8 +11,9 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { API_ROOT } from "../../api/apiConfig";
 
-const API_URL = "https://backend-tncs.onrender.com/api";
+const API_URL = API_ROOT;
 
 type AdvisorType = "medical" | "legal" | "psychological" | "general";
 type AdvisorGender = "male" | "female";

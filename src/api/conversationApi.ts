@@ -1,6 +1,8 @@
 import axios from "axios";
+import { getSessionCsrfToken } from "./sessionApi";
+import { API_ROOT } from "./apiConfig";
 
-const API_URL = "https://backend-tncs.onrender.com/api/conversations";
+const API_URL = `${API_ROOT}/conversations`;
 
 export type Sender = "user" | "advisor";
 
@@ -59,14 +61,17 @@ interface RequestConversationResponse {
 // =========================
 
 export const requestAdvisor = async (
-  session_id: string,
   advisor_type: AdvisorType,
 ): Promise<Conversation> => {
+  const csrfToken = await getSessionCsrfToken();
   const response = await axios.post<RequestConversationResponse>(
     `${API_URL}/request`,
     {
-      session_id,
       advisor_type,
+    },
+    {
+      withCredentials: true,
+      headers: { "X-CSRF-Token": csrfToken },
     },
   );
 
@@ -83,6 +88,7 @@ export const getUserConversation = async (
   try {
     const response = await axios.get<ConversationResponse>(
       `${API_URL}/session/${session_id}`,
+      { withCredentials: true },
     );
 
     return response.data.conversation;
@@ -104,6 +110,7 @@ export const getUserConversations = async (
 ): Promise<Conversation[]> => {
   const response = await axios.get<ConversationsResponse>(
     `${API_URL}/session/${session_id}/all`,
+    { withCredentials: true },
   );
 
   return response.data.conversations;
@@ -118,6 +125,7 @@ export const getConversation = async (
 ): Promise<Conversation> => {
   const response = await axios.get<ConversationResponse>(
     `${API_URL}/${conversationId}`,
+    { withCredentials: true },
   );
 
   return response.data.conversation;
@@ -129,18 +137,21 @@ export const getConversation = async (
 
 export const sendMessage = async (
   conversationId: string,
-  sender: Sender,
   text: string,
   urgent = false,
   replyTo?: string | null,
 ): Promise<Conversation> => {
+  const csrfToken = await getSessionCsrfToken();
   const response = await axios.post<ConversationResponse>(
     `${API_URL}/${conversationId}/message`,
     {
-      sender,
       text,
       urgent,
       reply_to: replyTo ?? null,
+    },
+    {
+      withCredentials: true,
+      headers: { "X-CSRF-Token": csrfToken },
     },
   );
 
@@ -156,10 +167,15 @@ export const editMessage = async (
   messageId: string,
   text: string,
 ): Promise<Conversation> => {
+  const csrfToken = await getSessionCsrfToken();
   const response = await axios.patch<ConversationResponse>(
     `${API_URL}/${conversationId}/message/${messageId}`,
     {
       text,
+    },
+    {
+      withCredentials: true,
+      headers: { "X-CSRF-Token": csrfToken },
     },
   );
 
@@ -174,8 +190,13 @@ export const deleteMessage = async (
   conversationId: string,
   messageId: string,
 ): Promise<Conversation> => {
+  const csrfToken = await getSessionCsrfToken();
   const response = await axios.delete<ConversationResponse>(
     `${API_URL}/${conversationId}/message/${messageId}`,
+    {
+      withCredentials: true,
+      headers: { "X-CSRF-Token": csrfToken },
+    },
   );
 
   return response.data.conversation;
@@ -187,12 +208,14 @@ export const deleteMessage = async (
 
 export const markConversationSeen = async (
   conversationId: string,
-  viewer: "user" | "advisor",
 ): Promise<Conversation> => {
+  const csrfToken = await getSessionCsrfToken();
   const response = await axios.patch<ConversationResponse>(
     `${API_URL}/${conversationId}/seen`,
+    {},
     {
-      viewer,
+      withCredentials: true,
+      headers: { "X-CSRF-Token": csrfToken },
     },
   );
 

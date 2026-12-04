@@ -17,7 +17,8 @@ import {
   X,
 } from "lucide-react";
 
-import socket from "../../services/socket";
+import socket, { connectSocket } from "../../services/socket";
+import { API_ROOT } from "../../api/apiConfig";
 
 interface Message {
   message_id: string;
@@ -68,7 +69,7 @@ interface ConversationResponse {
 
 type DeleteType = "me" | "everyone";
 
-const API_URL = "https://backend-tncs.onrender.com/api";
+const API_URL = API_ROOT;
 
 const getInitials = (name?: string, fallback = "A") => {
   if (!name) return fallback;
@@ -137,6 +138,10 @@ export default function AdminAdvisorChat() {
 
   /* Typing */
   const [typing, setTyping] = useState(false);
+
+  useEffect(() => {
+    connectSocket();
+  }, []);
 
   /* Scroll */
   const [showScrollButton, setShowScrollButton] = useState(false);

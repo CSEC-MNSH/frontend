@@ -6,6 +6,7 @@ import QuickExit from "../QuickExit";
 import { getUserConversations } from "../../api/conversationApi";
 import UserSidebar from "./UserSidebar";
 import { getSafelinkId } from "../../services/session";
+import { logoutSession } from "../../api/sessionApi";
 
 function readSessionId(): string | null {
   const savedSession = localStorage.getItem("safelink_session");
@@ -27,6 +28,7 @@ export default function UserLayout() {
   const wasMenuOpen = useRef(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [unreadMessages, setUnreadMessages] = useState(0);
+  const [logoutError, setLogoutError] = useState(false);
   const hasSession = Boolean(getSafelinkId());
 
   useEffect(() => {
@@ -87,7 +89,16 @@ export default function UserLayout() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [mobileMenuOpen]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    setLogoutError(false);
+    try {
+      await logoutSession();
+    } catch (error) {
+      console.error("Unable to securely log out the SafeLink session:", error);
+      setLogoutError(true);
+      return;
+    }
+
     const sessionId = readSessionId();
     if (sessionId) {
       localStorage.removeItem(`safelink_selected_advisor_${sessionId}`);
@@ -118,6 +129,11 @@ export default function UserLayout() {
       )}
 
       <div className="min-w-0 lg:ml-[230px]">
+        {logoutError && (
+          <p role="alert" className="bg-red-50 px-4 py-2 text-sm text-red-700">
+            Unable to securely log out. Please check your connection and try again.
+          </p>
+        )}
         <header className="border-b border-[#DCE8D9] bg-white px-4 py-4 sm:px-5 lg:hidden">
           <div className="flex items-center justify-between gap-3">
             <button

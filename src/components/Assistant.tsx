@@ -13,11 +13,21 @@ import {
 import { getSafelinkId, getSavedLanguage } from "../services/session";
 import { executeQuickExit } from "./QuickExit";
 
-const publicKey = import.meta.env.VITE_VOXIDE_PUBLIC_KEY;
+// Select the Voxide public key based on the saved language.
+const language = getSavedLanguage();
+
+const publicKey =
+  language === "am"
+    ? import.meta.env.VITE_VOXIDE_PUBLIC_KEY_AM
+    : language === "om"
+      ? import.meta.env.VITE_VOXIDE_PUBLIC_KEY_OM
+      : language === "en"
+        ? import.meta.env.VITE_VOXIDE_PUBLIC_KEY_EN
+        : import.meta.env.VITE_VOXIDE_PUBLIC_KEY_DEFAULT;
 
 if (!publicKey) {
   console.error(
-    "[Assistant] VITE_VOXIDE_PUBLIC_KEY is not configured.",
+    `[Assistant] Voxide public key is not configured for language: ${language}.`,
   );
 }
 
@@ -60,28 +70,33 @@ ai.register({
 
       const advisorType = requestedAdvisorType as AdvisorType;
       const sessionId = getSafelinkId();
+
       if (!sessionId) {
         navigateTo?.("/create");
         return {
           status: "session_required",
-          message: "The user needs to create or continue a SafeLink session first.",
+          message:
+            "The user needs to create or continue a SafeLink session first.",
         };
       }
 
       const conversations = await getUserConversations(sessionId);
+
       const existingConversation = conversations.find(
         (conversation) => conversation.advisor_type === advisorType,
       );
 
       if (!existingConversation) {
-        await requestAdvisor(sessionId, advisorType);
+        await requestAdvisor(advisorType);
       }
 
       localStorage.setItem("safelink_selected_advisor", advisorType);
+
       localStorage.setItem(
         `safelink_selected_advisor_${sessionId}`,
         advisorType,
       );
+
       navigateTo?.("/user/dashboard/chat");
 
       return {
@@ -128,7 +143,6 @@ ai.register({
 ai.bindState(() => {
   const sessionId = getSafelinkId();
 
-  // preferredLanguage tells the assistant which language the user is using so it can respond in kind.
   return {
     currentRoute: window.location.pathname,
     preferredLanguage: getSavedLanguage(),
