@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowLeft,
+  Bot,
   Check,
   CheckCheck,
   Edit3,
@@ -33,6 +34,7 @@ import VoiceNotePlayer from "../components/voice/VoiceNotePlayer";
 
 import {
   clearConversationMessages,
+  deleteUserConversation,
   requestAdvisor,
   getUserConversations,
   sendMessage,
@@ -51,7 +53,6 @@ const advisorTypes: AdvisorType[] = [
   "medical",
   "legal",
   "psychological",
-  "general",
 ];
 
 function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
@@ -61,13 +62,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
     medical: t("conversation.advisor.medical"),
     legal: t("conversation.advisor.legal"),
     psychological: t("conversation.advisor.psychological"),
-    general: t("conversation.advisor.general"),
   };
   const advisorDescriptions: Record<AdvisorType, string> = {
     medical: t("conversation.advisor.medicalDescription"),
     legal: t("conversation.advisor.legalDescription"),
     psychological: t("conversation.advisor.psychologicalDescription"),
-    general: t("conversation.advisor.generalDescription"),
   };
 
   const [sessionId, setSessionId] = useState("");
@@ -77,7 +76,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
   const [conversation, setConversation] = useState<Conversation | null>(null);
 
   const [selectedAdvisor, setSelectedAdvisor] =
-    useState<AdvisorType>("general");
+    useState<AdvisorType>("medical");
 
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -99,6 +98,9 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
   const [deleteTarget, setDeleteTarget] = useState<Message | null>(null);
   const [clearMenuOpen, setClearMenuOpen] = useState(false);
   const [clearModalOpen, setClearModalOpen] = useState(false);
+  const [deleteConvoTargetId, setDeleteConvoTargetId] = useState<string | null>(
+    null,
+  );
   const [deletingAction, setDeletingAction] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -179,13 +181,14 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
       setSessionId(id);
 
-      const savedAdvisor = localStorage.getItem("safelink_selected_advisor");
+      const savedAdvisor =
+        localStorage.getItem(`safelink_selected_advisor_${id}`) ||
+        localStorage.getItem("safelink_selected_advisor");
 
       if (
         savedAdvisor === "medical" ||
         savedAdvisor === "legal" ||
-        savedAdvisor === "psychological" ||
-        savedAdvisor === "general"
+        savedAdvisor === "psychological"
       ) {
         setSelectedAdvisor(savedAdvisor);
       }
@@ -221,13 +224,14 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
         return;
       }
 
-      const savedAdvisor = localStorage.getItem("safelink_selected_advisor");
+      const savedAdvisor =
+        localStorage.getItem(`safelink_selected_advisor_${currentSessionId}`) ||
+        localStorage.getItem("safelink_selected_advisor");
 
       const advisorToUse =
         savedAdvisor === "medical" ||
         savedAdvisor === "legal" ||
-        savedAdvisor === "psychological" ||
-        savedAdvisor === "general"
+        savedAdvisor === "psychological"
           ? savedAdvisor
           : selectedAdvisor;
 
@@ -394,10 +398,8 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
       const applyDelete = (convo: Conversation): Conversation => ({
         ...convo,
-        messages: convo.messages.map((msg) =>
-          msg.message_id === payload.message_id
-            ? { ...msg, deleted: true, audio: undefined }
-            : msg,
+        messages: convo.messages.filter(
+          (msg) => msg.message_id !== payload.message_id,
         ),
       });
 
@@ -418,11 +420,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
 
       const applyClear = (convo: Conversation): Conversation => ({
         ...convo,
-        messages: convo.messages.map((msg) => ({
-          ...msg,
-          deleted: true,
-          audio: undefined,
-        })),
+        messages: [],
       });
 
       setConversations((prev) =>
@@ -437,16 +435,30 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
       );
     };
 
+    const handleConversationDeleted = (payload: {
+      conversation_id?: string;
+    }) => {
+      if (!payload?.conversation_id) return;
+      setConversations((prev) =>
+        prev.filter((c) => c.conversation_id !== payload.conversation_id),
+      );
+      setConversation((prev) =>
+        prev?.conversation_id === payload.conversation_id ? null : prev,
+      );
+    };
+
     socket.on("connect", joinRooms);
     socket.on("new_message", handleNewMessage);
     socket.on("message_deleted_for_everyone", handleDeletedForEveryone);
     socket.on("conversation_cleared", handleCleared);
+    socket.on("conversation_deleted", handleConversationDeleted);
 
     return () => {
       socket.off("connect", joinRooms);
       socket.off("new_message", handleNewMessage);
       socket.off("message_deleted_for_everyone", handleDeletedForEveryone);
       socket.off("conversation_cleared", handleCleared);
+      socket.off("conversation_deleted", handleConversationDeleted);
     };
   }, [sessionId, conversation?.conversation_id]);
 
@@ -761,6 +773,36 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
     }
   };
 
+  const confirmDeleteConversation = async () => {
+    if (!deleteConvoTargetId || deletingAction) return;
+
+    try {
+      setDeletingAction(true);
+      setActionError(null);
+
+      await deleteUserConversation(deleteConvoTargetId);
+
+      setConversations((previous) =>
+        previous.filter(
+          (item) => item.conversation_id !== deleteConvoTargetId,
+        ),
+      );
+      if (conversation?.conversation_id === deleteConvoTargetId) {
+        setConversation(null);
+      }
+
+      setReplyingTo(null);
+      setEditingMessageId(null);
+      setEditingText("");
+      setDeleteConvoTargetId(null);
+    } catch (error) {
+      console.error("Failed to delete conversation:", error);
+      setActionError(t("voice.errors.deleteFailed"));
+    } finally {
+      setDeletingAction(false);
+    }
+  };
+
   /*
    * ============================================================
    * BACK
@@ -773,7 +815,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
       return;
     }
 
-    navigate("/dashboard");
+    navigate("/user/dashboard");
   };
 
   /*
@@ -1015,11 +1057,37 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                       </p>
 
                       {currentConversation && (
-                        <div className="mt-2 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#2F8F4E]" />
+                        <div className="mt-2 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#2F8F4E]" />
 
-                          <span className="text-[10px] text-[#6B7C70]">
-                            {t("conversation.active")}
+                            <span className="text-[10px] text-[#6B7C70]">
+                              {t("conversation.active")}
+                            </span>
+                          </div>
+
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDeleteConvoTargetId(
+                                currentConversation.conversation_id,
+                              );
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setDeleteConvoTargetId(
+                                  currentConversation.conversation_id,
+                                );
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium text-red-600 hover:bg-red-50"
+                          >
+                            <Trash2 size={10} />
+                            <span>{t("conversation.delete")}</span>
                           </span>
                         </div>
                       )}
@@ -1032,7 +1100,16 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
         </div>
 
         {/* Sidebar bottom */}
-        <div className="shrink-0 border-t border-[#DCE8DD] p-4">
+        <div className="shrink-0 space-y-2.5 border-t border-[#DCE8DD] p-4">
+          <button
+            type="button"
+            onClick={() => navigate("/user/support")}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#2F8F4E]/30 bg-[#E7F1E3] px-3 py-2.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#d8ead3]"
+          >
+            <Bot size={15} />
+            <span>{t("rag.returnToRag")}</span>
+          </button>
+
           <div className="rounded-xl bg-[#F3F7F1] border border-[#E7F1E3] p-3">
             <div className="flex items-start gap-2">
               <MessageCircle
@@ -1087,6 +1164,15 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
             </div>
           </div>
 
+          <button
+            type="button"
+            onClick={() => navigate("/user/support")}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8DD] bg-[#FAFBF7] px-3 py-1.5 text-xs font-semibold text-[#176B3A] transition hover:bg-[#E7F1E3]"
+          >
+            <Bot size={14} />
+            <span>{t("rag.returnToRag")}</span>
+          </button>
+
           {conversation && (
             <div className="relative">
               <button
@@ -1104,17 +1190,32 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                     className="fixed inset-0 z-30"
                     onClick={() => setClearMenuOpen(false)}
                   />
-                  <div className="absolute right-0 top-11 z-40 w-44 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
+                  <div className="absolute right-0 top-11 z-40 w-48 overflow-hidden rounded-xl border border-[#DCE8DD] bg-white shadow-xl">
                     <button
                       type="button"
                       onClick={() => {
                         setClearMenuOpen(false);
                         setClearModalOpen(true);
                       }}
-                      className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
+                      className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-medium text-[#173B28] transition hover:bg-[#F3F7F1]"
+                    >
+                      <Trash2 size={14} className="text-[#6B7C70]" />
+                      <span>{t("voice.clearChat")}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setClearMenuOpen(false);
+                        setDeleteConvoTargetId(conversation.conversation_id);
+                      }}
+                      className="flex w-full items-center gap-2 border-t border-[#EEF4EB] px-3.5 py-2.5 text-left text-xs font-medium text-red-600 transition hover:bg-red-50"
                     >
                       <Trash2 size={14} />
-                      <span>{t("voice.clearChat")}</span>
+                      <span>
+                        {t("advisorMessages.deleteConversation", {
+                          defaultValue: "Delete conversation",
+                        })}
+                      </span>
                     </button>
                   </div>
                 </>
@@ -1190,7 +1291,7 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
             >
               <div className="w-full max-w-4xl mx-auto">
                 {/* Conversation label */}
-                <div className="flex justify-center mb-5">
+                <div className="flex flex-col items-center gap-2 mb-5">
                   <div className="rounded-full bg-[#E7F1E3] border border-[#DCE8DD] px-3 py-1.5">
                     <p className="text-[10px] sm:text-xs text-[#176B3A]">
                       {t("conversation.yourConversationWith", {
@@ -1198,6 +1299,11 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                       })}
                     </p>
                   </div>
+                  {conversation.rag_handoff?.consent_given && (
+                    <div className="rounded-full bg-white border border-[#DCE8DD] px-3 py-1 text-[11px] text-[#53685A]">
+                      {t("rag.sharedContextBanner")} ({conversation.rag_handoff.consent_scope})
+                    </div>
+                  )}
                 </div>
 
                 {/* No messages */}
@@ -1549,26 +1655,28 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                                   </button>
                                 )}
 
-                                {/* Delete */}
-                                <button
-                                  type="button"
-                                  onClick={() => setDeleteTarget(item)}
-                                  className="
-                                      inline-flex
-                                      items-center
-                                      gap-1
-                                      px-2
-                                      py-1
-                                      rounded-md
-                                      text-[10px]
-                                      font-medium
-                                      text-red-600
-                                      hover:bg-red-50
-                                    "
-                                >
-                                  <Trash2 size={11} />
-                                  {t("conversation.delete")}
-                                </button>
+                                {/* Delete (own messages only) */}
+                                {isUser && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setDeleteTarget(item)}
+                                    className="
+                                        inline-flex
+                                        items-center
+                                        gap-1
+                                        px-2
+                                        py-1
+                                        rounded-md
+                                        text-[10px]
+                                        font-medium
+                                        text-red-600
+                                        hover:bg-red-50
+                                      "
+                                  >
+                                    <Trash2 size={11} />
+                                    {t("conversation.delete")}
+                                  </button>
+                                )}
                               </div>
                             )}
                           </div>
@@ -1893,6 +2001,50 @@ function UserAdvisorChat({ onBack }: UserAdvisorChatProps) {
                 className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
               >
                 {t("conversation.cancel")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {deleteConvoTargetId && (
+        <div
+          className="fixed inset-0 z-[300] flex items-end justify-center bg-black/30 backdrop-blur-[1px] sm:items-center sm:p-4"
+          onClick={() => !deletingAction && setDeleteConvoTargetId(null)}
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="w-full overflow-hidden rounded-t-2xl border border-[#DCE8DD] bg-white shadow-2xl sm:max-w-sm sm:rounded-2xl"
+          >
+            <div className="border-b border-[#DCE8DD] p-4 sm:p-5">
+              <h3 className="text-base font-semibold text-[#173B28]">
+                {t("advisorMessages.deleteConversationQuestion", {
+                  defaultValue: "Delete this conversation?",
+                })}
+              </h3>
+              <p className="mt-1.5 text-xs leading-5 text-[#6B7C70]">
+                {t("advisorMessages.deleteConversationDescription", {
+                  defaultValue:
+                    "This conversation and all associated messages and voice notes will be permanently deleted. This action cannot be undone.",
+                })}
+              </p>
+            </div>
+
+            <div className="flex justify-end gap-2 p-3">
+              <button
+                type="button"
+                disabled={deletingAction}
+                onClick={() => setDeleteConvoTargetId(null)}
+                className="rounded-lg px-4 py-2 text-sm font-medium text-[#173B28] hover:bg-[#F3F7F1]"
+              >
+                {t("conversation.cancel")}
+              </button>
+              <button
+                type="button"
+                disabled={deletingAction}
+                onClick={() => void confirmDeleteConversation()}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+              >
+                {t("conversation.delete")}
               </button>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { Clock, MessageCircle, User } from "lucide-react";
 import axios from "axios";
 import AdvisorUserChat from "./AdvisorUserChat";
 
-type AdvisorType = "general" | "legal" | "medical" | "psychological";
+type AdvisorType = "legal" | "medical" | "psychological";
 
 interface Message {
   message_id: string;

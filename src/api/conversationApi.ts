@@ -18,7 +18,7 @@ apiClient.interceptors.request.use((config) => {
 
 export type Sender = "user" | "advisor";
 
-export type AdvisorType = "medical" | "legal" | "psychological" | "general";
+export type AdvisorType = "medical" | "legal" | "psychological";
 
 export type MessageType = "text" | "audio";
 
@@ -53,6 +53,7 @@ export interface Conversation {
   session_id: string;
   advisor_id: string;
   advisor_type: AdvisorType;
+  preferred_language?: "en" | "am" | "om" | "ti";
   urgent: boolean;
   hidden_for_user: boolean;
   hidden_for_advisor: boolean;
@@ -60,6 +61,13 @@ export interface Conversation {
   messages: Message[];
   recommendation: Recommendation | null;
   suggested_advisor_types: AdvisorType[];
+  rag_handoff?: {
+    rag_conversation_id: string;
+    consent_given: boolean;
+    consented_at: string;
+    consent_scope: "none" | "summary" | "selected_messages";
+    shared_summary?: string;
+  } | null;
 }
 
 interface ConversationResponse {
@@ -199,24 +207,27 @@ export const deleteMessage = async (
     sessionId?: string;
   },
 ): Promise<Conversation> => {
-  const headers: Record<string, string> = {};
-  if (options?.sessionId) {
-    headers["x-session-id"] = options.sessionId;
-  }
-
   const response = await apiClient.delete<ConversationResponse>(
     `${API_URL}/${conversationId}/message/${messageId}`,
     {
-      headers,
       data: {
         deleteType: options?.deleteType ?? "everyone",
         sender: options?.sender,
-        session_id: options?.sessionId,
       },
     },
   );
 
   return response.data.conversation;
+};
+
+// =========================
+// DELETE ENTIRE CONVERSATION
+// =========================
+
+export const deleteUserConversation = async (
+  conversationId: string,
+): Promise<void> => {
+  await apiClient.delete(`${API_URL}/${encodeURIComponent(conversationId)}`);
 };
 
 // =========================
@@ -231,19 +242,12 @@ export const clearConversationMessages = async (
     sessionId?: string;
   },
 ): Promise<Conversation> => {
-  const headers: Record<string, string> = {};
-  if (options?.sessionId) {
-    headers["x-session-id"] = options.sessionId;
-  }
-
   const response = await apiClient.delete<ConversationResponse>(
     `${API_URL}/${conversationId}/messages`,
     {
-      headers,
       data: {
         deleteType: options?.deleteType ?? "everyone",
         sender: options?.sender,
-        session_id: options?.sessionId,
       },
     },
   );

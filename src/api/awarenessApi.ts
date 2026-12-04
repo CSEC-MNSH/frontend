@@ -2,7 +2,7 @@ import axios from "axios";
 
 const API_URL = "http://localhost:5000";
 
-export type Language = "en" | "am" | "om";
+export type Language = "en" | "am" | "om" | "ti";
 
 export interface AwarenessPost {
   _id: string;

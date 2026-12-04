@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
   BookOpen,
+  Bot,
   FileCheck2,
   Heart,
   Info,
@@ -53,12 +54,6 @@ const advisorTypes: {
     type: "psychological",
     title: "dashboard.emotional",
     description: "dashboard.emotionalDescription",
-    icon: MessageCircle,
-  },
-  {
-    type: "general",
-    title: "dashboard.general",
-    description: "dashboard.generalDescription",
     icon: MessageCircle,
   },
 ];
@@ -130,7 +125,8 @@ export default function UserDashboard() {
   /* OPEN CHAT                                                                 */
   /* ======================================================================== */
 
-  const openChat = (advisorType: AdvisorType = "general") => {
+  const openChat = (advisorType: AdvisorType = "medical") => {
+    localStorage.setItem("safelink_selected_advisor", advisorType);
     if (sessionId) {
       localStorage.setItem(
         `safelink_selected_advisor_${sessionId}`,
@@ -139,6 +135,10 @@ export default function UserDashboard() {
     }
 
     navigate("/user/dashboard/chat");
+  };
+
+  const openRagSupport = () => {
+    navigate("/user/support");
   };
 
   /* ======================================================================== */
@@ -326,10 +326,11 @@ export default function UserDashboard() {
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <button
                       type="button"
-                      onClick={() => openChat("general")}
+                      onClick={openRagSupport}
                       className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#176B3A] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2F8F4E] hover:shadow-md"
                     >
-                      <span>{t("dashboard.startConversation")}</span>
+                      <Bot size={17} />
+                      <span>{t("rag.title")}</span>
                       <ArrowRight
                         size={17}
                         className="transition-transform duration-200 group-hover:translate-x-1"
@@ -426,6 +427,32 @@ export default function UserDashboard() {
               </div>
 
               <div className="overflow-hidden rounded-2xl border border-[#DCE8D9] bg-white">
+                <button
+                  type="button"
+                  onClick={openRagSupport}
+                  className="group flex w-full items-center gap-4 border-b border-[#E4ECE2] bg-[#FAFBF7] px-5 py-4 text-left transition hover:bg-[#E7F1E3]/60"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#176B3A] text-white transition group-hover:bg-[#2F8F4E]">
+                    <Bot size={20} strokeWidth={1.8} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold text-[#173B28]">
+                        {t("rag.title")}
+                      </h3>
+                      <span className="rounded-full bg-[#E7F1E3] px-2 py-0.5 text-[10px] font-bold text-[#176B3A]">
+                        AI
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-[#7B8F82]">
+                      {t("rag.subtitle")}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    size={17}
+                    className="shrink-0 text-[#2F8F4E] transition-transform group-hover:translate-x-1"
+                  />
+                </button>
                 {advisorTypes.map((advisor, index) => {
                   const conversation = getConversationForAdvisor(advisor.type);
                   const unread = hasUnreadAdvisorMessage(conversation);

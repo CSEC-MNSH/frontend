@@ -1,8 +1,7 @@
 export type SupportType =
   | "medical"
   | "legal"
-  | "psychological"
-  | "general";
+  | "psychological";
 
 export interface Facility {
   facility_id: string;

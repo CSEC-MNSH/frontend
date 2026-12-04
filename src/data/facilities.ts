@@ -1,8 +1,7 @@
 export type SupportType =
   | "medical"
   | "legal"
-  | "psychological"
-  | "general";
+  | "psychological";
 
 export interface Facility {
   facility_id: string;
@@ -37,7 +36,7 @@ export const FACILITIES: Facility[] = [
     facility_name: "Community Health Support Center",
     location: "Kirkos, Addis Ababa",
     contact: "+251 900 000 003",
-    support_types: ["medical", "psychological", "general"],
+    support_types: ["medical", "psychological"],
     description:
       "Community-oriented support for healthcare and general assistance.",
   },

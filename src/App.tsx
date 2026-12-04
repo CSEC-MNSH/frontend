@@ -67,12 +67,14 @@ import UserConversations from "./pages/advisor/UserConversations";
 
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminAwareness from "./pages/admin/AdminAwareness";
+import AdminRagDocuments from "./pages/admin/AdminRagDocuments";
 import CreateAdvisor from "./pages/admin/CreateAdvisor";
 import Advisors from "./pages/admin/Advisors";
 import CreateReviewer from "./pages/admin/CreateReviewer";
 import Reviewers from "./pages/admin/Reviewers";
 import AdminAdvisorChat from "./pages/admin/AdminAdvisorChat";
 import AdminMessages from "./pages/admin/AdminMessages";
+import UserRagSupport from "./pages/UserRagSupport";
 
 // =========================
 // Admin Components
@@ -196,6 +198,7 @@ function App() {
           <Route element={<UserLayout />}>
             <Route element={<RoleProtectedRoute allowedRoles={["survivor"]} />}>
               <Route path="/user/dashboard" element={<UserDashboard />} />
+              <Route path="/user/support" element={<UserRagSupport />} />
               <Route path="/user/profile" element={<UserProfile />} />
               <Route
                 path="/user/dashboard/chat"
@@ -270,6 +273,7 @@ function App() {
             />
             <Route element={<AdminLayout />}>
               <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="rag-documents" element={<AdminRagDocuments />} />
               <Route path="awareness" element={<AdminAwareness />} />
               <Route
                 path="users"

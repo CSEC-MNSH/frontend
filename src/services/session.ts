@@ -15,11 +15,21 @@ export function getSafelinkId(): string {
 
 export function getSavedLanguage(): Language {
   const fromSession = readSavedSession()?.language;
-  if (fromSession === "am" || fromSession === "om" || fromSession === "en") {
+  if (
+    fromSession === "am" ||
+    fromSession === "om" ||
+    fromSession === "ti" ||
+    fromSession === "en"
+  ) {
     return fromSession;
   }
   const standalone = localStorage.getItem("safelink_language");
-  if (standalone === "am" || standalone === "om" || standalone === "en") {
+  if (
+    standalone === "am" ||
+    standalone === "om" ||
+    standalone === "ti" ||
+    standalone === "en"
+  ) {
     return standalone;
   }
   return "en";

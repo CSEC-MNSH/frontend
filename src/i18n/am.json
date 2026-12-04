@@ -19,7 +19,8 @@
     "select": "ቋንቋ ይምረጡ",
     "en": "እንግሊዝኛ",
     "am": "አማርኛ",
-    "om": "ኦሮምኛ"
+    "om": "ኦሮምኛ",
+    "ti": "ትግርኛ"
   },
   "landing": {
     "home": "መነሻ",
@@ -128,7 +129,8 @@
     "closeNavigation": "ዳሰሳን ዝጋ",
     "dashboardNavigation": "የዳሽቦርድ ዳሰሳ",
     "logoAlt": "የSafeLink አርማ",
-    "openNavigation": "ዳሰሳን ክፈት"
+    "openNavigation": "ዳሰሳን ክፈት",
+    "aiSupport": "የAI ድጋፍ"
   },
   "dashboard": {
     "welcome": "እንኳን ደህና መጡ",
@@ -626,7 +628,8 @@
     "languages": {
       "afaanOromo": "አፋን ኦሮሞ",
       "english": "እንግሊዝኛ",
-      "amharic": "አማርኛ"
+      "amharic": "አማርኛ",
+      "tigrigna": "ትግርኛ"
     },
     "brand": {
       "administration": "አስተዳደር",
@@ -850,7 +853,8 @@
       "advisors": "አማካሪዎች",
       "messages": "መልዕክቶች",
       "createReviewer": "ገምጋሚ ፍጠር",
-      "reviewers": "ገምጋሚዎች"
+      "reviewers": "ገምጋሚዎች",
+      "ragDocuments": "የRAG እውቀት መሠረት"
     },
     "placeholders": {
       "users": "የተጠቃሚዎች ገጽ በቅርቡ ይመጣል",
@@ -928,6 +932,77 @@
         "update": "የገምጋሚውን ዝርዝር ማዘመን አልተቻለም።",
         "delete": "የገምጋሚውን መለያ መሰረዝ አልተቻለም።"
       }
+    },
+    "rag": {
+      "navTitle": "የRAG እውቀት መሠረት",
+      "eyebrow": "የRAG ሰነድ አስተዳደር",
+      "title": "የRAG ድጋፍ ሰነዶች",
+      "description": "በSafeLink የAI ድጋፍና የአማካሪ ምክር ስርዓት የሚጠቀምባቸውን PDF፣ DOCX እና TXT ሰነዶች ይጫኑ፣ ያጽድቁ እና ያስተዳድሩ።",
+      "uploadHeading": "አዲስ የእውቀት ሰነድ ይጫኑ",
+      "editHeading": "የእውቀት ሰነድ ያዘምኑ",
+      "fields": {
+        "title": "Document Title",
+        "description": "Description",
+        "category": "Category",
+        "language": "Language",
+        "file": "File (PDF, DOCX, TXT)",
+        "replaceFile": "Replace File (optional)",
+        "approved": "Approved for RAG retrieval",
+        "active": "Active"
+      },
+      "placeholders": {
+        "title": "e.g., Legal Rights & Reporting Procedures",
+        "description": "Brief summary of what this document covers...",
+        "search": "Search by title, filename, or admin..."
+      },
+      "categories": {
+        "auto": "Auto-detect from content",
+        "legal": "Legal Support",
+        "psychological": "Psychological Support",
+        "medical": "Medical Support",
+        "safety": "Safety & Emergency",
+        "general_support": "General Guidance"
+      },
+      "languages": {
+        "auto": "Auto-detect language",
+        "en": "English",
+        "am": "Amharic",
+        "om": "Afaan Oromo",
+        "ti": "Tigrigna"
+      },
+      "stats": {
+        "total": "Total Documents",
+        "retrievable": "Active & Approved",
+        "chunks": "Indexed Vector Chunks",
+        "failed": "Processing Errors"
+      },
+      "actions": {
+        "upload": "ሰነድ ጫን እና አዘጋጅ",
+        "uploading": "ጽሑፍ በማውጣትና በመከፋፈል ላይ...",
+        "save": "ለውጦችን አስቀምጥ",
+        "cancel": "ሰርዝ",
+        "activate": "አንቃ",
+        "deactivate": "አቦዝን",
+        "approve": "አጽድቅ",
+        "unapprove": "ማጽደቅ አንሳ",
+        "reprocess": "እንደገና አዘጋጅ",
+        "viewChunks": "ክፍሎችን እይ",
+        "download": "ፋይል አውርድ",
+        "edit": "አርም / ተካ",
+        "delete": "ሰርዝ"
+      },
+      "status": {
+        "ready": "Ready",
+        "processing": "Processing",
+        "failed": "Failed",
+        "approved": "Approved",
+        "unapproved": "Unapproved",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "confirmDelete": "Delete this document and permanently remove all its chunks and embeddings from the vector database?",
+      "empty": "No RAG documents uploaded yet. Upload PDF, DOCX, or TXT guidance above.",
+      "onlyApprovedNote": "Only Ready, Approved, and Active documents are retrieved by the AI support system."
     }
   },
   "advisorWorkspace": {
@@ -1605,6 +1680,86 @@
       "claimFailed": "ይህን ሪፖርት መውሰድ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
       "statusUpdateFailed": "የሪፖርቱን ሁኔታ ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
       "recordActionFailed": "የእርምጃ ማስታወሻውን መመዝገብ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    }
+  },
+  "rag": {
+    "eyebrow": "የAI ድጋፍና መመሪያ",
+    "title": "የSafeLink AI ድጋፍ ረዳት",
+    "subtitle": "በጽሑፍ ወይም በድምፅ በቋንቋዎ ይጠይቁ። የተረጋገጡ የSafeLink ሰነዶችን በመፈለግ ተገቢውን የሰው አማካሪ እንዲመርጡ እረዳዎታለሁ — የሰው ባለሙያን አይተካም።",
+    "disclaimerBanner": "የAI ረዳት (የሰው አማካሪ አይደለም)። ውይይቶች በSafePath ውስጥ ተመስጥረው ይቀመጣሉ፤ በTLS ወደ Addis AI ይላካሉ (end-to-end encrypted አይደለም)። የሕግ፣ የሥነ-ልቦና ወይም የሕክምና ባለሙያዎችን አይተካም።",
+    "autoDetect": "ቋንቋን በራስ-ሰር ለይ",
+    "preferredLanguageLabel": "የምላሽ ቋንቋ",
+    "inputPlaceholder": "ያጋጠመዎትን ይግለጹ ወይም ጥያቄዎን በደህና ይጠይቁ...",
+    "send": "ላክ",
+    "sending": "በመተንተን ላይ...",
+    "newConversation": "አዲስ ውይይት",
+    "voiceButton": "ድምፅ ይቅዱ",
+    "stopRecording": "አቁም",
+    "transcribing": "ድምፅ ወደ ጽሑፍ በመቀየር ላይ...",
+    "reviewTranscriptTitle": "ከመላክዎ በፊት ጽሑፉን ይገምግሙ እና ያስተካክሉ",
+    "reviewTranscriptHint": "ወደ SafeLink AI ድጋፍ ከመላክዎ በፊት ቃላትዎን ከታች ያረጋግጡ።",
+    "useTranscript": "ይህን ጽሑፍ ተጠቀም",
+    "discardTranscript": "አስወግድ",
+    "voiceCapabilityNote": "ለ{{language}} የድምፅ አቅም፦ {{note}}",
+    "readAloud": "በድምፅ አንብብ",
+    "stopReading": "ድምፅ አቁም",
+    "ttsUnavailable": "በዚህ አሳሽ ለዚህ ቋንቋ የድምፅ ንባብ አይገኝም።",
+    "sourcesTitle": "የተረጋገጡ የSafeLink ምንጮች",
+    "recommendationsHeading": "ባጋሩት መረጃ መሠረት፣ እነዚህ አማካሪዎች ሊረዱዎት ይችላሉ።",
+    "recommendationsSubheading": "መገናኘት መፈለግዎን እርስዎ ይወስናሉ። ያለ ግልጽ ፈቃድዎ ምንም መረጃ አይጋራም።",
+    "viewAllAdvisors": "ሁሉንም ሦስት አማካሪዎች ይመልከቱ",
+    "hideAllAdvisors": "የተመከሩትን ብቻ አሳይ",
+    "allAdvisorsTitle": "ሦስቱም የSafeLink ሰብዓዊ አማካሪዎች",
+    "connectButton": "ከዚህ አማካሪ ጋር ተገናኝ",
+    "availability": {
+      "available": "አሁን ይገኛል",
+      "active_outside_hours": "ንቁ (ከመደበኛ ሰዓት ውጭ)",
+      "unavailable": "አሁን ከመስመር ውጭ"
+    },
+    "categories": {
+      "legal": "የሕግ አማካሪ",
+      "psychological": "የሥነ-ልቦና አማካሪ",
+      "medical": "የሕክምና አማካሪ"
+    },
+    "urgentBannerTitle": "አስቸኳይ የደህንነት ማሳሰቢያ",
+    "urgentBannerBody": "በአስቸኳይ አካላዊ አደጋ ላይ ከሆኑ፣ ከተቻለ ወደ ደህንነቱ የተጠበቀ ቦታ ይሂዱ እና የአካባቢ የአደጋ ጊዜ አገልግሎቶችን ወይም የሚያምኑትን ሰው ወዲያውኑ ያግኙ። SafeLink በራሱ የአደጋ ጊዜ አገልግሎቶችን አላገኘም።",
+    "insufficientDocsBadge": "ውስን የተረጋገጠ ሰነድ ተገኝቷል",
+    "clarificationBadge": "ግልጽ የሚያደርግ ጥያቄ",
+    "emptyStateTitle": "በራስዎ ፍጥነት በግል ይጀምሩ",
+    "emptyStateBody": "በእንግሊዝኛ፣ በአማርኛ፣ በአፋን ኦሮሞ ወይም በትግርኛ የሚፈልጉትን እርዳታ ያጋሩ።",
+    "returnToRag": "ወደ AI ድጋፍ ተመለስ",
+    "sharedContextBanner": "ከAI ድጋፍ በፈቃድዎ የተጋራ",
+    "historyButton": "ታሪክ",
+    "historyTitle": "የተመሰጠረ የውይይት ታሪክ",
+    "historyEmpty": "እስካሁን የተቀመጡ የAI ድጋፍ ውይይቶች የሉም።",
+    "untitledConversation": "የግል የድጋፍ ውይይት",
+    "messagesCountLabel": "መልዕክቶች",
+    "deleteConversation": "ውይይቱን ሰርዝ",
+    "deleteConversationConfirm": "በቋሚነት ሰርዝ",
+    "deleting": "በመሰረዝ ላይ...",
+    "deleteMessageModal": {
+      "title": "ይህን መልዕክት ይሰረዝ?",
+      "body": "ይህ መልዕክት ከSafePath በቋሚነት ይሰረዛል። ይህን ድርጊት መመለስ አይቻልም።"
+    },
+    "deleteConversationModal": {
+      "title": "ይህን ውይይት በቋሚነት ይሰረዝ?",
+      "body": "ይህ ሙሉ ውይይቱን፣ ሁሉንም መልዕክቶች እና ተዛማጅ ማጠቃለያዎችን ከSafePath በቋሚነት ይሰርዛል። ይህን ድርጊት መመለስ አይቻልም። ማሳሰቢያ፦ የSafePath ውሂብን መሰረዝ በAddis AI አስቀድመው የተሰሩ ጥያቄዎችን አይሰርዝም።"
+    },
+    "consentModal": {
+      "title": "ከ{{advisor}} ጋር ይገናኙ",
+      "subtitle": "ግላዊነትዎ ቅድሚያ ይሰጠዋል። ከመገናኘትዎ በፊት ከAI ውይይትዎ ምን መጋራት እንደሚፈልጉ ይምረጡ።",
+      "scopeNoneTitle": "በአዲስ ጀምር (ምንም አታጋራ)",
+      "scopeNoneDesc": "ከዚህ አማካሪ ጋር ባዶ የግል ውይይት ይክፈቱ።",
+      "scopeSummaryTitle": "የሚስተካከል ማጠቃለያ አጋራ (የሚመከር)",
+      "scopeSummaryDesc": "ከታች ያለውን ማጠቃለያ ይገምግሙና ያስተካክሉ። ይህ ጽሑፍ ብቻ ይጋራል።",
+      "scopeSelectedTitle": "የተመረጡ መልዕክቶችን + ማጠቃለያ አጋራ",
+      "scopeSelectedDesc": "ለአማካሪው የሚጋሩ መልዕክቶችን ይምረጡ።",
+      "summaryLabel": "የሚጋራ ማጠቃለያ (ማስተካከል ይችላሉ)",
+      "consentCheckbox": "ከዚህ የሰው አማካሪ ጋር ለመገናኘት እና ከላይ የተመረጠውን መረጃ ብቻ ለማጋራት እስማማለሁ።",
+      "confirmButton": "ፈቃድ ሰጥቼ ተገናኝ",
+      "connecting": "በማገናኘት ላይ...",
+      "cancel": "ሰርዝ",
+      "errorMissingConsent": "እባክዎ ከመገናኘትዎ በፊት ፈቃድዎን ያረጋግጡ።"
     }
   }
 }

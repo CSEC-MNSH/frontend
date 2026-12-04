@@ -14,11 +14,11 @@ import {
 interface UserSession {
   safelink_id: string;
   account_type?: "anonymous" | "confidential";
-  language: "en" | "am" | "om";
+  language: "en" | "am" | "om" | "ti";
   created_at: string;
 }
 
-type AdvisorType = "medical" | "legal" | "psychological" | "general";
+type AdvisorType = "medical" | "legal" | "psychological";
 
 const advisorInfo: Record<
   AdvisorType,
@@ -42,11 +42,6 @@ const advisorInfo: Record<
     title: "profile.psychologicalAdvisor",
     description: "profile.psychologicalDescription",
     symbol: "◌",
-  },
-  general: {
-    title: "profile.generalAdvisor",
-    description: "profile.generalDescription",
-    symbol: "•",
   },
 };
 
@@ -105,8 +100,7 @@ function UserProfile() {
       if (
         savedAdvisor === "medical" ||
         savedAdvisor === "legal" ||
-        savedAdvisor === "psychological" ||
-        savedAdvisor === "general"
+        savedAdvisor === "psychological"
       ) {
         setSelectedAdvisor(savedAdvisor);
       }
@@ -203,7 +197,13 @@ function UserProfile() {
   }
 
   const formattedDate = new Date(session.created_at).toLocaleDateString(
-    activeLanguage === "am" ? "am-ET" : activeLanguage === "om" ? "om-ET" : "en",
+    activeLanguage === "am"
+      ? "am-ET"
+      : activeLanguage === "om"
+        ? "om-ET"
+        : activeLanguage === "ti"
+          ? "ti-ET"
+          : "en",
     {
       year: "numeric",
       month: "long",
@@ -323,7 +323,7 @@ function UserProfile() {
 
               {showLanguageMenu && (
                 <div className="absolute right-6 top-[70px] z-20 w-44 overflow-hidden rounded-lg border border-[#D5E3D5] bg-white shadow-lg">
-                  {(["en", "am", "om"] as UserSession["language"][]).map(
+                  {(["en", "am", "om", "ti"] as UserSession["language"][]).map(
                     (language) => (
                       <button
                         key={language}

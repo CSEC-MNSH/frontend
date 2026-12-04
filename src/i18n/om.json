@@ -19,7 +19,8 @@
     "select": "Afaan filadhaa",
     "en": "Ingiliffa",
     "am": "Amaaraa",
-    "om": "Afaan Oromoo"
+    "om": "Afaan Oromoo",
+    "ti": "Tigriffa"
   },
   "landing": {
     "home": "Fuula jalqabaa",
@@ -128,7 +129,8 @@
     "closeNavigation": "Navigeeshinii cufi",
     "dashboardNavigation": "Navigeeshinii daashboordii",
     "logoAlt": "Asxaa SafeLink",
-    "openNavigation": "Navigeeshinii bani"
+    "openNavigation": "Navigeeshinii bani",
+    "aiSupport": "Deeggarsa AI"
   },
   "dashboard": {
     "welcome": "Baga deebitan",
@@ -626,7 +628,8 @@
     "languages": {
       "afaanOromo": "Afaan Oromoo",
       "english": "Afaan Ingilizii",
-      "amharic": "Afaan Amaaraa"
+      "amharic": "Afaan Amaaraa",
+      "tigrigna": "Tigriffa"
     },
     "brand": {
       "administration": "Bulchiinsa",
@@ -850,7 +853,8 @@
       "advisors": "Gorsitoota",
       "messages": "Ergaawwan",
       "createReviewer": "Gamaaggamaa Uumi",
-      "reviewers": "Gamaaggamtoota"
+      "reviewers": "Gamaaggamtoota",
+      "ragDocuments": "Kuusaa Beekumsaa RAG"
     },
     "placeholders": {
       "users": "Fuulli fayyadamtootaa dhiyeenyatti ni dhufa",
@@ -928,6 +932,77 @@
         "update": "Bal'ina gamaaggamaa haaromsuu hin dandeenye.",
         "delete": "Herrega gamaaggamaa haquu hin dandeenye."
       }
+    },
+    "rag": {
+      "navTitle": "Kuusaa Beekumsaa RAG",
+      "eyebrow": "Bulchiinsa Galmee RAG",
+      "title": "Galmeewwan Deeggarsa RAG",
+      "description": "Galmeewwan PDF, DOCX, fi TXT afaanota hedduu sirni AI SafeLink fayyadamu olkaa'aa, mirkaneessaa, bulchaa.",
+      "uploadHeading": "Galmee Beekumsaa Olkaa'i",
+      "editHeading": "Galmee Beekumsaa Haaromsi",
+      "fields": {
+        "title": "Document Title",
+        "description": "Description",
+        "category": "Category",
+        "language": "Language",
+        "file": "File (PDF, DOCX, TXT)",
+        "replaceFile": "Replace File (optional)",
+        "approved": "Approved for RAG retrieval",
+        "active": "Active"
+      },
+      "placeholders": {
+        "title": "e.g., Legal Rights & Reporting Procedures",
+        "description": "Brief summary of what this document covers...",
+        "search": "Search by title, filename, or admin..."
+      },
+      "categories": {
+        "auto": "Auto-detect from content",
+        "legal": "Legal Support",
+        "psychological": "Psychological Support",
+        "medical": "Medical Support",
+        "safety": "Safety & Emergency",
+        "general_support": "General Guidance"
+      },
+      "languages": {
+        "auto": "Auto-detect language",
+        "en": "English",
+        "am": "Amharic",
+        "om": "Afaan Oromo",
+        "ti": "Tigrigna"
+      },
+      "stats": {
+        "total": "Total Documents",
+        "retrievable": "Active & Approved",
+        "chunks": "Indexed Vector Chunks",
+        "failed": "Processing Errors"
+      },
+      "actions": {
+        "upload": "Galmee Olkaa'ii Qindeessi",
+        "uploading": "Barreeffama baasaa fi qoodaa jira...",
+        "save": "Jijjiirama Olkaa'i",
+        "cancel": "Dhiisi",
+        "activate": "Hojiirra Oolchi",
+        "deactivate": "Dhaabi",
+        "approve": "Mirkaneessi",
+        "unapprove": "Mirkaneessa Kaasi",
+        "reprocess": "Irra Deebi'ii Qindeessi",
+        "viewChunks": "Kutaawwan Ilaali",
+        "download": "Faayilii Buusi",
+        "edit": "Gulaali / Bakka Buusi",
+        "delete": "Haqi"
+      },
+      "status": {
+        "ready": "Ready",
+        "processing": "Processing",
+        "failed": "Failed",
+        "approved": "Approved",
+        "unapproved": "Unapproved",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "confirmDelete": "Delete this document and permanently remove all its chunks and embeddings from the vector database?",
+      "empty": "No RAG documents uploaded yet. Upload PDF, DOCX, or TXT guidance above.",
+      "onlyApprovedNote": "Only Ready, Approved, and Active documents are retrieved by the AI support system."
     }
   },
   "advisorWorkspace": {
@@ -1605,6 +1680,86 @@
       "claimFailed": "Gabaasa kana fudhachuu hin dandeenye. Mee irra deebi'aa yaalaa.",
       "statusUpdateFailed": "Haala gabaasaa haaromsuu hin dandeenye. Mee irra deebi'aa yaalaa.",
       "recordActionFailed": "Yaadannoo tarkaanfii galmeessuu hin dandeenye. Mee irra deebi'aa yaalaa."
+    }
+  },
+  "rag": {
+    "eyebrow": "Deeggarsaa fi Qajeelfama AI",
+    "title": "Gargaaraa Deeggarsa AI SafeLink",
+    "subtitle": "Afaan keessaniin barreeffamaan ykn sagaleedhaan gaafadhaa. Galmeewwan SafeLink mirkanaa'an sakatta'ee gorsaa namaa isiniif malu isin gorsa — ogeessa namaa hin bakka bu'u.",
+    "disclaimerBanner": "Gargaaraa AI (gorsaa namaa miti). Haasawawwan SafePath keessatti icciitii'amanii kuufamu; TLSn gara Addis AI ergamu (end-to-end encrypted miti). Ogeessota Seeraa, Xiinsammuu ykn Yaalaa hin bakka bu'u.",
+    "autoDetect": "Afaan ofumaan adda baasi",
+    "preferredLanguageLabel": "Afaan deebii",
+    "inputPlaceholder": "Waan isin mudate ibsaa ykn gaaffii keessan nageenyaan gaafadhaa...",
+    "send": "Ergi",
+    "sending": "Xiinxalaa jira...",
+    "newConversation": "Mata duree haaraa",
+    "voiceButton": "Sagalee waraabi",
+    "stopRecording": "Dhaabi",
+    "transcribing": "Sagalee gara barreeffamaatti jijjiiraa jira...",
+    "reviewTranscriptTitle": "Erguu keessan dura barreeffama gulaalaa",
+    "reviewTranscriptHint": "Gara SafeLink AI erguu keessan dura jechoota keessan mirkaneeffadhaa.",
+    "useTranscript": "Barreeffama kana fayyadami",
+    "discardTranscript": "Haqi",
+    "voiceCapabilityNote": "Dandeettii sagalee {{language}}f: {{note}}",
+    "readAloud": "Sagaleedhaan dubbisi",
+    "stopReading": "Sagalee dhaabi",
+    "ttsUnavailable": "Afaan kanaaf sagaleen dubbisuun braawzarii kanarratti hin argamu.",
+    "sourcesTitle": "Maddoota SafeLink Mirkanaa'an",
+    "recommendationsHeading": "Waan qooddan irratti hundaa'uun, gorsitoonni kun isin deeggaruu danda'u.",
+    "recommendationsSubheading": "Yoom akka wal qunnamtan isintu murteessa. Hayyama keessan malee homtuu hin qoodamu.",
+    "viewAllAdvisors": "Gorsitoota sadanuu ilaali",
+    "hideAllAdvisors": "Kan gorfaman qofa agarsiisi",
+    "allAdvisorsTitle": "Gorsitoota namaa SafeLink sadanuu",
+    "connectButton": "Gorsaa kana waliin wal qunnami",
+    "availability": {
+      "available": "Amma argama",
+      "active_outside_hours": "Socho'aa (sa'aatii idilee ala)",
+      "unavailable": "Amma toora irra hin jiru"
+    },
+    "categories": {
+      "legal": "Gorsaa Seeraa",
+      "psychological": "Gorsaa Xiinsammuu",
+      "medical": "Gorsaa Yaalaa"
+    },
+    "urgentBannerTitle": "Hubachiisa Nageenyaa Hatattamaa",
+    "urgentBannerBody": "Yoo amma balaa qaamaa hatattamaa keessa jirtan, yoo danda'ame gara bakka nageenya qabuu deemaa tajaajila hatattamaa naannoo keessanii ykn nama amantan qunnamaa. SafeLink ofumaan tajaajila hatattamaa hin qunnamne.",
+    "insufficientDocsBadge": "Galmeen mirkanaa'e murtaa'aan argame",
+    "clarificationBadge": "Gaaffii ifa godhu",
+    "emptyStateTitle": "Saffisa keessaniin dhuunfaatti jalqabaa",
+    "emptyStateBody": "Ingiliffa, Amaariffa, Afaan Oromoo ykn Tigriffaan gargaarsa barbaaddan qoodaa.",
+    "returnToRag": "Gara Deeggarsa AI deebi'i",
+    "sharedContextBanner": "Hayyama keessaniin Deeggarsa AI irraa qoodame",
+    "historyButton": "Seenaa",
+    "historyTitle": "Seenaa Haasawa Iccitii'ame",
+    "historyEmpty": "Haasawawwan deeggarsa AI kuufaman ammaaf hin jiran.",
+    "untitledConversation": "Haasawa deeggarsa dhuunfaa",
+    "messagesCountLabel": "ergaawwan",
+    "deleteConversation": "Haasawa haqi",
+    "deleteConversationConfirm": "Dhaabbataatti haqi",
+    "deleting": "Haqaa jira...",
+    "deleteMessageModal": {
+      "title": "Ergaa kana haquu?",
+      "body": "Ergaan kun SafePath irraa dhaabbataatti ni haqama. Gochi kun deebi'uu hin danda'u."
+    },
+    "deleteConversationModal": {
+      "title": "Haasawa kana dhaabbataatti haquu?",
+      "body": "Kunis haasawa guutuu, ergaawwan hunda fi cuunfaawwan walqabatan SafePath irraa dhaabbataatti ni haqa. Gochi kun deebi'uu hin danda'u. Hubachiisa: daataa SafePath haquun gaaffiiwwan Addis AI tiin duraan hojjetaman hin haqu."
+    },
+    "consentModal": {
+      "title": "{{advisor}} waliin wal qunnamaa",
+      "subtitle": "Dhuunfummaan keessan dursa qaba. Wal qunnamuu dura haasawa AI irraa maal qooduu akka barbaaddan filadhaa.",
+      "scopeNoneTitle": "Haaraa jalqabi (homaa hin qoodin)",
+      "scopeNoneDesc": "Gorsaa kana waliin haasawa dhuunfaa duwwaa bani.",
+      "scopeSummaryTitle": "Cuunfaa gulaalamuu danda'u qoodi (kan gorfamu)",
+      "scopeSummaryDesc": "Cuunfaa armaan gadii ilaalaa gulaalaa. Barreeffama kana qofatu qoodama.",
+      "scopeSelectedTitle": "Ergaawwan filataman + cuunfaa qoodi",
+      "scopeSelectedDesc": "Ergaawwan haasawa AI keessaa gorsaa waliin qoodamu filadhu.",
+      "summaryLabel": "Cuunfaa qoodamu (gulaaluu dandeessu)",
+      "consentCheckbox": "Gorsaa namaa kana waliin wal qunnamuu fi odeeffannoo armaan olitti filatame qofa qooduuf nan hayyama.",
+      "confirmButton": "Hayyamee wal qunnami",
+      "connecting": "Wal qunnamsiisaa jira...",
+      "cancel": "Dhiisi",
+      "errorMissingConsent": "Maaloo wal qunnamuu dura hayyama keessan mirkaneessaa."
     }
   }
 }

@@ -1,6 +1,6 @@
 import type { AudioMetadata } from "../api/voiceAudioApi";
 
-export type AdvisorType = "medical" | "legal" | "psychological" | "general";
+export type AdvisorType = "medical" | "legal" | "psychological";
 
 export type ChatAdvisorType = Exclude<AdvisorType, "medical">;
 

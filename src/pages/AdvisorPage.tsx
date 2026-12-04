@@ -930,7 +930,13 @@ export default function AdvisorPage() {
 
             contact: customFacility.contact.trim(),
 
-            support_types: ["general"],
+            support_types: [
+              selectedConversation.advisor_type === "legal" ||
+              selectedConversation.advisor_type === "psychological" ||
+              selectedConversation.advisor_type === "medical"
+                ? selectedConversation.advisor_type
+                : "medical",
+            ],
 
             description:
               customFacility.notes.trim() ||

@@ -178,7 +178,7 @@ function LandingPage({
                 <select
                   value={language}
                   onChange={(e) =>
-                    setLanguage(e.target.value as "en" | "am" | "om")
+                    setLanguage(e.target.value as "en" | "am" | "om" | "ti")
                   }
                   aria-label={t("language.select")}
                   className="rounded-full bg-[#E7F1E3] px-4 py-2 text-sm font-medium text-[#173B28] outline-none transition hover:bg-[#E7F1E3]"
@@ -186,6 +186,7 @@ function LandingPage({
                   <option value="en">{t("language.en")}</option>
                   <option value="am">{t("language.am")}</option>
                   <option value="om">{t("language.om")}</option>
+                  <option value="ti">{t("language.ti")}</option>
                 </select>
 
                 <button
@@ -236,7 +237,7 @@ function LandingPage({
                   <select
                     value={language}
                     onChange={(e) =>
-                      setLanguage(e.target.value as "en" | "am" | "om")
+                      setLanguage(e.target.value as "en" | "am" | "om" | "ti")
                     }
                     aria-label={t("language.select")}
                     className="rounded-lg bg-[#E7F1E3] px-4 py-3 text-sm font-medium text-[#173B28] outline-none"
@@ -244,6 +245,7 @@ function LandingPage({
                     <option value="en">{t("language.en")}</option>
                     <option value="am">{t("language.am")}</option>
                     <option value="om">{t("language.om")}</option>
+                    <option value="ti">{t("language.ti")}</option>
                   </select>
 
                   <button

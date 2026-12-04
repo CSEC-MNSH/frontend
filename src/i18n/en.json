@@ -52,7 +52,8 @@
     "select": "Choose language",
     "en": "English",
     "am": "Amharic",
-    "om": "Afaan Oromo"
+    "om": "Afaan Oromo",
+    "ti": "Tigrigna"
   },
   "landing": {
     "home": "Home",
@@ -161,7 +162,8 @@
     "closeNavigation": "Close navigation",
     "dashboardNavigation": "Dashboard navigation",
     "logoAlt": "SafeLink logo",
-    "openNavigation": "Open navigation"
+    "openNavigation": "Open navigation",
+    "aiSupport": "AI Support"
   },
   "dashboard": {
     "welcome": "Welcome back",
@@ -626,7 +628,8 @@
     "languages": {
       "afaanOromo": "Afaan Oromo",
       "english": "English",
-      "amharic": "Amharic"
+      "amharic": "Amharic",
+      "tigrigna": "Tigrigna"
     },
     "brand": {
       "administration": "Administration",
@@ -850,7 +853,8 @@
       "advisors": "Advisors",
       "messages": "Messages",
       "createReviewer": "Create reviewer",
-      "reviewers": "Reviewers"
+      "reviewers": "Reviewers",
+      "ragDocuments": "RAG Knowledge Base"
     },
     "placeholders": {
       "users": "Users page coming soon",
@@ -928,6 +932,77 @@
         "update": "Unable to update reviewer details.",
         "delete": "Unable to delete reviewer account."
       }
+    },
+    "rag": {
+      "navTitle": "RAG Knowledge Base",
+      "eyebrow": "RAG Knowledge Management",
+      "title": "RAG Support Documentation",
+      "description": "Upload, verify, and manage multilingual PDF, DOCX, and TXT knowledge documents used by SafeLink's shared AI support and advisor recommendation engine.",
+      "uploadHeading": "Upload Knowledge Document",
+      "editHeading": "Update Knowledge Document",
+      "fields": {
+        "title": "Document Title",
+        "description": "Description",
+        "category": "Category",
+        "language": "Language",
+        "file": "File (PDF, DOCX, TXT)",
+        "replaceFile": "Replace File (optional)",
+        "approved": "Approved for RAG retrieval",
+        "active": "Active"
+      },
+      "placeholders": {
+        "title": "e.g., Legal Rights & Reporting Procedures",
+        "description": "Brief summary of what this document covers...",
+        "search": "Search by title, filename, or admin..."
+      },
+      "categories": {
+        "auto": "Auto-detect from content",
+        "legal": "Legal Support",
+        "psychological": "Psychological Support",
+        "medical": "Medical Support",
+        "safety": "Safety & Emergency",
+        "general_support": "General Guidance"
+      },
+      "languages": {
+        "auto": "Auto-detect language",
+        "en": "English",
+        "am": "Amharic",
+        "om": "Afaan Oromo",
+        "ti": "Tigrigna"
+      },
+      "stats": {
+        "total": "Total Documents",
+        "retrievable": "Active & Approved",
+        "chunks": "Indexed Vector Chunks",
+        "failed": "Processing Errors"
+      },
+      "actions": {
+        "upload": "Upload & Index Document",
+        "uploading": "Extracting, Chunking & Embedding...",
+        "save": "Save Changes",
+        "cancel": "Cancel",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "approve": "Approve",
+        "unapprove": "Unapprove",
+        "reprocess": "Reprocess",
+        "viewChunks": "View Chunks",
+        "download": "Download File",
+        "edit": "Edit / Replace",
+        "delete": "Delete"
+      },
+      "status": {
+        "ready": "Ready",
+        "processing": "Processing",
+        "failed": "Failed",
+        "approved": "Approved",
+        "unapproved": "Unapproved",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "confirmDelete": "Delete this document and permanently remove all its chunks and embeddings from the vector database?",
+      "empty": "No RAG documents uploaded yet. Upload PDF, DOCX, or TXT guidance above.",
+      "onlyApprovedNote": "Only Ready, Approved, and Active documents are retrieved by the AI support system."
     }
   },
   "advisorWorkspace": {
@@ -1605,6 +1680,86 @@
       "claimFailed": "Could not claim this report. Please try again.",
       "statusUpdateFailed": "Could not update the report status. Please try again.",
       "recordActionFailed": "Could not record the action note. Please try again."
+    }
+  },
+  "rag": {
+    "eyebrow": "AI Support & Guidance",
+    "title": "SafeLink AI Support Assistant",
+    "subtitle": "Ask questions in your language by text or voice. I search verified SafeLink documentation and help recommend the right human advisor—never replacing human professionals.",
+    "disclaimerBanner": "AI Assistant (not a human advisor). Conversations are encrypted in SafePath and sent over TLS to Addis AI (not end-to-end encrypted). Does not replace Legal, Psychological, or Medical professionals.",
+    "autoDetect": "Auto-detect",
+    "preferredLanguageLabel": "Response language",
+    "inputPlaceholder": "Describe what happened or ask a question safely...",
+    "send": "Send",
+    "sending": "Analyzing...",
+    "newConversation": "New topic",
+    "voiceButton": "Record voice",
+    "stopRecording": "Stop",
+    "transcribing": "Transcribing voice...",
+    "reviewTranscriptTitle": "Review & edit transcription before sending",
+    "reviewTranscriptHint": "Please verify your words below and make any edits before sending to SafeLink AI Support.",
+    "useTranscript": "Use this text",
+    "discardTranscript": "Discard",
+    "voiceCapabilityNote": "Voice capabilities for {{language}}: {{note}}",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop audio",
+    "ttsUnavailable": "Audio playback is not available for this language on your browser.",
+    "sourcesTitle": "Verified SafeLink Sources",
+    "recommendationsHeading": "Based on what you have shared, these advisors may be able to support you.",
+    "recommendationsSubheading": "You choose if and when to connect. Nothing is shared without your explicit consent.",
+    "viewAllAdvisors": "View all three advisors",
+    "hideAllAdvisors": "Show only recommended advisors",
+    "allAdvisorsTitle": "All three SafeLink human advisors",
+    "connectButton": "Connect with this advisor",
+    "availability": {
+      "available": "Available now",
+      "active_outside_hours": "Active (outside typical hours)",
+      "unavailable": "Currently offline"
+    },
+    "categories": {
+      "legal": "Legal Advisor",
+      "psychological": "Psychological Advisor",
+      "medical": "Medical Advisor"
+    },
+    "urgentBannerTitle": "Immediate Safety Notice",
+    "urgentBannerBody": "If you are in immediate physical danger, please move to a safer place if possible and contact local emergency services or someone you trust right now. SafeLink has NOT automatically contacted emergency services.",
+    "insufficientDocsBadge": "Limited verified documentation matched",
+    "clarificationBadge": "Clarifying question",
+    "emptyStateTitle": "Start privately at your own pace",
+    "emptyStateBody": "Share what you need help with in English, Amharic, Afaan Oromo, or Tigrigna. You can type or record a voice message.",
+    "returnToRag": "Return to AI Support",
+    "sharedContextBanner": "Shared with your consent from AI Support",
+    "historyButton": "History",
+    "historyTitle": "Encrypted Conversation History",
+    "historyEmpty": "No saved AI support conversations yet.",
+    "untitledConversation": "Private support conversation",
+    "messagesCountLabel": "messages",
+    "deleteConversation": "Delete conversation",
+    "deleteConversationConfirm": "Delete permanently",
+    "deleting": "Deleting...",
+    "deleteMessageModal": {
+      "title": "Delete this message?",
+      "body": "This message will be permanently deleted from SafePath. This action cannot be undone."
+    },
+    "deleteConversationModal": {
+      "title": "Permanently delete this conversation?",
+      "body": "This will permanently delete the entire conversation, all messages, and associated summaries from SafePath. This action cannot be undone. Note: deleting SafePath data does not delete prompts already processed by Addis AI."
+    },
+    "consentModal": {
+      "title": "Connect with {{advisor}}",
+      "subtitle": "Your privacy comes first. Choose what—if anything—you want to share from your AI support chat before connecting.",
+      "scopeNoneTitle": "Start fresh (share nothing)",
+      "scopeNoneDesc": "Open a completely blank private chat with this advisor.",
+      "scopeSummaryTitle": "Share an editable summary (recommended)",
+      "scopeSummaryDesc": "Review and edit the summary below. Only this exact text will be shared.",
+      "scopeSelectedTitle": "Share selected messages + summary",
+      "scopeSelectedDesc": "Pick specific messages from your AI chat to include for context.",
+      "summaryLabel": "Summary to share (you can edit or clear this)",
+      "consentCheckbox": "I consent to connect with this human advisor and share only the information selected above.",
+      "confirmButton": "I consent & connect",
+      "connecting": "Connecting...",
+      "cancel": "Cancel",
+      "errorMissingConsent": "Please confirm your consent before connecting."
     }
   }
 }
